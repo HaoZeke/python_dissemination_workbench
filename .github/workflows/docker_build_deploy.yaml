@@ -56,16 +56,16 @@ jobs:
     steps:
       - name: "Should we run build and deploy?"
         id: build-check
-        uses: carpentries/actions/build-preflight@main
+        uses: carpentries/actions/build-preflight@2749f4d6d2a4641df973696636cf43368bf0853e # main
 
       - name: "Checkout Lesson"
         if: steps.build-check.outputs.do-build == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: "Get container version info"
         id: wb-vers
         if: steps.build-check.outputs.do-build == 'true'
-        uses: carpentries/actions/container-version@main
+        uses: carpentries/actions/container-version@2749f4d6d2a4641df973696636cf43368bf0853e # main
         with:
           WORKBENCH_TAG: ${{ vars.WORKBENCH_TAG }}
           renv-needed: ${{ steps.build-check.outputs.renv-needed }}
@@ -98,7 +98,7 @@ jobs:
         - ${{ github.workspace }}:/home/rstudio/lesson
       options: --cpus 1
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: "Debugging Info"
         run: |
@@ -117,7 +117,7 @@ jobs:
 
       - name: "Setup Lesson Dependencies"
         id: build-container-deps
-        uses: carpentries/actions/build-container-deps@main
+        uses: carpentries/actions/build-container-deps@2749f4d6d2a4641df973696636cf43368bf0853e # main
         with:
           CACHE_VERSION: ${{ vars.CACHE_VERSION || github.event.inputs.CACHE_VERSION || '' }}
           WORKBENCH_TAG: ${{ vars.WORKBENCH_TAG || 'latest' }}
@@ -128,7 +128,7 @@ jobs:
 
       - name: "Run Container and Build Site"
         id: build-and-deploy
-        uses: carpentries/actions/build-and-deploy@main
+        uses: carpentries/actions/build-and-deploy@2749f4d6d2a4641df973696636cf43368bf0853e # main
         with:
           reset: ${{ vars.BUILD_RESET || github.event.inputs.reset || 'false' }}
           skip-manage-deps: ${{ github.event.inputs.force-skip-manage-deps == 'true' || steps.build-container-deps.outputs.renv-cache-available || steps.build-container-deps.outputs.backup-cache-used || 'false' }}
@@ -150,7 +150,7 @@ jobs:
       )
     steps:
       - name: "Record container version used"
-        uses: carpentries/actions/record-container-version@main
+        uses: carpentries/actions/record-container-version@2749f4d6d2a4641df973696636cf43368bf0853e # main
         with:
           CONTAINER_VER: ${{ needs.preflight.outputs.wb-vers }}
           AUTO_MERGE: ${{ vars.AUTO_MERGE_CONTAINER_VERSION_UPDATE || 'true' }}
