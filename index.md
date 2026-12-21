@@ -17,11 +17,11 @@ Knowledge of the interactive terminal or a [Jupyter
 instance](https://jupyter.org/try-jupyter/lab/) suffices.
 
 ``` python
-a = [3,5,6.0]
+a = [3, 5, 6.0]
 
 def mysquarer(_a):
-    for x in _a:
-        x=x**2
+    for i, x in enumerate(_a):
+        _a[i] = x**2
     return _a
 
 mysquarer(a)
@@ -41,7 +41,7 @@ ls
 # get directory name
 pwd
 # view first few lines of a file
-head readme.org
+head pyproject.toml
 ```
 :::
 :::

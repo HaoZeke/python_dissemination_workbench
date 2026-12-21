@@ -58,9 +58,6 @@ if __name__ == "__main__":
     print(f"Saved to {output_file}")
 ```
 
-```{=org}
-#+RESULTS[55e680b58b7d139bd83520a7ac787060efd60a94]:
-```
 ``` python
 Generating trajectory with 100 steps...
 Saved to data/trajectory.txt
@@ -133,10 +130,7 @@ that allows you to embed dependency information directly into the script
 file. Tools like `uv`{.verbatim} (a fast Python package manager) can
 read this header and automatically set up the environment for you.
 
-```{=org}
-#+RESULTS[b3a143a9d3ffb6b10bccf134e617ef4318364ed7]:
-```
-![Flowchart showing uv taking a script with metadata, creating a temporary environment, installing dependencies, and executing the code](fig/uv-pep723-flow.png)
+![Flowchart showing uv taking a script with metadata, creating a temporary environment, installing dependencies, and executing the code](fig/uv-pep723-flow.png){alt="Flowchart showing uv taking a script with metadata, creating a temporary environment, installing dependencies, and executing the code"}
 
 We can add a special comment block at the top of our script:
 
@@ -173,8 +167,7 @@ script immediately, without messing up their own python environments.
 
 ## Beyond Python: The `pixibang`{.verbatim}
 
-PEP 723 is fantastic for installable Python packages \[fn:: most often
-this means things you can find on [PyPI](https://pypi.org/)).
+PEP 723 is fantastic for installable Python packages [^1].
 
 However, for scientific software, we often rely on compiled binaries and
 libraries that are not Python packages—things like `LAMMPS`{.verbatim},
@@ -194,7 +187,7 @@ stack.
 
 ### Example: Running minimizations with eOn and PET-MAD
 
-Let's write a script that drives a geometry minimization [^1]. This
+Let's write a script that drives a geometry minimization [^2]. This
 requires:
 
 [**Metatrain/Torch**](https://docs.metatensor.org/metatrain/latest/index.html)
@@ -308,11 +301,11 @@ The magic happens in this line:
 
 This is a chain of tools:
 
-1.  **pixi exec**: Create an environment with `pixi`{.verbatim}.
-2.  **–spec eon**: Explicitly request the `eon`{.verbatim} package
+1.  **`pixi exec`{.verbatim}**: Create an ephemeral environment with `pixi`{.verbatim}.
+2.  **`--spec eon`{.verbatim}**: Explicitly request the `eon`{.verbatim} package
     (which contains the binary `eonclient`{.verbatim}).
-3.  **–spec uv**: Explicitly request `uv`{.verbatim}.
-4.  **– uv run**: Once the outer environment exists with
+3.  **`--spec uv`{.verbatim}**: Explicitly request `uv`{.verbatim}.
+4.  **`-- uv run`{.verbatim}**: Once the outer environment exists with
     `eOn`{.verbatim} and `uv`{.verbatim}, it hands control over to
     `uv run`{.verbatim}.
 5.  **PEP 723**: `uv run`{.verbatim} reads the script comments and
@@ -322,10 +315,7 @@ This is a chain of tools:
 This gives us the best of both worlds: `pixi` provides the compiled
 binaries, and `uv` handles the fast Python resolution.
 
-```{=org}
-#+RESULTS[aa278f3c87957881f9fbc5dc632c76d1fc12d2ee]:
-```
-![Diagram showing the nested layers: Pixi providing system binaries like eonclient, wrapping UV which provides Python libraries like numpy, both supporting the script](fig/pixi-uv-stack.png)
+![Diagram showing the nested layers: Pixi providing system binaries like eonclient, wrapping UV which provides Python libraries like numpy, both supporting the script](fig/pixi-uv-stack.png){alt="Diagram showing the nested layers: Pixi providing system binaries like eonclient, wrapping UV which provides Python libraries like numpy, both supporting the script"}
 
 ### The Result
 
@@ -419,10 +409,12 @@ So we get the same result, but with more steps…
 
 ### Key Features of the Pixibang
 
-1.  **The Shebang:** `#!/usr/bin/env -S pixi run python`{.verbatim}
-    tells the shell to use `pixi`{.verbatim} to execute the script.
-2.  **Channels:** We can specify `conda-forge`{.verbatim} (for general
-    tools) and `lab-cosmo`{.verbatim} (where the EON package lives).
+1.  **The Shebang:** `#!/usr/bin/env -S pixi exec --spec eon --spec uv -- uv run`{.verbatim}
+    tells the shell to use `pixi`{.verbatim} to create the outer
+    environment and hand execution to `uv run`{.verbatim}.
+2.  **Channels:** By default `pixi`{.verbatim} resolves packages from
+    `conda-forge`{.verbatim} (which hosts `eon`{.verbatim}), and extra
+    channels can be added with `--channel`{.verbatim} when needed.
 3.  **Binary Access:** Because we listed `eon`{.verbatim} in the
     dependencies, the `eonclient`{.verbatim} binary is automatically
     downloaded and added to the path when the script runs.
@@ -447,7 +439,7 @@ or `pixi`{.verbatim}) fits best?
 
 ::: solution
 1.  **uv (PEP 723):** Perfect for pure Python dependencies like
-    ~~matplotlib~~. It's fast and standard.
+    `matplotlib`{.verbatim}. It's fast and standard.
 2.  **pixi:** Perfect here. `openmm`{.verbatim} and `ffmpeg`{.verbatim}
     are complex binary dependencies that are often painful to install
     via `pip`{.verbatim} alone.
@@ -465,8 +457,8 @@ or `pixi`{.verbatim}) fits best?
   **Use Case**       HPC / Heavy Simulations                Analysis / Prototyping
   ------------------ -------------------------------------- ----------------------------------
 
-While the Python version seems easier to setup, the eOn C++ client is
-often more performant, and equally trivial with the c.
+While the Python version seems easier to set up, the eOn C++ client is
+often more performant, and equally trivial to run with a pixibang.
 
 ::: keypoints
 -   **PEP 723** allows inline metadata for Python dependencies.
@@ -479,6 +471,9 @@ often more performant, and equally trivial with the c.
     complex scientific workflows.
 :::
 
-[^1]: A subset of the [Cookbook
+[^1]: Most often this means packages you can find on
+    [PyPI](https://pypi.org/).
+
+[^2]: A subset of the [Cookbook
     recipe](https://atomistic-cookbook.org/examples/eon-pet-neb/eon-pet-neb.html)
     for saddle point optimization

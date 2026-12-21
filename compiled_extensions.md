@@ -13,11 +13,14 @@ exercises: 15
 :::
 
 ::: objectives
--   Construct a Python extension module from a Fortran kernel using
-    Meson.
--   Configure a build-backend for compiled extensions using
-    `meson-python`{.verbatim}.
--   Setup a CI pipeline to generate binary wheels for distribution.
+-   Compile a Fortran computational kernel into a Python extension
+    module with `f2py`{.verbatim} and inspect its generated Meson build
+    files.
+-   Explain how compiled shared objects are installed into
+    `site-packages`{.verbatim} and orchestrated by build backends such
+    as `meson-python`{.verbatim}.
+-   Describe how `cibuildwheel`{.verbatim} and the Manylinux standard
+    produce portable binary wheels across platforms.
 :::
 
 ## The Shared Object Reality
@@ -43,10 +46,7 @@ Compilation
 Bundling
 :   Packaging shared objects into Wheels (`.whl`).
 
-```{=org}
-#+RESULTS[7d9cff6afb9ca6283d98e4f2de3212a6711bfa6e]:
-```
-![Flowchart showing f2py converting Fortran source into C wrappers, which are then compiled into a shared object](fig/compiled-extension-flow.png)
+![Flowchart showing f2py converting Fortran source into C wrappers, which are then compiled into a shared object](fig/compiled-extension-flow.png){alt="Flowchart showing f2py converting Fortran source into C wrappers, which are then compiled into a shared object"}
 
 ## The Computational Kernel in Fortran
 
@@ -129,9 +129,6 @@ uv run f2py -c geometry.f90 -m tmp --build-dir tmp_out
 ::: spoiler
 ### Build output
 
-```{=org}
-#+RESULTS[20faf83b1c6e3a245d6a8c4d9a9142afc5f8c878]:
-```
 ``` bash
 ❯ f2py -c geometry.f90 -m tmp --build-dir tmp_out
 Cannot use distutils backend with Python>=3.12, using meson backend instead.
@@ -152,8 +149,8 @@ Building modules...
     Wrote C/API module "tmp" to file "./tmpmodule.c"
 The Meson build system
 Version: 1.10.1
-Source dir: /home/rgoswami/Git/Github/epfl/pixi_envs/teaching/python_packaging_workbench/python_packaging_workbench/org_src/episodes/data/chemlib/src/chemlib/tmp_out
-Build dir: /home/rgoswami/Git/Github/epfl/pixi_envs/teaching/python_packaging_workbench/python_packaging_workbench/org_src/episodes/data/chemlib/src/chemlib/tmp_out/bbdir
+Source dir: /path/to/chemlib/src/chemlib/tmp_out
+Build dir: /path/to/chemlib/src/chemlib/tmp_out/bbdir
 Build type: native build
 Project name: tmp
 Project version: 0.1
@@ -169,8 +166,8 @@ Build targets in project: 1
 
 Found ninja-1.13.2 at /usr/bin/ninja
 INFO: autodetecting backend as ninja                                    
-INFO: calculating backend command to run: /usr/bin/ninja -C /home/rgoswami/Git/Github/epfl/pixi_envs/teaching/python_packaging_workbench/python_packaging_workbench/org_src/episodes/data/chemlib/src/chemlib/tmp_out/bbdir
-ninja: Entering directory `/home/rgoswami/Git/Github/epfl/pixi_envs/teaching/python_packaging_workbench/python_packaging_workbench/org_src/episodes/data/chemlib/src/chemlib/tmp_out/bbdir'
+INFO: calculating backend command to run: /usr/bin/ninja -C /path/to/chemlib/src/chemlib/tmp_out/bbdir
+ninja: Entering directory `/path/to/chemlib/src/chemlib/tmp_out/bbdir'
 [7/7] Linking target tmp.cpython-314-x86_64-linux-gnu.so
 ```
 :::
@@ -182,9 +179,6 @@ cd data/chemlib/src/chemlib
 ls tmp_out
 ```
 
-```{=org}
-#+RESULTS[34549299827e23e98710f15aade665ec57200c08]:
-```
 ``` bash
 bbdir
 geometry.f90
@@ -202,9 +196,6 @@ cat data/chemlib/src/chemlib/tmp_out/meson.build
 ::: spoiler
 ### Generated `meson.build`
 
-```{=org}
-#+RESULTS[73fb781ddafa8f4345dd79fe1901e69685c5721c]:
-```
 ``` meson
 project('tmp',
         ['c', 'fortran'],
@@ -309,15 +300,14 @@ uv run python -c "import site; print(site.getsitepackages()[0])"
 
 ::: solution
 ``` bash
-
-1. Get the path
+# 1. Get the path
 SITE_PACKAGES=$(uv run python -c "import site; print(site.getsitepackages()[0])")
 
-2. Copy the artifact
+# 2. Copy the artifact
 cp src/chemlib/tmp.cpython*.so "$SITE_PACKAGES/"
 
-3. Move away and test
-cd ~ uv run python -c "import tmp; print(tmp.calc_distance([0,0,0], [1,1,1]))"
+# 3. Move away and test
+cd ~ && uv run python -c "import tmp; print(tmp.calc_distance([0,0,0], [1,1,1]))"
 ```
 :::
 :::
@@ -351,7 +341,7 @@ The `.so` file you just generated links against:
 
 -   The specific version of Python on your machine.
 -   The system C library (glibc) on your machine.
--   The CPU architecture (x86~64~, ARM64) of your machine.
+-   The CPU architecture (`x86_64`, `ARM64`) of your machine.
 
 If you email this file to a colleague running Windows, or even a
 different version of Linux, it will crash.
@@ -373,10 +363,7 @@ environments (often using Docker or virtual machines), compile the code,
 fix the library linkages (bundling dependencies), and produce the final
 artifacts.
 
-```{=org}
-#+RESULTS[1061dd6a825e3f5e97fb9e7207014d5007c76398]:
-```
-![Diagram showing a single source repository being split by cibuildwheel into multiple OS-specific binary wheels uploaded to PyPI](fig/cibuildwheel-matrix.png)
+![Diagram showing a single source repository being split by cibuildwheel into multiple OS-specific binary wheels uploaded to PyPI](fig/cibuildwheel-matrix.png){alt="Diagram showing a single source repository being split by cibuildwheel into multiple OS-specific binary wheels uploaded to PyPI"}
 
 ::: challenge
 ## Challenge: Conceptualizing the Pipeline

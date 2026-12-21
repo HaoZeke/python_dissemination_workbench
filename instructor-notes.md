@@ -2,7 +2,7 @@
 title: "Instructor Notes"
 ---
 
-# Overall Lesson Design
+## Overall Lesson Design
 
 This lesson follows a progressive arc from standalone scripts to
 published packages with compiled extensions. Each episode builds on the
@@ -18,7 +18,7 @@ package with Fortran extensions. You do not need domain expertise to
 teach this lesson; the chemistry content is deliberately minimal and
 serves only as a realistic motivating example.
 
-# Before the Workshop
+## Before the Workshop
 
 -   Ensure learners have `pixi`{.verbatim} and `uv`{.verbatim} installed
     (see the Setup page).
@@ -30,9 +30,9 @@ serves only as a realistic motivating example.
 -   Pre-download the example data files if you expect connectivity
     issues.
 
-# Episode-Specific Notes
+## Episode-Specific Notes
 
-## Writing Reproducible Python (20 min teaching / 10 min exercises)
+### Writing Reproducible Python (20 min teaching / 10 min exercises)
 
 -   Start by asking learners how they currently share scripts. This
     surfaces the pain points that the lesson addresses.
@@ -41,10 +41,10 @@ serves only as a realistic motivating example.
     users. Emphasize that this is a new standard and not yet widely
     adopted.
 -   The `pixi`{.verbatim} task runner integration is optional but useful
-    for showing how system-level dependencies (like `ase`{.verbatim})
+    for showing how system-level dependencies (like `eon`{.verbatim})
     can be pinned alongside Python dependencies.
 
-## Modules, Packages, and The Search Path (15 min teaching / 5 min exercises)
+### Modules, Packages, and The Search Path (15 min teaching / 5 min exercises)
 
 -   Learners often confuse "module" (a single `.py`{.verbatim} file)
     with "package" (a directory with `__init__.py`{.verbatim}). Draw the
@@ -55,7 +55,7 @@ serves only as a realistic motivating example.
     searches the entire filesystem. Clarify that it only searches
     `sys.path`{.verbatim} entries.
 
-## The Project Standard: pyproject.toml (20 min teaching / 10 min exercises)
+### The Project Standard: pyproject.toml (20 min teaching / 10 min exercises)
 
 -   This is the densest episode. Consider a short break before it.
 -   The `src`{.verbatim} layout is non-obvious to beginners. Explain
@@ -68,7 +68,7 @@ serves only as a realistic motivating example.
     redirect to `pyproject.toml`{.verbatim} as the current standard (PEP
     621).
 
-## Quality Assurance: Testing and Linting (20 min teaching / 10 min exercises)
+### Quality Assurance: Testing and Linting (20 min teaching / 10 min exercises)
 
 -   Learners often resist testing because their code "works." Frame
     testing as a way to save time when refactoring or onboarding new
@@ -79,7 +79,7 @@ serves only as a realistic motivating example.
     critical concept. Make sure learners understand why linters and test
     frameworks should not be runtime dependencies.
 
-## Release Engineering: Logs and Artifacts (25 min teaching / 15 min exercises)
+### Release Engineering: Logs and Artifacts (25 min teaching / 15 min exercises)
 
 -   The `towncrier`{.verbatim} fragment workflow may feel heavyweight
     for small projects. Acknowledge this and explain that it scales well
@@ -90,7 +90,7 @@ serves only as a realistic motivating example.
 -   Common issue: package name collisions on Test PyPI. Have learners
     use unique suffixes (e.g., `chemlib-<username>`{.verbatim}).
 
-## If It Isn't Documented, It Doesn't Exist (25 min teaching / 15 min exercises)
+### If It Isn't Documented, It Doesn't Exist (25 min teaching / 15 min exercises)
 
 This episode focuses on docstrings and Sphinx. It assumes learners
 already have a working, tested package with a release pipeline.
@@ -99,9 +99,9 @@ already have a working, tested package with a release pipeline.
     docstring" exercise gives learners an immediate, tangible skill even
     if they never set up Sphinx.
 -   Sphinx configuration can feel overwhelming. The episode uses a
-    minimal `conf.py`{.verbatim} with only three extensions:
-    `autoapi`{.verbatim}, `viewcode`{.verbatim}, and
-    `intersphinx`{.verbatim}. Resist the urge to add more.
+    minimal `conf.py`{.verbatim} with four extensions:
+    `napoleon`{.verbatim}, `autoapi`{.verbatim}, `viewcode`{.verbatim},
+    and `intersphinx`{.verbatim}. Resist the urge to add more.
 -   The Shibuya theme is recommended for its clean modern look, but any
     theme works. If learners prefer Read the Docs, that is fine.
 -   The `intersphinx`{.verbatim} challenge is a "wow" moment for many
@@ -123,7 +123,7 @@ already have a working, tested package with a release pipeline.
 -   If time is short, the PR preview can be skipped or shown as a demo.
     The core value of the episode is docstrings + Sphinx + autoapi.
 
-## The Gatekeeper: Continuous Integration (20 min teaching / 10 min exercises)
+### The Gatekeeper: Continuous Integration (20 min teaching / 10 min exercises)
 
 This episode follows naturally from Quality Assurance (local hooks) and
 Release Engineering (manual publishing). It closes the loop by
@@ -146,13 +146,14 @@ Documentation episode, so the YAML structure should not be entirely new.
 -   The release job at the end ties back to `uvx twine`{.verbatim} from
     Release Engineering. Emphasize that `needs: check`{.verbatim} means
     a broken build is never published.
--   Common issue: Windows path separators. If a learner has hardcoded
-    `/`{.verbatim} in file paths, the Windows job will fail. This loops
-    back to `pathlib`{.verbatim} from the very first episode.
+-   Common issue: cross-platform path separators. If a learner has
+    hardcoded Windows `\`{.verbatim} separators in file paths, the
+    Linux and macOS jobs will fail. This loops back to
+    `pathlib`{.verbatim} from the very first episode.
 -   If time is short, skip the matrix and just show the basic single-OS
     pipeline. The matrix can be assigned as homework.
 
-## Compiled Extensions: The Shared Object Pipeline (35 min teaching / 15 min exercises)
+### Compiled Extensions: The Shared Object Pipeline (35 min teaching / 15 min exercises)
 
 This is the most advanced episode and serves as the capstone of the
 lesson. By this point learners have the full toolchain (packaging,
@@ -180,9 +181,9 @@ problem.
     follow along conceptually; the `f2py`{.verbatim} output is shown in
     the lesson.
 
-# Suggested Workshop Schedules
+## Suggested Workshop Schedules
 
-## Half-Day Workshop (3.5 hours, episodes 1-5)
+### Half-Day Workshop (3.5 hours, episodes 1-5)
 
   Time            Activity
   --------------- ---------------------------------
@@ -199,13 +200,13 @@ This covers the core "script to published package" arc. Documentation,
 CI, and Compiled Extensions can be assigned as self-study or covered in
 a follow-up session.
 
-## Shorter Session (2 hours, episodes 1-4)
+### Shorter Session (2 hours, episodes 1-4)
 
 Cover Scripts through Quality Assurance. This gives learners a complete
 workflow from script to tested package and can be done without internet
 access (no publishing step).
 
-## Full-Day Workshop (all 8 episodes)
+### Full-Day Workshop (all 8 episodes)
 
   Time            Activity
   --------------- ---------------------------------
@@ -223,7 +224,7 @@ access (no publishing step).
   14:50 - 15:00   **Break**
   15:00 - 15:30   Apply to your own project (Q&A)
 
-# Timing Guide
+## Timing Guide
 
   Episode                  Teaching      Exercises    Total
   ------------------------ ------------- ------------ -------------
@@ -243,7 +244,7 @@ stop after Quality Assurance. For a full-day workshop, cover all eight
 episodes with Documentation and CI in the late morning and Compiled
 Extensions after lunch.
 
-# Common Pitfalls
+## Common Pitfalls
 
 -   Learners on Windows may have PATH issues with `pixi`{.verbatim} and
     `uv`{.verbatim} after installation. Have them restart their
@@ -276,7 +277,7 @@ Extensions after lunch.
     version. If learners see different lint results locally vs in CI,
     version mismatch is usually the cause.
 
-# Accessibility and Inclusivity
+## Accessibility and Inclusivity
 
 -   All diagrams in the lesson have alt-text descriptions. If projecting
     slides, read the diagram aloud for visually impaired learners.

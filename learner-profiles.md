@@ -2,7 +2,7 @@
 title: "Learner Profiles"
 ---
 
-# Ana: The Grad Student with a Growing Codebase
+## Ana: The Grad Student with a Growing Codebase
 
 Ana is a second-year PhD student in computational chemistry. She writes
 Python scripts daily to process simulation data and generate plots. Her
@@ -17,7 +17,7 @@ with uv**, and **quality assurance**. She needs to learn how to turn her
 collection of scripts into an installable package and add basic tests so
 her labmates can trust the code.
 
-# Raj: The Postdoc Who Needs Reproducibility
+## Raj: The Postdoc Who Needs Reproducibility
 
 Raj is a postdoc in materials science. He has published two papers where
 reviewers asked for the analysis code, and each time he spent days
@@ -31,7 +31,7 @@ scripts**, **release engineering**, and **compiled extensions**. He
 needs to learn how to declare dependencies, pin versions, and build
 binary wheels that include his Fortran code.
 
-# Sofia: The RSE Supporting a Research Group
+## Sofia: The RSE Supporting a Research Group
 
 Sofia is a Research Software Engineer embedded in a physics department.
 She maintains three internal Python packages and helps researchers
@@ -45,7 +45,7 @@ projects. The episodes on **pyproject.toml with uv**, **quality
 assurance**, **release engineering**, and **compiled extensions** are
 directly relevant to her daily work.
 
-# Liam: The Master's Student Starting From Scratch
+## Liam: The Master's Student Starting From Scratch
 
 Liam is a first-year Master's student in bioinformatics. He has taken
 one Python course and can write basic scripts with `pandas`{.verbatim}.
@@ -58,7 +58,7 @@ Liam should start from the very beginning of the lesson. The episodes on
 conceptual foundation he needs before moving on to packaging and
 tooling.
 
-# Elena: The PI Who Wants Better Group Practices
+## Elena: The PI Who Wants Better Group Practices
 
 Elena is a tenure-track professor who leads a computational materials
 science group of eight students and postdocs. She has noticed that
@@ -72,7 +72,7 @@ practices group-wide. The episodes on **quality assurance**, **release
 engineering**, and **CI/CD** are most relevant to her goal of
 establishing reproducible lab standards.
 
-# Marco: The Domain Scientist with Legacy Fortran
+## Marco: The Domain Scientist with Legacy Fortran
 
 Marco is a senior PhD student in theoretical chemistry. His group
 maintains a Fortran codebase (\~15k lines) for electronic structure

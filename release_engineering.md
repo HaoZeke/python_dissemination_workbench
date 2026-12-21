@@ -1,6 +1,3 @@
-```{=org}
-#+PROPERTY: header-args:bash :results output :exports both :cache yes :wrap src bash
-```
 ---
 title: "Release Engineering: Logs and Artifacts"
 teaching: 25
@@ -18,7 +15,7 @@ exercises: 15
 -   Publish packages to TestPyPI using `uvx twine`{.verbatim}.
 :::
 
-# The Changelog Problem
+## The Changelog Problem
 
 Before we publish code, we need to tell our users what changed. The
 naive way is to edit a `CHANGELOG.md`{.verbatim} file manually. **The
@@ -26,12 +23,9 @@ Problem:** If two people define a new feature in a Pull Request, they
 both edit the top of `CHANGELOG.md`{.verbatim}. This causes **Merge
 Conflicts**.
 
-```{=org}
-#+RESULTS[6ff334cf65755111435e734967c8cc777ccfe9ee]:
-```
-![Comparison diagram showing manual changelog edits causing merge conflicts versus towncrier compiling separate fragment files](fig/towncrier-flow.png)
+![Comparison diagram showing manual changelog edits causing merge conflicts versus towncrier compiling separate fragment files](fig/towncrier-flow.png){alt="Comparison diagram showing manual changelog edits causing merge conflicts versus towncrier compiling separate fragment files"}
 
-## Solution: Towncrier
+### Solution: Towncrier
 
 **Towncrier** solves this by using "News Fragments". Instead of editing
 one big file, you create a tiny file for each change.
@@ -45,10 +39,12 @@ uv add --dev towncrier
 
 Add the configuration to `pyproject.toml`{.verbatim}:
 
-    [tool.towncrier]
-    package = "chemlib"
-    filename = "CHANGELOG.md"
-    directory = "news"
+``` toml
+[tool.towncrier]
+package = "chemlib"
+filename = "CHANGELOG.md"
+directory = "news"
+```
 
 Now, create the news directory:
 
@@ -56,7 +52,7 @@ Now, create the news directory:
 mkdir news
 ```
 
-### Creating a News Fragment
+#### Creating a News Fragment
 
 Imagine we just added the `center_of_mass`{.verbatim} function. We
 create a file in `news/`{.verbatim}. The name must end with the type of
@@ -81,7 +77,7 @@ Towncrier will:
 
 No merge conflicts, ever!
 
-# Building Artifacts
+## Building Artifacts
 
 Now that our docs are ready, we need to package our code. Python uses
 two formats:
@@ -89,10 +85,7 @@ two formats:
 1.  **sdist (.tar.gz):** The raw source code.
 2.  **Wheel (.whl):** A pre-built, ready-to-install archive.
 
-```{=org}
-#+RESULTS[ff6cc63b07955e43a56fff3cca469220ced75d78]:
-```
-![Flowchart showing source code processed by uv build into sdist tarball and wheel file](fig/python-artifacts.png)
+![Flowchart showing source code processed by uv build into sdist tarball and wheel file](fig/python-artifacts.png){alt="Flowchart showing source code processed by uv build into sdist tarball and wheel file"}
 
 With `uv`{.verbatim}, building is trivial:
 
@@ -106,16 +99,11 @@ Building wheel...
 Successfully built dist/chemlib-0.1.0.tar.gz and dist/chemlib-0.1.0-py3-none-any.whl
 ```
 
-# Publishing to TestPyPI
+## Publishing to TestPyPI
 
 We are finally ready to ship.
 
-```{=org}
-#+RESULTS[ab7a391f9af12161a48e2f2e034cb705edbe2b21]:
-```
-![](../../episodes/fig/publish-workflow.png)
-
-![Sequence showing developer using uvx twine with an API token to upload artifacts to TestPyPI](fig/publish-workflow.png)
+![Sequence showing developer using uvx twine with an API token to upload artifacts to TestPyPI](fig/publish-workflow.png){alt="Sequence showing developer using uvx twine with an API token to upload artifacts to TestPyPI"}
 
 ::: callout
 **Warning:** The real PyPI is permanent. For this workshop, we use
@@ -126,27 +114,34 @@ default, PyPI is used for resolution.
 **Step 1: Get a Token**
 
 1.  Go to [TestPyPI](https://test.pypi.org/) and create an account.
-2.  Go to Settings -\> API Tokens -\> Create "Entire account" token.
-3.  Copy the token (starts with `pypi-`{.verbatim}).
+2.  Go to Settings -\> API Tokens -\> Create an "Entire account" token
+    for your first upload (project-scoped tokens require the project to
+    exist first; once uploaded, replace it with a project-scoped token).
+3.  Copy the token (starts with `pypi-`{.verbatim}) and export it as an
+    environment variable rather than pasting it into shell history:
+    `export TWINE_PASSWORD="pypi-..."`{.verbatim}.
 
 **Step 2: Upload using Twine** We don't need to install
 `twine`{.verbatim} permanently. We can use `uvx`{.verbatim} (the tool
 execution runner) to fetch and run it in one go.
 
 ``` bash
-# Replace __token__ with your actual token value
+# Set TWINE_PASSWORD to your TestPyPI API token before running
 uvx twine upload \
     --repository testpypi \
     --username __token__ \
-    --password pypi-AgENdGVzdC5we... \
+    --password "$TWINE_PASSWORD" \
     dist/*
 ```
 
 If successful, you can now see your package on the TestPyPI website, and
-can be installed with
+install it with:
 
 ``` bash
-uv pip install -i "TEST_PYPI_URL"
+uv pip install \
+    --index-url https://test.pypi.org/simple/ \
+    --extra-index-url https://pypi.org/simple/ \
+    chemlib
 ```
 
 ::: challenge
@@ -157,7 +152,7 @@ You have built the artifact. Now prove it works!
 Upload your package to TestPyPI using the credentials you generated.
 
 Create a one-line script `check_install.py`{.verbatim}:
-`import chemlib; print(chemlib.file)`{.verbatim}.
+`import chemlib; print(chemlib.__file__)`{.verbatim}.
 
 Use `uv run`{.verbatim} to execute this script, but force it to install
 your package from TestPyPI.
@@ -177,23 +172,23 @@ main PyPI.
 uvx twine upload --repository testpypi dist/*
 ```
 
-1.  Verify: We use `--with chemlib`{.verbatim} to request an ephemeral
+2.  Verify: We use `--with chemlib`{.verbatim} to request an ephemeral
     environment containing our package.
 
 ``` bash
-echo "import chemlib; print('Success:', chemlib.file)" > check_install.py
+echo "import chemlib; print('Success:', chemlib.__file__)" > check_install.py
 uv run --extra-index-url https://test.pypi.org/simple/ --with chemlib check_install.py
 ```
 
 Output:
 
 ``` example
-Success: .../uv/.../site-packages/chemlib/init.py
+Success: .../uv/.../site-packages/chemlib/__init__.py
 ```
 :::
 :::
 
-# Automating Release (GitHub Actions)
+## Automating Release (GitHub Actions)
 
 ::: caution
 **Warning:** This may **not be a good idea**, since PyPI releases cannot
