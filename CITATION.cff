@@ -1,9 +1,3 @@
-# This template CITATION.cff file was generated with cffinit.
-# Visit https://bit.ly/cffinit to replace its contents
-# with information about your lesson.
-# Remember to update this file periodically, 
-# ensuring that the author list and other fields remain accurate.
-
 cff-version: 1.2.0
 title: Python Dissemination
 message: >-
@@ -17,7 +11,9 @@ authors:
     family-names: Goswami
     affiliation: EPFL
     orcid: https://orcid.org/0000-0002-2393-8056
-repository-code: 'https://github.com/HaoZeke/python_packaging_workbench'
+version: "0.2.0"
+date-released: "2026-12-17"
+repository-code: 'https://github.com/HaoZeke/python_dissemination_workbench'
 url: 'https://pydissem.rgoswami.me'
 abstract: >-
   Crash course for novice Python users to effectively build and share python

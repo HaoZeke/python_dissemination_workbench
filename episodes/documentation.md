@@ -18,7 +18,7 @@ exercises: 15
 -   Deploy documentation to the web using GitHub Pages.
 :::
 
-# The Documentation Gap
+## The Documentation Gap
 
 Our `chemlib`{.verbatim} package now has tests, a changelog, and a
 release pipeline. A collaborator can install it from TestPyPI with a
@@ -30,12 +30,9 @@ Without documentation, the only option is to read the source code. That
 works for you (the author), but it does not scale. New users, reviewers,
 and your future self all benefit from a browsable, searchable reference.
 
-```{=org}
-#+RESULTS[05f9cf2ac8b7aebc44cfaff010715962487ba99e]:
-```
-![Diagram showing source code with docstrings and conf.py feeding into Sphinx with autoapi, producing an HTML site with index and API reference pages](fig/docs-pipeline.png)
+![Diagram showing source code with docstrings and conf.py feeding into Sphinx with autoapi, producing an HTML site with index and API reference pages](fig/docs-pipeline.png){alt="Diagram showing source code with docstrings and conf.py feeding into Sphinx with autoapi, producing an HTML site with index and API reference pages"}
 
-# Writing Good Docstrings
+## Writing Good Docstrings
 
 The foundation of automated documentation is the **docstring**: a string
 literal that appears as the first statement of a function, class, or
@@ -45,29 +42,31 @@ tools like Sphinx extract it to build reference pages.
 The NumPy docstring style is the most common in scientific Python. Let's
 update `src/chemlib/geometry.py`{.verbatim} with proper docstrings:
 
-    import numpy as np
+``` python
+import numpy as np
 
 
-    def center_of_mass(atoms):
-        """Calculate the geometric center of mass of a set of atoms.
+def center_of_mass(atoms):
+    """Calculate the geometric center of mass of a set of atoms.
 
-        Parameters
-        ----------
-        atoms : list of list of float
-            A list of 3D coordinates, where each element is ``[x, y, z]``.
+    Parameters
+    ----------
+    atoms : list of list of float
+        A list of 3D coordinates, where each element is ``[x, y, z]``.
 
-        Returns
-        -------
-        numpy.ndarray
-            The mean position as a 1D array of shape ``(3,)``.
+    Returns
+    -------
+    numpy.ndarray
+        The mean position as a 1D array of shape ``(3,)``.
 
-        Examples
-        --------
-        >>> center_of_mass([[0, 0, 0], [2, 0, 0]])
-        array([1., 0., 0.])
-        """
-        data = np.array(atoms)
-        return np.mean(data, axis=0)
+    Examples
+    --------
+    >>> center_of_mass([[0, 0, 0], [2, 0, 0]])
+    array([1., 0., 0.])
+    """
+    data = np.array(atoms)
+    return np.mean(data, axis=0)
+```
 
 ::: callout
 You can verify docstrings interactively at any time:
@@ -120,7 +119,7 @@ def distance(r_a, r_b):
 :::
 :::
 
-# Setting Up Sphinx
+## Setting Up Sphinx
 
 **Sphinx** is the standard documentation generator in the Python
 ecosystem. It reads source files (reStructuredText or Markdown), follows
@@ -150,37 +149,44 @@ mkdir -p docs/source
 
 Create the Sphinx configuration file `docs/source/conf.py`{.verbatim}:
 
-    import os
-    import sys
+``` python
+import os
+import sys
 
-    # -- Path setup --------------------------------------------------------------
-    sys.path.insert(0, os.path.abspath("../../src"))
+# -- Path setup --------------------------------------------------------------
+sys.path.insert(0, os.path.abspath("../../src"))
 
-    # -- Project information -----------------------------------------------------
-    project = "chemlib"
-    author = "Your Name"
+# -- Project information -----------------------------------------------------
+project = "chemlib"
+author = "Your Name"
 
-    # -- Extensions --------------------------------------------------------------
-    extensions = [
-        "autoapi.extension",       # Auto-generates API pages from source
-        "sphinx.ext.viewcode",     # Adds [source] links to API docs
-        "sphinx.ext.intersphinx",  # Cross-links to NumPy, Python docs
-    ]
+# -- Extensions --------------------------------------------------------------
+extensions = [
+    "sphinx.ext.napoleon",     # Parses NumPy- and Google-style docstrings
+    "autoapi.extension",       # Auto-generates API pages from source
+    "sphinx.ext.viewcode",     # Adds [source] links to API docs
+    "sphinx.ext.intersphinx",  # Cross-links to NumPy, Python docs
+]
 
-    # -- AutoAPI -----------------------------------------------------------------
-    autoapi_dirs = ["../../src"]   # Where to find the package source
-    autoapi_type = "python"
+# -- AutoAPI -----------------------------------------------------------------
+autoapi_dirs = ["../../src"]   # Where to find the package source
+autoapi_type = "python"
 
-    # -- Intersphinx -------------------------------------------------------------
-    intersphinx_mapping = {
-        "python": ("https://docs.python.org/3", None),
-        "numpy": ("https://numpy.org/doc/stable", None),
-    }
+# -- Intersphinx -------------------------------------------------------------
+intersphinx_mapping = {
+    "python": ("https://docs.python.org/3", None),
+    "numpy": ("https://numpy.org/doc/stable", None),
+}
 
-    # -- Theme -------------------------------------------------------------------
-    html_theme = "shibuya"
+# -- Theme -------------------------------------------------------------------
+html_theme = "shibuya"
+```
 
-## What Each Extension Does
+### What Each Extension Does
+
+`napoleon`{.verbatim}
+:   Parses NumPy-style (`Parameters`, `Returns`, `Examples`) and
+    Google-style docstrings into structured Sphinx reStructuredText.
 
 `autoapi`{.verbatim}
 :   Scans your `src/`{.verbatim} directory and builds API reference
@@ -193,22 +199,24 @@ Create the Sphinx configuration file `docs/source/conf.py`{.verbatim}:
 
 `intersphinx`{.verbatim}
 :   Enables cross-project linking. When you write
-    `` :class:\`numpy.ndarray\` ``{.verbatim} in a docstring, Sphinx
+    `` :class:`numpy.ndarray` ``{.verbatim} in a docstring, Sphinx
     automatically links to the NumPy documentation.
 
 Finally, create a minimal `docs/source/index.rst`{.verbatim}:
 
-    chemlib
-    =======
+``` rst
+chemlib
+=======
 
-    A small computational chemistry library used to learn Python packaging.
+A small computational chemistry library used to learn Python packaging.
 
-    .. toctree::
-       :maxdepth: 2
+.. toctree::
+   :maxdepth: 2
 
-       autoapi/index
+   autoapi/index
+```
 
-# Building the Documentation
+## Building the Documentation
 
 With everything in place, build the HTML output:
 
@@ -257,7 +265,7 @@ appear immediately without reinstalling the package.
 :::
 :::
 
-# Deploying to the Web
+## Deploying to the Web
 
 Building locally is useful during development, but you ultimately want
 the documentation available online. The most common approach in the
@@ -274,51 +282,50 @@ push code. The pattern for documentation deployment is:
 3.  **Deploy:** On pushes to `main`{.verbatim}, publish the artifact to
     GitHub Pages.
 
-```{=html}
-<!-- -->
+``` yaml
+name: Documentation
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync --group docs
+
+      - name: Build documentation
+        run: uv run sphinx-build -b html docs/source docs/build/html
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: documentation
+          path: docs/build/html
+
+      - name: Deploy to GitHub Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: docs/build/html
 ```
-    name: Documentation
-
-    concurrency:
-      group: "pages"
-      cancel-in-progress: true
-
-    on:
-      push:
-        branches: [main]
-      pull_request:
-
-    jobs:
-      docs:
-        runs-on: ubuntu-latest
-        permissions:
-          contents: write
-
-        steps:
-          - uses: actions/checkout@v4
-            with:
-              fetch-depth: 0
-
-          - uses: astral-sh/setup-uv@v5
-
-          - name: Install dependencies
-            run: uv sync --group docs
-
-          - name: Build documentation
-            run: uv run sphinx-build -b html docs/source docs/build/html
-
-          - name: Upload artifact
-            uses: actions/upload-artifact@v4
-            with:
-              name: documentation
-              path: docs/build/html
-
-          - name: Deploy to GitHub Pages
-            if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-            uses: peaceiris/actions-gh-pages@v4
-            with:
-              github_token: ${{ secrets.GITHUB_TOKEN }}
-              publish_dir: docs/build/html
 
 ::: callout
 On pull requests the workflow builds the documentation and reports
@@ -327,7 +334,7 @@ never reach the live site, while still catching build errors before
 merge.
 :::
 
-## PR Previews
+### PR Previews
 
 Catching a broken build is useful, but what about **visual**
 regressions—a mangled table, a missing image, or a heading that renders
@@ -338,38 +345,37 @@ to finish, then posts a comment on the Pull Request with a link to a
 temporary hosted copy of the HTML output. Reviewers can click the link
 and see exactly what the documentation will look like before merging.
 
-```{=org}
-#+RESULTS[74d350f229fe7f6ee5fe37ad25a660d8fdf68879]:
-```
-![Diagram showing a PR triggering docs.yml, which uploads an artifact, then pr_comment.yml downloading it and posting a preview link as a PR comment](fig/pr-preview-flow.png)
+![Diagram showing a PR triggering docs.yml, which uploads an artifact, then pr_comment.yml downloading it and posting a preview link as a PR comment](fig/pr-preview-flow.png){alt="Diagram showing a PR triggering docs.yml, which uploads an artifact, then pr_comment.yml downloading it and posting a preview link as a PR comment"}
 
 Add this second workflow file
 `.github/workflows/pr_comment.yml`{.verbatim}:
 
-    name: Comment on pull request
+``` yaml
+name: Comment on pull request
 
-    on:
-      workflow_run:
-        workflows: ["Documentation"]
-        types: [completed]
+on:
+  workflow_run:
+    workflows: ["Documentation"]
+    types: [completed]
 
-    jobs:
-      pr_comment:
-        if: >-
-          github.event.workflow_run.event == 'pull_request' &&
-          github.event.workflow_run.conclusion == 'success'
-        runs-on: ubuntu-latest
-        permissions:
-          pull-requests: write
-          issues: write
-          actions: read
+jobs:
+  pr_comment:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      issues: write
+      actions: read
 
-        steps:
-          - uses: HaoZeke/doc-previewer@v0.0.1
-            with:
-              workflow_run_id: ${{ github.event.workflow_run.id }}
-              head_sha: ${{ github.event.workflow_run.head_sha }}
-              artifact_name: documentation
+    steps:
+      - uses: HaoZeke/doc-previewer@v1.0.0
+        with:
+          workflow_run_id: ${{ github.event.workflow_run.id }}
+          head_sha: ${{ github.event.workflow_run.head_sha }}
+          artifact_name: documentation
+```
 
 This uses a `workflow_run`{.verbatim} trigger, which means it only fires
 **after** `docs.yml`{.verbatim} completes. The two-workflow pattern is a
@@ -399,7 +405,7 @@ Rebuild the docs and inspect the output.
 
 ::: solution
 1.  **Yes.** Sphinx resolves the
-    `` :class:\`numpy.ndarray\` ``{.verbatim} role using the intersphinx
+    `` :class:`numpy.ndarray` ``{.verbatim} role using the intersphinx
     inventory downloaded from `numpy.org`{.verbatim}.
 2.  The link points to
     `https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html`{.verbatim}.
@@ -415,9 +421,10 @@ and uses it to resolve cross-references.
 -   **Docstrings** are the raw material for documentation. Use the NumPy
     style (`Parameters`{.verbatim}, `Returns`{.verbatim},
     `Examples`{.verbatim}) for scientific code.
--   `Sphinx`{.verbatim} with `autoapi`{.verbatim} generates a complete
-    API reference by scanning your source code, requiring no manual
-    `.rst`{.verbatim} files per module.
+-   `Sphinx`{.verbatim} with `napoleon`{.verbatim} and
+    `autoapi`{.verbatim} generates a complete API reference by scanning
+    your source code, requiring no manual `.rst`{.verbatim} files per
+    module.
 -   `intersphinx`{.verbatim} enables cross-project links (e.g., to
     NumPy, Python), making your documentation part of the broader
     ecosystem.

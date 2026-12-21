@@ -2,7 +2,7 @@
 title: "Reference"
 ---
 
-# Glossary
+## Glossary
 
 Abstract Dependency
 :   A dependency declaration with loose version constraints (e.g.,
@@ -211,9 +211,9 @@ Wheel
     installed without a build step. It is essentially a ZIP archive with
     a standardized layout.
 
-# Key Commands
+## Key Commands
 
-## `uv`{.verbatim} Commands
+### `uv`{.verbatim} Commands
 
   Command                                  Description
   ---------------------------------------- -----------------------------------------------------------
@@ -229,7 +229,7 @@ Wheel
   `uvx twine upload dist/*`{.verbatim}     Upload artifacts to PyPI
   `uvx <tool>`{.verbatim}                  Run a tool in an ephemeral environment
 
-## `pixi`{.verbatim} Commands
+### `pixi`{.verbatim} Commands
 
   Command                                        Description
   ---------------------------------------------- ----------------------------------------
@@ -238,7 +238,7 @@ Wheel
   `pixi run <task>`{.verbatim}                   Run a defined task
   `pixi exec --spec <pkg> -- <cmd>`{.verbatim}   Run a command with a package available
 
-## `ruff`{.verbatim} Commands
+### `ruff`{.verbatim} Commands
 
   Command                              Description
   ------------------------------------ ------------------------------------------
@@ -247,7 +247,7 @@ Wheel
   `ruff format .`{.verbatim}           Format code according to style rules
   `ruff format --check .`{.verbatim}   Check formatting without modifying files
 
-## `pytest`{.verbatim} Commands
+### `pytest`{.verbatim} Commands
 
   Command                                  Description
   ---------------------------------------- ----------------------------------------------------
@@ -256,7 +256,7 @@ Wheel
   `pytest -v`{.verbatim}                   Run tests with verbose output
   `pytest tests/test_file.py`{.verbatim}   Run tests from a specific file
 
-## `towncrier`{.verbatim} Commands
+### `towncrier`{.verbatim} Commands
 
   Command                                        Description
   ---------------------------------------------- -----------------------------------------------------------------------------------
@@ -264,30 +264,30 @@ Wheel
   `towncrier build --version X.Y.Z`{.verbatim}   Compile fragments into the changelog
   `towncrier build --yes`{.verbatim}             Compile fragments without confirmation
 
-## `prek`{.verbatim} Commands
+### `prek`{.verbatim} Commands
 
   Command                     Description
   --------------------------- ---------------------------------------------
   `prek`{.verbatim}           Run all configured pre-commit hooks
   `prek install`{.verbatim}   Install hooks into `.git/hooks/`{.verbatim}
 
-## `f2py`{.verbatim} / Meson Commands
+### `f2py`{.verbatim} / Meson Commands
 
   Command                                                    Description
   ---------------------------------------------------------- -----------------------------------------
   `f2py -c file.f90 -m modname`{.verbatim}                   Compile Fortran into a Python extension
   `f2py -c file.f90 -m modname --build-dir out`{.verbatim}   Compile with intermediate files visible
 
-## Sphinx Commands
+### Sphinx Commands
 
   Command                                                         Description
   --------------------------------------------------------------- -----------------------------
   `sphinx-quickstart`{.verbatim}                                  Initialize a docs directory
   `sphinx-build -b html docs/source docs/build/html`{.verbatim}   Build HTML documentation
 
-# Useful Links
+## Useful Links
 
-## Core Standards
+### Core Standards
 
 -   [Python Packaging User Guide](https://packaging.python.org/)
 -   [Writing
@@ -301,26 +301,26 @@ Wheel
 -   [PEP 751: Lock Files
     (pylock.toml)](https://peps.python.org/pep-0751/)
 
-## Tools
+### Tools
 
 -   [uv Documentation](https://docs.astral.sh/uv/)
 -   [pixi Documentation](https://pixi.prefix.dev/)
 -   [ruff Documentation](https://docs.astral.sh/ruff/)
 -   [pytest Documentation](https://docs.pytest.org/)
--   [prek Documentation](https://prek.j178.dev/cli/)
+-   [prek Documentation](https://prek.j178.dev/)
 -   [towncrier Documentation](https://towncrier.readthedocs.io/)
 -   [Sphinx Documentation](https://www.sphinx-doc.org/)
 -   [sphinx-autoapi
     Documentation](https://sphinx-autoapi.readthedocs.io/)
 
-## Build Systems
+### Build Systems
 
 -   [Meson Build System](https://mesonbuild.com/)
 -   [meson-python Documentation](https://meson-python.readthedocs.io/)
 -   [F2PY User Guide (NumPy)](https://numpy.org/doc/stable/f2py/)
 -   [cibuildwheel Documentation](https://cibuildwheel.pypa.io/)
 
-## Platforms
+### Platforms
 
 -   [Test PyPI](https://test.pypi.org/)
 -   [PyPI (Production)](https://pypi.org/)

@@ -148,7 +148,7 @@ title: "Reference"
 - [[https://pixi.prefix.dev/][pixi Documentation]]
 - [[https://docs.astral.sh/ruff/][ruff Documentation]]
 - [[https://docs.pytest.org/][pytest Documentation]]
-- [[https://prek.j178.dev/cli/][prek Documentation]]
+- [[https://prek.j178.dev/][prek Documentation]]
 - [[https://towncrier.readthedocs.io/][towncrier Documentation]]
 - [[https://www.sphinx-doc.org/][Sphinx Documentation]]
 - [[https://sphinx-autoapi.readthedocs.io/][sphinx-autoapi Documentation]]
