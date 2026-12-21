@@ -257,7 +257,7 @@
 <div class="accordion accordion-flush" id="accordionFlush6">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading6">
-        <a href="release_engineering.html">5. </a>
+        <a href="release_engineering.html">5. Release Engineering: Logs and Artifacts</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -362,9 +362,9 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Writing Reproducible Python</h1>
-        <p>Last updated on 2026-02-12 |
+        <p>Last updated on 2026-12-21 |
 
-        <a href="https://github.com/HaoZeke/python_packaging_workbench/edit/main/episodes/python_scripts.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
+        <a href="https://github.com/HaoZeke/python_dissemination_workbench/edit/main/episodes/python_scripts.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
 
 
@@ -560,8 +560,7 @@ installed can run your script immediately, without messing up their own
 python environments.</p>
 </section><section><h2 class="section-heading" id="beyond-python-the-pixibang">Beyond Python: The <code class="verbatim">pixibang</code>
 <a class="anchor" aria-label="anchor" href="#beyond-python-the-pixibang"></a></h2>
-<hr class="half-width"><p>PEP 723 is fantastic for installable Python packages [fn:: most often
-this means things you can find on <a href="https://pypi.org/" class="external-link">PyPI</a>).</p>
+<hr class="half-width"><p>PEP 723 is fantastic for installable Python packages <a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a>.</p>
 <p>However, for scientific software, we often rely on compiled binaries
 and libraries that are not Python packages—things like <code class="verbatim">LAMMPS</code>, <code class="verbatim">GROMACS</code>,
 or <strong>eOn</strong> <a href="https://eondocs.org" class="external-link">a server-client
@@ -577,7 +576,7 @@ script</a> to effectively replicate the PEP 723 experience, but for the
 entire system stack.</p>
 <div class="section level3">
 <h3 id="example-running-minimizations-with-eon-and-pet-mad">Example: Running minimizations with eOn and PET-MAD<a class="anchor" aria-label="anchor" href="#example-running-minimizations-with-eon-and-pet-mad"></a></h3>
-<p>Let’s write a script that drives a geometry minimization <a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a>. This
+<p>Let’s write a script that drives a geometry minimization <a href="#fn2" class="footnote-ref" id="fnref2"><sup>2</sup></a>. This
 requires:</p>
 <dl><dt><a href="https://docs.metatensor.org/metatrain/latest/index.html" class="external-link"><strong>Metatrain/Torch</strong></a></dt>
 <dd>
@@ -692,15 +691,19 @@ revision!</p>
 <p>The magic happens in this line: <code class="verbatim">#!/usr/bin/env -S pixi exec --spec eon --spec uv -- uv run</code></p>
 <p>This is a chain of tools:</p>
 <ol style="list-style-type: decimal"><li>
-<strong>pixi exec</strong>: Create an environment with <code class="verbatim">pixi</code>.</li>
+<strong><code class="verbatim">pixi exec</code></strong>: Create an
+ephemeral environment with <code class="verbatim">pixi</code>.</li>
 <li>
-<strong>–spec eon</strong>: Explicitly request the <code class="verbatim">eon</code> package (which contains the binary <code class="verbatim">eonclient</code>).</li>
+<strong><code class="verbatim">--spec eon</code></strong>:
+Explicitly request the <code class="verbatim">eon</code> package (which
+contains the binary <code class="verbatim">eonclient</code>).</li>
 <li>
-<strong>–spec uv</strong>: Explicitly request <code class="verbatim">uv</code>.</li>
+<strong><code class="verbatim">--spec uv</code></strong>: Explicitly
+request <code class="verbatim">uv</code>.</li>
 <li>
-<strong>– uv run</strong>: Once the outer environment exists with
-<code class="verbatim">eOn</code> and <code class="verbatim">uv</code>,
-it hands control over to <code class="verbatim">uv run</code>.</li>
+<strong><code class="verbatim">-- uv run</code></strong>: Once the
+outer environment exists with <code class="verbatim">eOn</code> and
+<code class="verbatim">uv</code>, it hands control over to <code class="verbatim">uv run</code>.</li>
 <li>
 <strong>PEP 723</strong>: <code class="verbatim">uv run</code> reads
 the script comments and installs the Python libraries (<code class="verbatim">ase</code>, <code class="verbatim">rgpycrumbs</code>).</li>
@@ -818,11 +821,11 @@ Final Energy:   -54.04261 eV</code></pre>
 <div class="section level3">
 <h3 id="key-features-of-the-pixibang">Key Features of the Pixibang<a class="anchor" aria-label="anchor" href="#key-features-of-the-pixibang"></a></h3>
 <ol style="list-style-type: decimal"><li>
-<strong>The Shebang:</strong> <code class="verbatim">#!/usr/bin/env -S pixi run python</code> tells the
-shell to use <code class="verbatim">pixi</code> to execute the
-script.</li>
+<strong>The Shebang:</strong> <code class="verbatim">#!/usr/bin/env -S pixi exec --spec eon --spec uv -- uv run</code>
+tells the shell to use <code class="verbatim">pixi</code> to create the
+outer environment and hand execution to <code class="verbatim">uv run</code>.</li>
 <li>
-<strong>Channels:</strong> We can specify <code class="verbatim">conda-forge</code> (for general tools) and <code class="verbatim">lab-cosmo</code> (where the EON package lives).</li>
+<strong>Channels:</strong> By default <code class="verbatim">pixi</code> resolves packages from <code class="verbatim">conda-forge</code> (which hosts <code class="verbatim">eon</code>), and extra channels can be added with <code class="verbatim">--channel</code> when needed.</li>
 <li>
 <strong>Binary Access:</strong> Because we listed <code class="verbatim">eon</code> in the dependencies, the <code class="verbatim">eonclient</code> binary is automatically downloaded and
 added to the path when the script runs.</li>
@@ -855,7 +858,8 @@ install Conda, but you can use a virtual environment.</li>
 <div class="accordion-body">
 <ol style="list-style-type: decimal"><li>
 <strong>uv (PEP 723):</strong> Perfect for pure Python dependencies
-like <del>matplotlib</del>. It’s fast and standard.</li>
+like <code class="verbatim">matplotlib</code>. It’s fast and
+standard.</li>
 <li>
 <strong>pixi:</strong> Perfect here. <code class="verbatim">openmm</code> and <code class="verbatim">ffmpeg</code>
 are complex binary dependencies that are often painful to install via
@@ -883,8 +887,9 @@ libraries manually.</li>
 </tr><tr><td align="left"><strong>Use Case</strong></td>
 <td align="left">HPC / Heavy Simulations</td>
 <td align="left">Analysis / Prototyping</td>
-</tr></tbody></table><p>While the Python version seems easier to setup, the eOn C++ client is
-often more performant, and equally trivial with the c.</p>
+</tr></tbody></table><p>While the Python version seems easier to set up, the eOn C++ client
+is often more performant, and equally trivial to run with a
+pixibang.</p>
 <div id="keypoints1" class="callout keypoints">
 <div class="callout-square">
 <i class="callout-icon" data-feather="key"></i>
@@ -911,8 +916,9 @@ any links that you are not going to use.
  -->
 </div>
 </section><div class="footnotes footnotes-end-of-document">
-<hr><ol><li id="fn1"><p>A subset of the <a href="https://atomistic-cookbook.org/examples/eon-pet-neb/eon-pet-neb.html" class="external-link">Cookbook
-recipe</a> for saddle point optimization<a href="#fnref1" class="footnote-back">↩︎</a></p></li>
+<hr><ol><li id="fn1"><p>Most often this means packages you can find on <a href="https://pypi.org/" class="external-link">PyPI</a>.<a href="#fnref1" class="footnote-back">↩︎</a></p></li>
+<li id="fn2"><p>A subset of the <a href="https://atomistic-cookbook.org/examples/eon-pet-neb/eon-pet-neb.html" class="external-link">Cookbook
+recipe</a> for saddle point optimization<a href="#fnref2" class="footnote-back">↩︎</a></p></li>
 </ol></div>
 
 
@@ -941,11 +947,11 @@ recipe</a> for saddle point optimization<a href="#fnref1" class="footnote-back">
         <p>This lesson is subject to the <a href="CODE_OF_CONDUCT.html">Code of Conduct</a></p>
         <p>
 
-        <a href="https://github.com/HaoZeke/python_packaging_workbench/edit/main/episodes/python_scripts.md" class="external-link">Edit on GitHub</a>
+        <a href="https://github.com/HaoZeke/python_dissemination_workbench/edit/main/episodes/python_scripts.md" class="external-link">Edit on GitHub</a>
 
 	
-        | <a href="https://github.com/HaoZeke/python_packaging_workbench/blob/main/CONTRIBUTING.md" class="external-link">Contributing</a>
-        | <a href="https://github.com/HaoZeke/python_packaging_workbench/" class="external-link">Source</a></p>
+        | <a href="https://github.com/HaoZeke/python_dissemination_workbench/blob/main/CONTRIBUTING.md" class="external-link">Contributing</a>
+        | <a href="https://github.com/HaoZeke/python_dissemination_workbench/" class="external-link">Source</a></p>
         <p>
         <a href="../citation.html">Cite</a>
         | <a href="mailto:rgoswami@ieee.org">Contact</a> | <a href="https://carpentries.org/about/" class="external-link">About</a></p>
@@ -967,18 +973,18 @@ recipe</a> for saddle point optimization<a href="#fnref1" class="footnote-back">
     {
   "@context": "https://schema.org",
   "@type": "LearningResource",
-  "@id": "https://HaoZeke.github.io/python_packaging_workbench/instructor/python_scripts.html",
+  "@id": "https://pydissem.rgoswami.me/instructor/python_scripts.html",
   "inLanguage": "en",
   "dct:conformsTo": "https://bioschemas.org/profiles/LearningResource/1.0-RELEASE",
   "description": "A Carpentries Lesson teaching foundational data and coding skills to researchers worldwide",
   "keywords": "software, lesson, python, packaging, scripts",
   "name": "Writing Reproducible Python",
   "creativeWorkStatus": "active",
-  "url": "https://HaoZeke.github.io/python_packaging_workbench/instructor/python_scripts.html",
-  "identifier": "https://HaoZeke.github.io/python_packaging_workbench/instructor/python_scripts.html",
+  "url": "https://pydissem.rgoswami.me/instructor/python_scripts.html",
+  "identifier": "https://pydissem.rgoswami.me/instructor/python_scripts.html",
   "dateCreated": "2026-02-10",
-  "dateModified": "2026-02-12",
-  "datePublished": "2026-12-17"
+  "dateModified": "2026-12-21",
+  "datePublished": "2026-12-21"
 }
 
   </script><script>

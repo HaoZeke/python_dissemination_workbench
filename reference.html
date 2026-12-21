@@ -241,7 +241,7 @@
 <div class="accordion accordion-flush" id="accordionFlush6">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading6">
-        <a href="release_engineering.html">5. </a>
+        <a href="release_engineering.html">5. Release Engineering: Logs and Artifacts</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -341,9 +341,9 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Reference</h1>
-        <p>Last updated on 2026-02-15 |
+        <p>Last updated on 2026-12-21 |
 
-        <a href="https://github.com/HaoZeke/python_packaging_workbench/edit/main/learners/reference.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
+        <a href="https://github.com/HaoZeke/python_dissemination_workbench/edit/main/learners/reference.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
 
 
@@ -353,9 +353,8 @@
 
         
 
-<div class="section level1">
-<h1 id="glossary">Glossary<a class="anchor" aria-label="anchor" href="#glossary"></a></h1>
-<dl><dt>Abstract Dependency</dt>
+<section><h2 class="section-heading" id="glossary">Glossary<a class="anchor" aria-label="anchor" href="#glossary"></a></h2>
+<hr class="half-width"><dl><dt>Abstract Dependency</dt>
 <dd>
 A dependency declaration with loose version constraints (e.g., <code class="verbatim">numpy&gt;=1.20</code>) as found in <code class="verbatim">pyproject.toml</code>, maximizing compatibility with
 other packages.
@@ -589,12 +588,10 @@ A binary distribution format (<code class="verbatim">.whl</code>) that
 can be installed without a build step. It is essentially a ZIP archive
 with a standardized layout.
 </dd>
-</dl></div>
-<div class="section level1">
-<h1 id="key-commands">Key Commands<a class="anchor" aria-label="anchor" href="#key-commands"></a></h1>
-<div class="section level2">
-<h2 id="uv-commands">
-<code class="verbatim">uv</code> Commands<a class="anchor" aria-label="anchor" href="#uv-commands"></a></h2>
+</dl></section><section><h2 class="section-heading" id="key-commands">Key Commands<a class="anchor" aria-label="anchor" href="#key-commands"></a></h2>
+<hr class="half-width"><div class="section level3">
+<h3 id="uv-commands">
+<code class="verbatim">uv</code> Commands<a class="anchor" aria-label="anchor" href="#uv-commands"></a></h3>
 <table class="table"><thead><tr><th align="left">Command</th>
 <th align="left">Description</th>
 </tr></thead><tbody><tr><td align="left"><code class="verbatim">uv init --lib</code></td>
@@ -621,9 +618,9 @@ with a standardized layout.
 </tr><tr><td align="left"><code class="verbatim">uvx &lt;tool&gt;</code></td>
 <td align="left">Run a tool in an ephemeral environment</td>
 </tr></tbody></table></div>
-<div class="section level2">
-<h2 id="pixi-commands">
-<code class="verbatim">pixi</code> Commands<a class="anchor" aria-label="anchor" href="#pixi-commands"></a></h2>
+<div class="section level3">
+<h3 id="pixi-commands">
+<code class="verbatim">pixi</code> Commands<a class="anchor" aria-label="anchor" href="#pixi-commands"></a></h3>
 <table class="table"><thead><tr><th align="left">Command</th>
 <th align="left">Description</th>
 </tr></thead><tbody><tr><td align="left"><code class="verbatim">pixi init</code></td>
@@ -635,9 +632,9 @@ with a standardized layout.
 </tr><tr><td align="left"><code class="verbatim">pixi exec --spec &lt;pkg&gt; -- &lt;cmd&gt;</code></td>
 <td align="left">Run a command with a package available</td>
 </tr></tbody></table></div>
-<div class="section level2">
-<h2 id="ruff-commands">
-<code class="verbatim">ruff</code> Commands<a class="anchor" aria-label="anchor" href="#ruff-commands"></a></h2>
+<div class="section level3">
+<h3 id="ruff-commands">
+<code class="verbatim">ruff</code> Commands<a class="anchor" aria-label="anchor" href="#ruff-commands"></a></h3>
 <table class="table"><thead><tr><th align="left">Command</th>
 <th align="left">Description</th>
 </tr></thead><tbody><tr><td align="left"><code class="verbatim">ruff check .</code></td>
@@ -649,9 +646,9 @@ with a standardized layout.
 </tr><tr><td align="left"><code class="verbatim">ruff format --check .</code></td>
 <td align="left">Check formatting without modifying files</td>
 </tr></tbody></table></div>
-<div class="section level2">
-<h2 id="pytest-commands">
-<code class="verbatim">pytest</code> Commands<a class="anchor" aria-label="anchor" href="#pytest-commands"></a></h2>
+<div class="section level3">
+<h3 id="pytest-commands">
+<code class="verbatim">pytest</code> Commands<a class="anchor" aria-label="anchor" href="#pytest-commands"></a></h3>
 <table class="table"><thead><tr><th align="left">Command</th>
 <th align="left">Description</th>
 </tr></thead><tbody><tr><td align="left"><code class="verbatim">pytest</code></td>
@@ -663,9 +660,9 @@ with a standardized layout.
 </tr><tr><td align="left"><code class="verbatim">pytest tests/test_file.py</code></td>
 <td align="left">Run tests from a specific file</td>
 </tr></tbody></table></div>
-<div class="section level2">
-<h2 id="towncrier-commands">
-<code class="verbatim">towncrier</code> Commands<a class="anchor" aria-label="anchor" href="#towncrier-commands"></a></h2>
+<div class="section level3">
+<h3 id="towncrier-commands">
+<code class="verbatim">towncrier</code> Commands<a class="anchor" aria-label="anchor" href="#towncrier-commands"></a></h3>
 <table class="table"><thead><tr><th align="left">Command</th>
 <th align="left">Description</th>
 </tr></thead><tbody><tr><td align="left"><code class="verbatim">towncrier create &lt;num&gt;.&lt;type&gt;</code></td>
@@ -675,9 +672,9 @@ with a standardized layout.
 </tr><tr><td align="left"><code class="verbatim">towncrier build --yes</code></td>
 <td align="left">Compile fragments without confirmation</td>
 </tr></tbody></table></div>
-<div class="section level2">
-<h2 id="prek-commands">
-<code class="verbatim">prek</code> Commands<a class="anchor" aria-label="anchor" href="#prek-commands"></a></h2>
+<div class="section level3">
+<h3 id="prek-commands">
+<code class="verbatim">prek</code> Commands<a class="anchor" aria-label="anchor" href="#prek-commands"></a></h3>
 <table class="table"><thead><tr><th align="left">Command</th>
 <th align="left">Description</th>
 </tr></thead><tbody><tr><td align="left"><code class="verbatim">prek</code></td>
@@ -686,9 +683,9 @@ with a standardized layout.
 <td align="left">Install hooks into <code class="verbatim">.git/hooks/</code>
 </td>
 </tr></tbody></table></div>
-<div class="section level2">
-<h2 id="f2py-meson-commands">
-<code class="verbatim">f2py</code> / Meson Commands<a class="anchor" aria-label="anchor" href="#f2py-meson-commands"></a></h2>
+<div class="section level3">
+<h3 id="f2py-meson-commands">
+<code class="verbatim">f2py</code> / Meson Commands<a class="anchor" aria-label="anchor" href="#f2py-meson-commands"></a></h3>
 <table class="table"><thead><tr><th align="left">Command</th>
 <th align="left">Description</th>
 </tr></thead><tbody><tr><td align="left"><code class="verbatim">f2py -c file.f90 -m modname</code></td>
@@ -696,8 +693,8 @@ with a standardized layout.
 </tr><tr><td align="left"><code class="verbatim">f2py -c file.f90 -m modname --build-dir out</code></td>
 <td align="left">Compile with intermediate files visible</td>
 </tr></tbody></table></div>
-<div class="section level2">
-<h2 id="sphinx-commands">Sphinx Commands<a class="anchor" aria-label="anchor" href="#sphinx-commands"></a></h2>
+<div class="section level3">
+<h3 id="sphinx-commands">Sphinx Commands<a class="anchor" aria-label="anchor" href="#sphinx-commands"></a></h3>
 <table class="table"><thead><tr><th align="left">Command</th>
 <th align="left">Description</th>
 </tr></thead><tbody><tr><td align="left"><code class="verbatim">sphinx-quickstart</code></td>
@@ -705,11 +702,9 @@ with a standardized layout.
 </tr><tr><td align="left"><code class="verbatim">sphinx-build -b html docs/source docs/build/html</code></td>
 <td align="left">Build HTML documentation</td>
 </tr></tbody></table></div>
-</div>
-<div class="section level1">
-<h1 id="useful-links">Useful Links<a class="anchor" aria-label="anchor" href="#useful-links"></a></h1>
-<div class="section level2">
-<h2 id="core-standards">Core Standards<a class="anchor" aria-label="anchor" href="#core-standards"></a></h2>
+</section><section><h2 class="section-heading" id="useful-links">Useful Links<a class="anchor" aria-label="anchor" href="#useful-links"></a></h2>
+<hr class="half-width"><div class="section level3">
+<h3 id="core-standards">Core Standards<a class="anchor" aria-label="anchor" href="#core-standards"></a></h3>
 <ul><li><a href="https://packaging.python.org/" class="external-link">Python Packaging User
 Guide</a></li>
 <li><a href="https://packaging.python.org/en/latest/guides/writing-pyproject-toml/" class="external-link">Writing
@@ -727,21 +722,21 @@ Groups</a></li>
 <li><a href="https://peps.python.org/pep-0751/" class="external-link">PEP 751: Lock Files
 (pylock.toml)</a></li>
 </ul></div>
-<div class="section level2">
-<h2 id="tools">Tools<a class="anchor" aria-label="anchor" href="#tools"></a></h2>
+<div class="section level3">
+<h3 id="tools">Tools<a class="anchor" aria-label="anchor" href="#tools"></a></h3>
 <ul><li><a href="https://docs.astral.sh/uv/" class="external-link">uv Documentation</a></li>
 <li><a href="https://pixi.prefix.dev/" class="external-link">pixi Documentation</a></li>
 <li><a href="https://docs.astral.sh/ruff/" class="external-link">ruff Documentation</a></li>
 <li><a href="https://docs.pytest.org/" class="external-link">pytest Documentation</a></li>
-<li><a href="https://prek.j178.dev/cli/" class="external-link">prek Documentation</a></li>
+<li><a href="https://prek.j178.dev/" class="external-link">prek Documentation</a></li>
 <li><a href="https://towncrier.readthedocs.io/" class="external-link">towncrier
 Documentation</a></li>
 <li><a href="https://www.sphinx-doc.org/" class="external-link">Sphinx Documentation</a></li>
 <li><a href="https://sphinx-autoapi.readthedocs.io/" class="external-link">sphinx-autoapi
 Documentation</a></li>
 </ul></div>
-<div class="section level2">
-<h2 id="build-systems">Build Systems<a class="anchor" aria-label="anchor" href="#build-systems"></a></h2>
+<div class="section level3">
+<h3 id="build-systems">Build Systems<a class="anchor" aria-label="anchor" href="#build-systems"></a></h3>
 <ul><li><a href="https://mesonbuild.com/" class="external-link">Meson Build System</a></li>
 <li><a href="https://meson-python.readthedocs.io/" class="external-link">meson-python
 Documentation</a></li>
@@ -750,8 +745,8 @@ Documentation</a></li>
 <li><a href="https://cibuildwheel.pypa.io/" class="external-link">cibuildwheel
 Documentation</a></li>
 </ul></div>
-<div class="section level2">
-<h2 id="platforms">Platforms<a class="anchor" aria-label="anchor" href="#platforms"></a></h2>
+<div class="section level3">
+<h3 id="platforms">Platforms<a class="anchor" aria-label="anchor" href="#platforms"></a></h3>
 <ul><li><a href="https://test.pypi.org/" class="external-link">Test PyPI</a></li>
 <li><a href="https://pypi.org/" class="external-link">PyPI (Production)</a></li>
 <li><a href="https://docs.github.com/en/actions" class="external-link">GitHub Actions
@@ -762,11 +757,7 @@ Action</a></li>
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
  --></div>
-</div>
-
-
-
-      </div> <!-- / div.lesson-content -->
+</section></div> <!-- / div.lesson-content -->
     </main><!-- / main#main-content.main-content --><nav class="bottom-pagination mx-md-4" aria-label="Previous and Next Chapter Bottom"><div class="d-block d-sm-block d-md-none">
         <a class="chapter-link" href="index.html"><i aria-hidden="true" class="small-arrow" data-feather="arrow-left"></i>Previous</a>
       </div>
@@ -785,11 +776,11 @@ any links that you are not going to use.
         <p>This lesson is subject to the <a href="CODE_OF_CONDUCT.html">Code of Conduct</a></p>
         <p>
 
-        <a href="https://github.com/HaoZeke/python_packaging_workbench/edit/main/learners/reference.md" class="external-link">Edit on GitHub</a>
+        <a href="https://github.com/HaoZeke/python_dissemination_workbench/edit/main/learners/reference.md" class="external-link">Edit on GitHub</a>
 
 	
-        | <a href="https://github.com/HaoZeke/python_packaging_workbench/blob/main/CONTRIBUTING.md" class="external-link">Contributing</a>
-        | <a href="https://github.com/HaoZeke/python_packaging_workbench/" class="external-link">Source</a></p>
+        | <a href="https://github.com/HaoZeke/python_dissemination_workbench/blob/main/CONTRIBUTING.md" class="external-link">Contributing</a>
+        | <a href="https://github.com/HaoZeke/python_dissemination_workbench/" class="external-link">Source</a></p>
         <p>
         <a href="citation.html">Cite</a>
         | <a href="mailto:rgoswami@ieee.org">Contact</a> | <a href="https://carpentries.org/about/" class="external-link">About</a></p>
@@ -811,18 +802,18 @@ any links that you are not going to use.
     {
   "@context": "https://schema.org",
   "@type": "LearningResource",
-  "@id": "https://HaoZeke.github.io/python_packaging_workbench/reference.html",
+  "@id": "https://pydissem.rgoswami.me/reference.html",
   "inLanguage": "en",
   "dct:conformsTo": "https://bioschemas.org/profiles/LearningResource/1.0-RELEASE",
   "description": "A Carpentries Lesson teaching foundational data and coding skills to researchers worldwide",
   "keywords": "software, lesson, python, packaging, scripts",
   "name": "Reference",
   "creativeWorkStatus": "active",
-  "url": "https://HaoZeke.github.io/python_packaging_workbench/reference.html",
-  "identifier": "https://HaoZeke.github.io/python_packaging_workbench/reference.html",
+  "url": "https://pydissem.rgoswami.me/reference.html",
+  "identifier": "https://pydissem.rgoswami.me/reference.html",
   "dateCreated": "2026-02-10",
-  "dateModified": "2026-02-15",
-  "datePublished": "2026-12-17"
+  "dateModified": "2026-12-21",
+  "datePublished": "2026-12-21"
 }
 
   </script><script>

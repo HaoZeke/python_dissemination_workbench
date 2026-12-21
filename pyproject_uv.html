@@ -123,7 +123,7 @@
     <a id="search-button-nav" class="btn btn-primary" href="aio.html" role="button" aria-label="Search the All In One page">Search the All In One page</a>
   </div><!--/div.container-fluid -->
 </nav><aside class="col-md-12 lesson-progress"><div class="progress incubator">
-    <div class="progress-bar incubator" role="progressbar" style="width: 21%" aria-valuenow="21" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">21%</div>
+    <div class="progress-bar incubator" role="progressbar" style="width: 19%" aria-valuenow="19" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">19%</div>
   </div>
 </aside><div class="container">
       <div class="row">
@@ -263,7 +263,7 @@
 <div class="accordion accordion-flush" id="accordionFlush6">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading6">
-        <a href="release_engineering.html">5. </a>
+        <a href="release_engineering.html">5. Release Engineering: Logs and Artifacts</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -368,9 +368,9 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>The Project Standard: pyproject.toml</h1>
-        <p>Last updated on 2026-02-11 |
+        <p>Last updated on 2026-12-21 |
 
-        <a href="https://github.com/HaoZeke/python_packaging_workbench/edit/main/episodes/pyproject_uv.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
+        <a href="https://github.com/HaoZeke/python_dissemination_workbench/edit/main/episodes/pyproject_uv.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
 
 
@@ -419,7 +419,7 @@ starts from the project folder. To fix this, we need to
 files somewhere the interpreter will find them. One of the simplest ways
 involves setting the <code class="verbatim">PYTHONPATH</code> terminal
 variable.</p>
-<figure><img src="fig/The_Installation_Problem/2026-02-11_06-21-53_screenshot.png" alt="The packaging gradient, from the Hashemi PyBay’17 and Goswami PyCon 2020 presentation" class="figure mx-auto d-block"><div class="figcaption">The packaging gradient, from the <a href="https://www.youtube.com/watch?v=iLVNWfPWAC8" class="external-link">Hashemi PyBay’17</a>
+<figure><img src="fig/The_Installation_Problem/2026-02-11_06-21-53_screenshot.png" alt="The packaging gradient from the Hashemi PyBay 2017 and Goswami PyCon 2020 presentations" class="figure mx-auto d-block"><div class="figcaption">The packaging gradient, from the <a href="https://www.youtube.com/watch?v=iLVNWfPWAC8" class="external-link">Hashemi PyBay’17</a>
 and <a href="https://rgoswami.me/posts/pycon-in-2020-meta" class="external-link">Goswami PyCon
 2020</a> presentation</div>
 </figure><div id="callout1" class="callout">
@@ -434,7 +434,7 @@ and <a href="https://rgoswami.me/posts/pycon-in-2020-meta" class="external-link"
 <button class="accordion-button spoiler-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSpoiler1" aria-expanded="false" aria-controls="collapseSpoiler1">
   <h3 class="accordion-header" id="headingSpoiler1">  <div class="note-square"><i aria-hidden="true" class="callout-icon" data-feather="eye"></i></div> The Packaging Timeline </h3>
 </button>
-<div id="collapseSpoiler1" class="accordion-collapse collapse" aria-labelledby="headingSpoiler1" data-bs-parent="#accordionSpoiler1">
+<div id="collapseSpoiler1" class="accordion-collapse collapse" data-bs-parent="#accordionSpoiler1" aria-labelledby="headingSpoiler1">
 <div class="accordion-body">
 <p>An annotated timeline of tooling:</p>
 <dl><dt>2003</dt>
@@ -485,16 +485,16 @@ project metadata in <code class="verbatim">pyproject.toml</code>,
 removing the need for <code class="verbatim">setup.py</code>
 configuration
 </dd>
+<dt>2021</dt>
+<dd>
+<a href="https://peps.python.org/pep-0665/" class="external-link">PEP 665</a> attempts (and
+fails) to standardize lockfiles. <a href="#fn3" class="footnote-ref" id="fnref3"><sup>3</sup></a>
+</dd>
 <dt>2022</dt>
 <dd>
 <a href="https://peps.python.org/pep-0668/" class="external-link">PEP 668</a> marks system
 Python environments as “externally managed” to prevent accidental
 breakage
-</dd>
-<dt>2021</dt>
-<dd>
-<a href="https://peps.python.org/pep-0665/" class="external-link">PEP 665</a> attempts (and
-fails) to standardize lockfiles. <a href="#fn3" class="footnote-ref" id="fnref3"><sup>3</sup></a>
 </dd>
 <dt>2024</dt>
 <dd>
@@ -545,24 +545,25 @@ generate the configuration.</p>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a><span class="co"># Initialize a library project</span></span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1" aria-label="code-block-1-5"></a><span class="ex">uv</span> init <span class="at">--lib</span> <span class="at">--name</span> chemlib</span></code></pre>
 </div>
-<p>This creates a `pyproject.toml` file. Let’s inspect it.</p>
+<p>This creates a <code class="verbatim">pyproject.toml</code> file.
+Let’s inspect it.</p>
 <div class="codewrapper sourceCode" id="cb2">
-<h3 class="code-label">SH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+<h3 class="code-label">TOML<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode sh" tabindex="0"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="ex">[project]</span></span>
-<span id="cb2-2"><a href="#cb2-2" tabindex="-1" aria-label="code-block-2-2"></a><span class="ex">name</span> = <span class="st">"chemlib"</span></span>
-<span id="cb2-3"><a href="#cb2-3" tabindex="-1" aria-label="code-block-2-3"></a><span class="ex">version</span> = <span class="st">"0.1.0"</span></span>
-<span id="cb2-4"><a href="#cb2-4" tabindex="-1" aria-label="code-block-2-4"></a><span class="ex">description</span> = <span class="st">"Add your description here"</span></span>
-<span id="cb2-5"><a href="#cb2-5" tabindex="-1" aria-label="code-block-2-5"></a><span class="ex">readme</span> = <span class="st">"README.md"</span></span>
-<span id="cb2-6"><a href="#cb2-6" tabindex="-1" aria-label="code-block-2-6"></a><span class="ex">authors</span> = [</span>
-<span id="cb2-7"><a href="#cb2-7" tabindex="-1" aria-label="code-block-2-7"></a>    <span class="kw">{</span> <span class="ex">name</span> = <span class="st">"Rohit Goswami"</span>, email = <span class="st">"rohit.goswami@epfl.ch"</span> }</span>
-<span id="cb2-8"><a href="#cb2-8" tabindex="-1" aria-label="code-block-2-8"></a><span class="ex">]</span></span>
-<span id="cb2-9"><a href="#cb2-9" tabindex="-1" aria-label="code-block-2-9"></a><span class="ex">requires-python</span> = <span class="st">"&gt;=3.12"</span></span>
-<span id="cb2-10"><a href="#cb2-10" tabindex="-1" aria-label="code-block-2-10"></a><span class="ex">dependencies</span> = []</span>
+<pre class="sourceCode toml" tabindex="0"><code class="sourceCode toml"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="kw">[project]</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1" aria-label="code-block-2-2"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"chemlib"</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1" aria-label="code-block-2-3"></a><span class="dt">version</span> <span class="op">=</span> <span class="st">"0.1.0"</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1" aria-label="code-block-2-4"></a><span class="dt">description</span> <span class="op">=</span> <span class="st">"Add your description here"</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1" aria-label="code-block-2-5"></a><span class="dt">readme</span> <span class="op">=</span> <span class="st">"README.md"</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1" aria-label="code-block-2-6"></a><span class="dt">authors</span> <span class="op">=</span> <span class="op">[</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1" aria-label="code-block-2-7"></a>    <span class="op">{ </span><span class="dt">name</span><span class="op"> =</span> <span class="st">"Rohit Goswami"</span><span class="op">, </span><span class="dt">email</span><span class="op"> =</span> <span class="st">"rohit.goswami@epfl.ch"</span><span class="op"> }</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1" aria-label="code-block-2-8"></a><span class="op">]</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1" aria-label="code-block-2-9"></a><span class="dt">requires-python</span> <span class="op">=</span> <span class="st">"&gt;=3.12"</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1" aria-label="code-block-2-10"></a><span class="dt">dependencies</span> <span class="op">=</span> <span class="op">[]</span></span>
 <span id="cb2-11"><a href="#cb2-11" tabindex="-1" aria-label="code-block-2-11"></a></span>
-<span id="cb2-12"><a href="#cb2-12" tabindex="-1" aria-label="code-block-2-12"></a><span class="ex">[build-system]</span></span>
-<span id="cb2-13"><a href="#cb2-13" tabindex="-1" aria-label="code-block-2-13"></a><span class="ex">requires</span> = <span class="pp">[</span><span class="st">"uv_build&gt;=0.9.26,&lt;0.10.0"</span><span class="pp">]</span></span>
-<span id="cb2-14"><a href="#cb2-14" tabindex="-1" aria-label="code-block-2-14"></a><span class="ex">build-backend</span> = <span class="st">"uv_build"</span></span></code></pre>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1" aria-label="code-block-2-12"></a><span class="kw">[build-system]</span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1" aria-label="code-block-2-13"></a><span class="dt">requires</span> <span class="op">=</span> <span class="op">[</span><span class="st">"uv_build&gt;=0.9.26,&lt;0.10.0"</span><span class="op">]</span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1" aria-label="code-block-2-14"></a><span class="dt">build-backend</span> <span class="op">=</span> <span class="st">"uv_build"</span></span></code></pre>
 </div>
 </section><section><h2 class="section-heading" id="breakdown">Breakdown<a class="anchor" aria-label="anchor" href="#breakdown"></a></h2>
 <hr class="half-width"><dl><dt><code class="verbatim">[project]</code></dt>
@@ -610,13 +611,13 @@ caused crashes when not part of the environment. Let’s add <code class="verbat
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a><span class="ex">uv</span> add numpy</span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1" aria-label="code-block-4-2"></a><span class="ex">Using</span> CPython 3.11.14</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1" aria-label="code-block-4-2"></a><span class="ex">Using</span> CPython 3.12.9</span>
 <span id="cb4-3"><a href="#cb4-3" tabindex="-1" aria-label="code-block-4-3"></a><span class="ex">Creating</span> virtual environment at: .venv</span>
 <span id="cb4-4"><a href="#cb4-4" tabindex="-1" aria-label="code-block-4-4"></a><span class="ex">Resolved</span> 2 packages in 120ms</span>
-<span id="cb4-5"><a href="#cb4-5" tabindex="-1" aria-label="code-block-4-5"></a>      <span class="ex">Built</span> chemlib @ file:///home/goswami/blah</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1" aria-label="code-block-4-5"></a>      <span class="ex">Built</span> chemlib @ file:///path/to/chemlib</span>
 <span id="cb4-6"><a href="#cb4-6" tabindex="-1" aria-label="code-block-4-6"></a><span class="ex">Prepared</span> 2 packages in 414ms</span>
 <span id="cb4-7"><a href="#cb4-7" tabindex="-1" aria-label="code-block-4-7"></a><span class="ex">Installed</span> 2 packages in 20ms</span>
-<span id="cb4-8"><a href="#cb4-8" tabindex="-1" aria-label="code-block-4-8"></a> <span class="ex">+</span> chemlib==0.1.0 <span class="er">(</span><span class="ex">from</span> file:///home/goswami/blah<span class="kw">)</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1" aria-label="code-block-4-8"></a> <span class="ex">+</span> chemlib==0.1.0 <span class="er">(</span><span class="ex">from</span> file:///path/to/chemlib<span class="kw">)</span></span>
 <span id="cb4-9"><a href="#cb4-9" tabindex="-1" aria-label="code-block-4-9"></a> <span class="ex">+</span> numpy==2.4.2</span></code></pre>
 </div>
 <p>This performs two critical actions:</p>
@@ -624,7 +625,7 @@ caused crashes when not part of the environment. Let’s add <code class="verbat
 <li>It creates a <strong><code class="verbatim">uv.lock</code></strong>
 file.</li>
 </ol><p><strong>The Lockfile:</strong> This file records the
-<strong>exact</strong> version of numpy (e.g., <code class="verbatim">2.1.0</code>) and every underlying dependency
+<strong>exact</strong> version of numpy (e.g., <code class="verbatim">2.4.2</code>) and every underlying dependency
 installed. This guarantees that your teammates (and your future self)
 get the exact same environment.</p>
 </section><section><h2 class="section-heading" id="running-code-with-implicit-virtual-environments">Running Code with implicit virtual environments<a class="anchor" aria-label="anchor" href="#running-code-with-implicit-virtual-environments"></a></h2>
@@ -666,7 +667,7 @@ of positions and return the mean position using <code class="verbatim">np.mean</
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <div class="codewrapper sourceCode" id="cb7">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -840,11 +841,11 @@ guide disagrees</a><a href="#fnref6" class="footnote-back">↩︎</a></p></li>
         <p>This lesson is subject to the <a href="CODE_OF_CONDUCT.html">Code of Conduct</a></p>
         <p>
 
-        <a href="https://github.com/HaoZeke/python_packaging_workbench/edit/main/episodes/pyproject_uv.md" class="external-link">Edit on GitHub</a>
+        <a href="https://github.com/HaoZeke/python_dissemination_workbench/edit/main/episodes/pyproject_uv.md" class="external-link">Edit on GitHub</a>
 
 	
-        | <a href="https://github.com/HaoZeke/python_packaging_workbench/blob/main/CONTRIBUTING.md" class="external-link">Contributing</a>
-        | <a href="https://github.com/HaoZeke/python_packaging_workbench/" class="external-link">Source</a></p>
+        | <a href="https://github.com/HaoZeke/python_dissemination_workbench/blob/main/CONTRIBUTING.md" class="external-link">Contributing</a>
+        | <a href="https://github.com/HaoZeke/python_dissemination_workbench/" class="external-link">Source</a></p>
         <p>
         <a href="citation.html">Cite</a>
         | <a href="mailto:rgoswami@ieee.org">Contact</a> | <a href="https://carpentries.org/about/" class="external-link">About</a></p>
@@ -866,18 +867,18 @@ guide disagrees</a><a href="#fnref6" class="footnote-back">↩︎</a></p></li>
     {
   "@context": "https://schema.org",
   "@type": "LearningResource",
-  "@id": "https://HaoZeke.github.io/python_packaging_workbench/pyproject_uv.html",
+  "@id": "https://pydissem.rgoswami.me/pyproject_uv.html",
   "inLanguage": "en",
   "dct:conformsTo": "https://bioschemas.org/profiles/LearningResource/1.0-RELEASE",
   "description": "A Carpentries Lesson teaching foundational data and coding skills to researchers worldwide",
   "keywords": "software, lesson, python, packaging, scripts",
   "name": "The Project Standard: pyproject.toml",
   "creativeWorkStatus": "active",
-  "url": "https://HaoZeke.github.io/python_packaging_workbench/pyproject_uv.html",
-  "identifier": "https://HaoZeke.github.io/python_packaging_workbench/pyproject_uv.html",
+  "url": "https://pydissem.rgoswami.me/pyproject_uv.html",
+  "identifier": "https://pydissem.rgoswami.me/pyproject_uv.html",
   "dateCreated": "2026-02-10",
-  "dateModified": "2026-02-11",
-  "datePublished": "2026-12-17"
+  "dateModified": "2026-12-21",
+  "datePublished": "2026-12-21"
 }
 
   </script><script>

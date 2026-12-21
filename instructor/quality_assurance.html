@@ -123,7 +123,7 @@
     <a id="search-button-nav" class="btn btn-primary" href="../instructor/aio.html" role="button" aria-label="Search the All In One page">Search the All In One page</a>
   </div><!--/div.container-fluid -->
 </nav><aside class="col-md-12 lesson-progress"><div class="progress incubator">
-    <div class="progress-bar incubator" role="progressbar" style="width: 33%" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">33%</div>
+    <div class="progress-bar incubator" role="progressbar" style="width: 30%" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">30%</div>
   </div>
 </aside><div class="container">
       <div class="row">
@@ -259,7 +259,7 @@
 <div class="accordion accordion-flush" id="accordionFlush6">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading6">
-        <a href="release_engineering.html">5. </a>
+        <a href="release_engineering.html">5. Release Engineering: Logs and Artifacts</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -358,15 +358,15 @@
           Previous: The Project Standard: pyproject.toml...
         </a>
         <a class="chapter-link float-end" href="../instructor/release_engineering.html" rel="next">
-          Home
+          Next: Release Engineering: Logs and Artifacts...
           <i aria-hidden="true" class="small-arrow" data-feather="arrow-right"></i>
         </a>
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Quality Assurance: Testing and Linting</h1>
-        <p>Last updated on 2026-02-11 |
+        <p>Last updated on 2026-12-21 |
 
-        <a href="https://github.com/HaoZeke/python_packaging_workbench/edit/main/episodes/quality_assurance.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
+        <a href="https://github.com/HaoZeke/python_dissemination_workbench/edit/main/episodes/quality_assurance.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
 
 
@@ -439,8 +439,10 @@ separate from the main <code class="verbatim">dependencies</code>.</p>
 <pre class="sourceCode toml" tabindex="0"><code class="sourceCode toml"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="kw">[dependency-groups]</span></span>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1" aria-label="code-block-2-2"></a><span class="dt">dev</span> <span class="op">=</span> <span class="op">[</span></span>
 <span id="cb2-3"><a href="#cb2-3" tabindex="-1" aria-label="code-block-2-3"></a>    <span class="st">"pytest&gt;=8.0.0"</span><span class="op">,</span></span>
-<span id="cb2-4"><a href="#cb2-4" tabindex="-1" aria-label="code-block-2-4"></a>    <span class="st">"ruff&gt;=0.1.0"</span><span class="op">,</span></span>
-<span id="cb2-5"><a href="#cb2-5" tabindex="-1" aria-label="code-block-2-5"></a><span class="op">]</span></span></code></pre>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1" aria-label="code-block-2-4"></a>    <span class="st">"pytest-cov&gt;=5.0.0"</span><span class="op">,</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1" aria-label="code-block-2-5"></a>    <span class="st">"pytest-randomly&gt;=3.15.0"</span><span class="op">,</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1" aria-label="code-block-2-6"></a>    <span class="st">"ruff&gt;=0.1.0"</span><span class="op">,</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1" aria-label="code-block-2-7"></a><span class="op">]</span></span></code></pre>
 </div>
 <figure><img src="../fig/dependency-groups.png" alt="Diagram showing how end users only get runtime dependencies while developers get both runtime and dev tools" class="figure mx-auto d-block"><div class="figcaption">Diagram showing how end users only get runtime
 dependencies while developers get both runtime and dev tools</div>
@@ -470,18 +472,20 @@ some unused imports or bad spacing.</p>
 </h3>
 <pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a><span class="ex">uv</span> run ruff check</span></code></pre>
 </div>
-<pre class="example"><code>src/chemlib/geometry.py:2:8: F401 [*] =os= imported but unused
-src/chemlib/geometry.py:6:5: F841 [*] Local variable =x= is assigned to but never used
+<pre class="example"><code>src/chemlib/geometry.py:2:8: F401 [*] `os` imported but unused
+src/chemlib/geometry.py:6:5: F841 [*] Local variable `x` is assigned to but never used
 Found 2 errors.</code></pre>
-<p><code class="verbatim">ruff</code> found code-smell. Now let’s fix
-the formatting automatically:</p>
+<p><code class="verbatim">ruff</code> found code smells. First, auto-fix
+the lint findings (such as removing unused imports), then format the
+code according to community style standards:</p>
 <div class="codewrapper sourceCode" id="cb6">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a><span class="ex">uv</span> run ruff format</span></code></pre>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a><span class="ex">uv</span> run ruff check <span class="at">--fix</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1" aria-label="code-block-6-2"></a><span class="ex">uv</span> run ruff format</span></code></pre>
 </div>
-<p>Your code is now perfectly spaced and sorted according to community
-standards.</p>
+<p>Your code is now free of unused imports and consistently formatted
+according to community standards.</p>
 </section><section><h2 class="section-heading" id="testing-with-pytest">Testing with <code class="verbatim">pytest</code>
 <a class="anchor" aria-label="anchor" href="#testing-with-pytest"></a></h2>
 <hr class="half-width"><p>Now that the code <strong>looks</strong> right, does it
@@ -497,31 +501,31 @@ project.</p>
 </div>
 <p>Create a test file <code class="verbatim">tests/test_geometry.py</code>:</p>
 <div class="codewrapper sourceCode" id="cb8">
-<h3 class="code-label">SH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode sh" tabindex="0"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" tabindex="-1" aria-label="code-block-8-1"></a><span class="ex">import</span> numpy as np</span>
-<span id="cb8-2"><a href="#cb8-2" tabindex="-1" aria-label="code-block-8-2"></a><span class="ex">import</span> pytest</span>
-<span id="cb8-3"><a href="#cb8-3" tabindex="-1" aria-label="code-block-8-3"></a><span class="ex">from</span> chemlib.geometry import center_of_mass</span>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" tabindex="-1" aria-label="code-block-8-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1" aria-label="code-block-8-2"></a><span class="im">import</span> pytest</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1" aria-label="code-block-8-3"></a><span class="im">from</span> chemlib.geometry <span class="im">import</span> center_of_mass</span>
 <span id="cb8-4"><a href="#cb8-4" tabindex="-1" aria-label="code-block-8-4"></a></span>
-<span id="cb8-5"><a href="#cb8-5" tabindex="-1" aria-label="code-block-8-5"></a><span class="ex">def</span> test_center_of_mass_simple<span class="er">(</span><span class="kw">)</span><span class="bu">:</span></span>
-<span id="cb8-6"><a href="#cb8-6" tabindex="-1" aria-label="code-block-8-6"></a>    <span class="st">"""Test COM of a simple diatomic molecule."""</span></span>
-<span id="cb8-7"><a href="#cb8-7" tabindex="-1" aria-label="code-block-8-7"></a>    <span class="ex">atoms</span> = [[0, 0, 0], [2, 0, 0]]</span>
-<span id="cb8-8"><a href="#cb8-8" tabindex="-1" aria-label="code-block-8-8"></a>    <span class="ex">expected</span> = [1.0, 0.0, 0.0]</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1" aria-label="code-block-8-5"></a><span class="kw">def</span> test_center_of_mass_simple():</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1" aria-label="code-block-8-6"></a>    <span class="co">"""Test COM of a simple diatomic molecule."""</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1" aria-label="code-block-8-7"></a>    atoms <span class="op">=</span> [[<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>], [<span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">0</span>]]</span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1" aria-label="code-block-8-8"></a>    expected <span class="op">=</span> [<span class="fl">1.0</span>, <span class="fl">0.0</span>, <span class="fl">0.0</span>]</span>
 <span id="cb8-9"><a href="#cb8-9" tabindex="-1" aria-label="code-block-8-9"></a></span>
-<span id="cb8-10"><a href="#cb8-10" tabindex="-1" aria-label="code-block-8-10"></a>    <span class="ex">result</span> = center_of_mass<span class="er">(</span><span class="ex">atoms</span><span class="kw">)</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1" aria-label="code-block-8-10"></a>    result <span class="op">=</span> center_of_mass(atoms)</span>
 <span id="cb8-11"><a href="#cb8-11" tabindex="-1" aria-label="code-block-8-11"></a></span>
 <span id="cb8-12"><a href="#cb8-12" tabindex="-1" aria-label="code-block-8-12"></a>    <span class="co"># Use numpy's assertion helper for float comparisons</span></span>
-<span id="cb8-13"><a href="#cb8-13" tabindex="-1" aria-label="code-block-8-13"></a>    <span class="ex">np.testing.assert_allclose</span><span class="er">(</span><span class="ex">result,</span> expected<span class="kw">)</span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1" aria-label="code-block-8-13"></a>    np.testing.assert_allclose(result, expected)</span>
 <span id="cb8-14"><a href="#cb8-14" tabindex="-1" aria-label="code-block-8-14"></a></span>
-<span id="cb8-15"><a href="#cb8-15" tabindex="-1" aria-label="code-block-8-15"></a><span class="ex">def</span> test_center_of_mass_cube<span class="er">(</span><span class="kw">)</span><span class="bu">:</span></span>
-<span id="cb8-16"><a href="#cb8-16" tabindex="-1" aria-label="code-block-8-16"></a>    <span class="st">"""Test COM of a unit cube."""</span></span>
-<span id="cb8-17"><a href="#cb8-17" tabindex="-1" aria-label="code-block-8-17"></a>    <span class="ex">atoms</span> = [</span>
-<span id="cb8-18"><a href="#cb8-18" tabindex="-1" aria-label="code-block-8-18"></a>        <span class="ex">[0,0,0],</span> <span class="pp">[</span><span class="ss">1,0,0</span><span class="pp">]</span>, <span class="pp">[</span><span class="ss">0,1,0</span><span class="pp">]</span>, <span class="pp">[</span><span class="ss">0,0,1</span><span class="pp">]</span>,</span>
-<span id="cb8-19"><a href="#cb8-19" tabindex="-1" aria-label="code-block-8-19"></a>        <span class="ex">[1,1,0],</span> <span class="pp">[</span><span class="ss">1,0,1</span><span class="pp">]</span>, <span class="pp">[</span><span class="ss">0,1,1</span><span class="pp">]</span>, <span class="pp">[</span><span class="ss">1,1,1</span><span class="pp">]</span></span>
-<span id="cb8-20"><a href="#cb8-20" tabindex="-1" aria-label="code-block-8-20"></a>    <span class="ex">]</span></span>
-<span id="cb8-21"><a href="#cb8-21" tabindex="-1" aria-label="code-block-8-21"></a>    <span class="ex">expected</span> = [0.5, 0.5, 0.5]</span>
-<span id="cb8-22"><a href="#cb8-22" tabindex="-1" aria-label="code-block-8-22"></a>    <span class="ex">result</span> = center_of_mass<span class="er">(</span><span class="ex">atoms</span><span class="kw">)</span></span>
-<span id="cb8-23"><a href="#cb8-23" tabindex="-1" aria-label="code-block-8-23"></a>    <span class="ex">np.testing.assert_allclose</span><span class="er">(</span><span class="ex">result,</span> expected<span class="kw">)</span></span></code></pre>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1" aria-label="code-block-8-15"></a><span class="kw">def</span> test_center_of_mass_cube():</span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1" aria-label="code-block-8-16"></a>    <span class="co">"""Test COM of a unit cube."""</span></span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1" aria-label="code-block-8-17"></a>    atoms <span class="op">=</span> [</span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1" aria-label="code-block-8-18"></a>        [<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>], [<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>], [<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">0</span>], [<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">1</span>],</span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1" aria-label="code-block-8-19"></a>        [<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">0</span>], [<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">1</span>], [<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">1</span>], [<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>]</span>
+<span id="cb8-20"><a href="#cb8-20" tabindex="-1" aria-label="code-block-8-20"></a>    ]</span>
+<span id="cb8-21"><a href="#cb8-21" tabindex="-1" aria-label="code-block-8-21"></a>    expected <span class="op">=</span> [<span class="fl">0.5</span>, <span class="fl">0.5</span>, <span class="fl">0.5</span>]</span>
+<span id="cb8-22"><a href="#cb8-22" tabindex="-1" aria-label="code-block-8-22"></a>    result <span class="op">=</span> center_of_mass(atoms)</span>
+<span id="cb8-23"><a href="#cb8-23" tabindex="-1" aria-label="code-block-8-23"></a>    np.testing.assert_allclose(result, expected)</span></code></pre>
 </div>
 <p>Run the tests using <code class="verbatim">uv run</code>. We include
 the <code class="verbatim">--cov</code> flag (from <code class="verbatim">pytest-cov</code>) to see which lines of code our tests
@@ -587,8 +591,8 @@ need both!</li>
 checks, which either pass to the repo or fail and require fixes</div>
 </figure><p>We have tools, but we have to remember to run them.
 <strong>pre-commit</strong> hooks automate this by running checks
-<strong>before</strong> you can commit code. We will use <code class="verbatim">prek</code>, <a href="https://prek.j178.dev/cli/" class="external-link">a
-Rust rewrite</a> of the venerable <a href="https://pre-commit.com/" class="external-link">pre-commit</a>.</p>
+<strong>before</strong> you can commit code. We will use <code class="verbatim">prek</code>, <a href="https://prek.j178.dev/" class="external-link">a Rust
+rewrite</a> of the venerable <a href="https://pre-commit.com/" class="external-link">pre-commit</a>.</p>
 <p>First, add it to our dev tools:</p>
 <div class="codewrapper sourceCode" id="cb11">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -598,15 +602,15 @@ Rust rewrite</a> of the venerable <a href="https://pre-commit.com/" class="exter
 <p>Create a configuration file <code class="verbatim">.pre-commit-config.yaml</code> in the root
 directory:</p>
 <div class="codewrapper sourceCode" id="cb12">
-<h3 class="code-label">SH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+<h3 class="code-label">YAML<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode sh" tabindex="0"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" tabindex="-1" aria-label="code-block-12-1"></a><span class="ex">repos:</span></span>
-<span id="cb12-2"><a href="#cb12-2" tabindex="-1" aria-label="code-block-12-2"></a>  <span class="ex">-</span> repo: https://github.com/astral-sh/ruff-pre-commit</span>
-<span id="cb12-3"><a href="#cb12-3" tabindex="-1" aria-label="code-block-12-3"></a>    <span class="ex">rev:</span> v0.1.0</span>
-<span id="cb12-4"><a href="#cb12-4" tabindex="-1" aria-label="code-block-12-4"></a>    <span class="ex">hooks:</span></span>
-<span id="cb12-5"><a href="#cb12-5" tabindex="-1" aria-label="code-block-12-5"></a>      <span class="ex">-</span> id: ruff</span>
-<span id="cb12-6"><a href="#cb12-6" tabindex="-1" aria-label="code-block-12-6"></a>        <span class="ex">args:</span> [ <span class="at">--fix</span> ]</span>
-<span id="cb12-7"><a href="#cb12-7" tabindex="-1" aria-label="code-block-12-7"></a>      <span class="ex">-</span> id: ruff-format</span></code></pre>
+<pre class="sourceCode yaml" tabindex="0"><code class="sourceCode yaml"><span id="cb12-1"><a href="#cb12-1" tabindex="-1" aria-label="code-block-12-1"></a><span class="fu">repos</span><span class="kw">:</span></span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1" aria-label="code-block-12-2"></a><span class="at">  </span><span class="kw">- </span><span class="fu">repo</span><span class="kw">:</span><span class="at"> https://github.com/astral-sh/ruff-pre-commit</span></span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1" aria-label="code-block-12-3"></a><span class="at">    </span><span class="fu">rev</span><span class="kw">:</span><span class="at"> v0.1.0</span></span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1" aria-label="code-block-12-4"></a><span class="at">    </span><span class="fu">hooks</span><span class="kw">:</span></span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1" aria-label="code-block-12-5"></a><span class="at">      </span><span class="kw">- </span><span class="fu">id</span><span class="kw">:</span><span class="at"> ruff</span></span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1" aria-label="code-block-12-6"></a><span class="at">        </span><span class="fu">args</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at"> --fix </span><span class="kw">]</span></span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1" aria-label="code-block-12-7"></a><span class="at">      </span><span class="kw">- </span><span class="fu">id</span><span class="kw">:</span><span class="at"> ruff-format</span></span></code></pre>
 </div>
 <p>Now, run the hook:</p>
 <div class="codewrapper sourceCode" id="cb13">
@@ -663,7 +667,7 @@ any links that you are not going to use.
           Previous: The Project Standard: pyproject.toml...
         </a>
         <a class="chapter-link float-end" href="../instructor/release_engineering.html" rel="next">
-          Home
+          Next: Release Engineering: Logs and Artifacts...
           <i aria-hidden="true" class="small-arrow" data-feather="arrow-right"></i>
         </a>
       </div>
@@ -675,11 +679,11 @@ any links that you are not going to use.
         <p>This lesson is subject to the <a href="CODE_OF_CONDUCT.html">Code of Conduct</a></p>
         <p>
 
-        <a href="https://github.com/HaoZeke/python_packaging_workbench/edit/main/episodes/quality_assurance.md" class="external-link">Edit on GitHub</a>
+        <a href="https://github.com/HaoZeke/python_dissemination_workbench/edit/main/episodes/quality_assurance.md" class="external-link">Edit on GitHub</a>
 
 	
-        | <a href="https://github.com/HaoZeke/python_packaging_workbench/blob/main/CONTRIBUTING.md" class="external-link">Contributing</a>
-        | <a href="https://github.com/HaoZeke/python_packaging_workbench/" class="external-link">Source</a></p>
+        | <a href="https://github.com/HaoZeke/python_dissemination_workbench/blob/main/CONTRIBUTING.md" class="external-link">Contributing</a>
+        | <a href="https://github.com/HaoZeke/python_dissemination_workbench/" class="external-link">Source</a></p>
         <p>
         <a href="../citation.html">Cite</a>
         | <a href="mailto:rgoswami@ieee.org">Contact</a> | <a href="https://carpentries.org/about/" class="external-link">About</a></p>
@@ -701,18 +705,18 @@ any links that you are not going to use.
     {
   "@context": "https://schema.org",
   "@type": "LearningResource",
-  "@id": "https://HaoZeke.github.io/python_packaging_workbench/instructor/quality_assurance.html",
+  "@id": "https://pydissem.rgoswami.me/instructor/quality_assurance.html",
   "inLanguage": "en",
   "dct:conformsTo": "https://bioschemas.org/profiles/LearningResource/1.0-RELEASE",
   "description": "A Carpentries Lesson teaching foundational data and coding skills to researchers worldwide",
   "keywords": "software, lesson, python, packaging, scripts",
   "name": "Quality Assurance: Testing and Linting",
   "creativeWorkStatus": "active",
-  "url": "https://HaoZeke.github.io/python_packaging_workbench/instructor/quality_assurance.html",
-  "identifier": "https://HaoZeke.github.io/python_packaging_workbench/instructor/quality_assurance.html",
+  "url": "https://pydissem.rgoswami.me/instructor/quality_assurance.html",
+  "identifier": "https://pydissem.rgoswami.me/instructor/quality_assurance.html",
   "dateCreated": "2026-02-10",
-  "dateModified": "2026-02-11",
-  "datePublished": "2026-12-17"
+  "dateModified": "2026-12-21",
+  "datePublished": "2026-12-21"
 }
 
   </script><script>

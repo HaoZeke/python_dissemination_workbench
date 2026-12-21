@@ -292,7 +292,7 @@
 <div class="accordion accordion-flush" id="accordionFlush6">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading6">
-        <a href="release_engineering.html">5. </a>
+        <a href="release_engineering.html">5. Release Engineering: Logs and Artifacts</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -436,8 +436,8 @@ Python libraries like numpy, both supporting the script</div>
 </figure><hr></section><section id="pyproject_uv"><h2 class="section-heading"><a href="pyproject_uv.html">The Project Standard: pyproject.toml</a></h2>
 <hr class="half-width">
 <h3 id="pyproject_uv-figure-1">Figure 1</h3>
-<p aria-hidden="true">Image 1 of 1: ‘The packaging gradient, from the Hashemi PyBay’17 and Goswami PyCon 2020 presentation’</p>
-<figure><img src="../fig/The_Installation_Problem/2026-02-11_06-21-53_screenshot.png" alt="The packaging gradient, from the Hashemi PyBay’17 and Goswami PyCon 2020 presentation" class="figure mx-auto d-block"><div class="figcaption">The packaging gradient, from the <a href="https://www.youtube.com/watch?v=iLVNWfPWAC8" class="external-link">Hashemi PyBay’17</a>
+<p aria-hidden="true">Image 1 of 1: ‘The packaging gradient from the Hashemi PyBay 2017 and Goswami PyCon 2020 presentations’</p>
+<figure><img src="../fig/The_Installation_Problem/2026-02-11_06-21-53_screenshot.png" alt="The packaging gradient from the Hashemi PyBay 2017 and Goswami PyCon 2020 presentations" class="figure mx-auto d-block"><div class="figcaption">The packaging gradient, from the <a href="https://www.youtube.com/watch?v=iLVNWfPWAC8" class="external-link">Hashemi PyBay’17</a>
 and <a href="https://rgoswami.me/posts/pycon-in-2020-meta" class="external-link">Goswami PyCon
 2020</a> presentation</div>
 </figure><hr>
@@ -461,7 +461,7 @@ dependencies while developers get both runtime and dev tools</div>
 <p aria-hidden="true">Image 1 of 1: ‘Flowchart showing git commit triggering ruff checks, which either pass to the repo or fail and require fixes’</p>
 <figure><img src="../fig/pre-commit-flow.png" alt="Flowchart showing git commit triggering ruff checks, which either pass to the repo or fail and require fixes" class="figure mx-auto d-block"><div class="figcaption">Flowchart showing git commit triggering ruff
 checks, which either pass to the repo or fail and require fixes</div>
-</figure><hr></section><section id="release_engineering"><h2 class="section-heading"><a href="release_engineering.html">The Changelog Problem<a class="anchor" aria-label="anchor" href="#the-changelog-problem"></a>Building Artifacts<a class="anchor" aria-label="anchor" href="#building-artifacts"></a>Publishing to TestPyPI<a class="anchor" aria-label="anchor" href="#publishing-to-testpypi"></a>Automating Release (GitHub Actions)<a class="anchor" aria-label="anchor" href="#automating-release-github-actions"></a></a></h2>
+</figure><hr></section><section id="release_engineering"><h2 class="section-heading"><a href="release_engineering.html">Release Engineering: Logs and Artifacts</a></h2>
 <hr class="half-width">
 <h3 id="release_engineering-figure-1">Figure 1</h3>
 <p aria-hidden="true">Image 1 of 1: ‘Comparison diagram showing manual changelog edits causing merge conflicts versus towncrier compiling separate fragment files’</p>
@@ -475,12 +475,10 @@ fragment files</div>
 build into sdist tarball and wheel file</div>
 </figure><hr>
 <h3 id="release_engineering-figure-3">Figure 3</h3>
-<figure><img src="../../episodes/fig/publish-workflow.png" class="figure mx-auto d-block"></figure><hr>
-<h3 id="release_engineering-figure-4">Figure 4</h3>
 <p aria-hidden="true">Image 1 of 1: ‘Sequence showing developer using uvx twine with an API token to upload artifacts to TestPyPI’</p>
 <figure><img src="../fig/publish-workflow.png" alt="Sequence showing developer using uvx twine with an API token to upload artifacts to TestPyPI" class="figure mx-auto d-block"><div class="figcaption">Sequence showing developer using uvx twine with
 an API token to upload artifacts to TestPyPI</div>
-</figure><hr></section><section id="documentation"><h2 class="section-heading"><a href="documentation.html">If It Isn't Documented, It Doesn't ExistThe Documentation Gap<a class="anchor" aria-label="anchor" href="#the-documentation-gap"></a>Writing Good Docstrings<a class="anchor" aria-label="anchor" href="#writing-good-docstrings"></a>Setting Up Sphinx<a class="anchor" aria-label="anchor" href="#setting-up-sphinx"></a>Building the Documentation<a class="anchor" aria-label="anchor" href="#building-the-documentation"></a>Deploying to the Web<a class="anchor" aria-label="anchor" href="#deploying-to-the-web"></a></a></h2>
+</figure><hr></section><section id="documentation"><h2 class="section-heading"><a href="documentation.html">If It Isn't Documented, It Doesn't Exist</a></h2>
 <hr class="half-width">
 <h3 id="documentation-figure-1">Figure 1</h3>
 <p aria-hidden="true">Image 1 of 1: ‘Diagram showing source code with docstrings and conf.py feeding into Sphinx with autoapi, producing an HTML site with index and API reference pages’</p>
@@ -493,7 +491,7 @@ index and API reference pages</div>
 <figure><img src="../fig/pr-preview-flow.png" alt="Diagram showing a PR triggering docs.yml, which uploads an artifact, then pr_comment.yml downloading it and posting a preview link as a PR comment" class="figure mx-auto d-block"><div class="figcaption">Diagram showing a PR triggering docs.yml, which
 uploads an artifact, then pr_comment.yml downloading it and posting a
 preview link as a PR comment</div>
-</figure><hr></section><section id="ci_cd"><h2 class="section-heading"><a href="ci_cd.html">The Gatekeeper: Continuous IntegrationThe Limits of Local Hooks<a class="anchor" aria-label="anchor" href="#the-limits-of-local-hooks"></a>Anatomy of a Workflow File<a class="anchor" aria-label="anchor" href="#anatomy-of-a-workflow-file"></a>The Test Matrix<a class="anchor" aria-label="anchor" href="#the-test-matrix"></a>Connecting CI to Releases<a class="anchor" aria-label="anchor" href="#connecting-ci-to-releases"></a></a></h2>
+</figure><hr></section><section id="ci_cd"><h2 class="section-heading"><a href="ci_cd.html">The Gatekeeper: Continuous Integration</a></h2>
 <hr class="half-width">
 <h3 id="ci_cd-figure-1">Figure 1</h3>
 <p aria-hidden="true">Image 1 of 1: ‘Flowchart showing a developer pushing code, GitHub Actions running checkout, install, lint, and test steps, then either allowing merge or blocking’</p>
@@ -502,8 +500,6 @@ GitHub Actions running checkout, install, lint, and test steps, then
 either allowing merge or blocking</div>
 </figure><hr>
 <h3 id="ci_cd-figure-2">Figure 2</h3>
-<figure><img src="../../episodes/fig/ci-matrix.png" class="figure mx-auto d-block"></figure><hr>
-<h3 id="ci_cd-figure-3">Figure 3</h3>
 <p aria-hidden="true">Image 1 of 1: ‘Diagram showing a git push triggering six parallel CI jobs across two Python versions and three operating systems, all feeding into a merge decision’</p>
 <figure><img src="../fig/ci-matrix.png" alt="Diagram showing a git push triggering six parallel CI jobs across two Python versions and three operating systems, all feeding into a merge decision" class="figure mx-auto d-block"><div class="figcaption">Diagram showing a git push triggering six
 parallel CI jobs across two Python versions and three operating systems,
@@ -533,11 +529,11 @@ to PyPI</div>
         <p>This lesson is subject to the <a href="CODE_OF_CONDUCT.html">Code of Conduct</a></p>
         <p>
 
-        <a href="https://github.com/HaoZeke/python_packaging_workbench/edit/main/README.md" class="external-link">Edit on GitHub</a>
+        <a href="https://github.com/HaoZeke/python_dissemination_workbench/edit/main/README.md" class="external-link">Edit on GitHub</a>
 
 	
-        | <a href="https://github.com/HaoZeke/python_packaging_workbench/blob/main/CONTRIBUTING.md" class="external-link">Contributing</a>
-        | <a href="https://github.com/HaoZeke/python_packaging_workbench/" class="external-link">Source</a></p>
+        | <a href="https://github.com/HaoZeke/python_dissemination_workbench/blob/main/CONTRIBUTING.md" class="external-link">Contributing</a>
+        | <a href="https://github.com/HaoZeke/python_dissemination_workbench/" class="external-link">Source</a></p>
         <p>
         <a href="../citation.html">Cite</a>
         | <a href="mailto:rgoswami@ieee.org">Contact</a> | <a href="https://carpentries.org/about/" class="external-link">About</a></p>
@@ -560,18 +556,18 @@ to PyPI</div>
     {
   "@context": "https://schema.org",
   "@type": "LearningResource",
-  "@id": "https://HaoZeke.github.io/python_packaging_workbench/instructor/images.html",
+  "@id": "https://pydissem.rgoswami.me/instructor/images.html",
   "inLanguage": "en",
   "dct:conformsTo": "https://bioschemas.org/profiles/LearningResource/1.0-RELEASE",
   "description": "A Carpentries Lesson teaching foundational data and coding skills to researchers worldwide",
   "keywords": "software, lesson, python, packaging, scripts",
   "name": "All Images",
   "creativeWorkStatus": "active",
-  "url": "https://HaoZeke.github.io/python_packaging_workbench/instructor/images.html",
-  "identifier": "https://HaoZeke.github.io/python_packaging_workbench/instructor/images.html",
+  "url": "https://pydissem.rgoswami.me/instructor/images.html",
+  "identifier": "https://pydissem.rgoswami.me/instructor/images.html",
   "dateCreated": "2026-02-10",
-  "dateModified": "2026-12-17",
-  "datePublished": "2026-12-17"
+  "dateModified": "2026-12-21",
+  "datePublished": "2026-12-21"
 }
 
   </script><script>

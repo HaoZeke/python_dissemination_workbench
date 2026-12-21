@@ -123,7 +123,7 @@
     <a id="search-button-nav" class="btn btn-primary" href="aio.html" role="button" aria-label="Search the All In One page">Search the All In One page</a>
   </div><!--/div.container-fluid -->
 </nav><aside class="col-md-12 lesson-progress"><div class="progress incubator">
-    <div class="progress-bar incubator" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">50%</div>
+    <div class="progress-bar incubator" role="progressbar" style="width: 56%" aria-valuenow="56" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">56%</div>
   </div>
 </aside><div class="container">
       <div class="row">
@@ -244,7 +244,7 @@
 <div class="accordion accordion-flush" id="accordionFlush6">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading6">
-        <a href="release_engineering.html">5. </a>
+        <a href="release_engineering.html">5. Release Engineering: Logs and Artifacts</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -253,12 +253,23 @@
 <div class="accordion accordion-flush" id="accordionFlushcurrent">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-headingcurrent">
+      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapsecurrent" aria-expanded="true" aria-controls="flush-collapsecurrent">
         <span class="visually-hidden">Current Chapter</span>
         <span class="current-chapter">
         6. If It Isn't Documented, It Doesn't Exist
         </span>
-      
+      </button>
     </div><!--/div.accordion-header-->
+
+    <div id="flush-collapsecurrent" class="accordion-collapse collapse show" data-bs-parent="#accordionFlushcurrent">
+      <div class="accordion-body">
+        <ul><li><a href="#the-documentation-gap">The Documentation Gap</a></li>
+<li><a href="#writing-good-docstrings">Writing Good Docstrings</a></li>
+<li><a href="#setting-up-sphinx">Setting Up Sphinx</a></li>
+<li><a href="#building-the-documentation">Building the Documentation</a></li>
+<li><a href="#deploying-to-the-web">Deploying to the Web</a></li>
+        </ul></div><!--/div.accordion-body-->
+    </div><!--/div.accordion-collapse-->
 
   </div><!--/div.accordion-item-->
 </div><!--/div.accordion-flush-->
@@ -344,7 +355,7 @@
       <div class="d-none d-sm-none d-md-block">
         <a class="chapter-link" href="release_engineering.html" rel="prev">
           <i aria-hidden="true" class="small-arrow" data-feather="arrow-left"></i>
-          Home
+          Previous: Release Engineering: Logs and Artifacts...
         </a>
         <a class="chapter-link float-end" href="ci_cd.html" rel="next">
           Next: The Gatekeeper: Continuous Integration...
@@ -353,9 +364,9 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>If It Isn't Documented, It Doesn't Exist</h1>
-        <p>Last updated on 2026-02-15 |
+        <p>Last updated on 2026-12-21 |
 
-        <a href="https://github.com/HaoZeke/python_packaging_workbench/edit/main/episodes/documentation.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
+        <a href="https://github.com/HaoZeke/python_dissemination_workbench/edit/main/episodes/documentation.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
 
 
@@ -393,9 +404,8 @@ automatically.</li>
 </div>
 </div>
 </div>
-<div class="section level1">
-<h1 id="the-documentation-gap">The Documentation Gap<a class="anchor" aria-label="anchor" href="#the-documentation-gap"></a></h1>
-<p>Our <code class="verbatim">chemlib</code> package now has tests, a
+<section><h2 class="section-heading" id="the-documentation-gap">The Documentation Gap<a class="anchor" aria-label="anchor" href="#the-documentation-gap"></a></h2>
+<hr class="half-width"><p>Our <code class="verbatim">chemlib</code> package now has tests, a
 changelog, and a release pipeline. A collaborator can install it from
 TestPyPI with a single command. But when they type <code class="verbatim">import chemlib</code>, how do they know what functions
 are available? What arguments does <code class="verbatim">center_of_mass</code> expect? What does it return?</p>
@@ -406,10 +416,8 @@ reference.</p>
 <figure><img src="fig/docs-pipeline.png" alt="Diagram showing source code with docstrings and conf.py feeding into Sphinx with autoapi, producing an HTML site with index and API reference pages" class="figure mx-auto d-block"><div class="figcaption">Diagram showing source code with docstrings and
 conf.py feeding into Sphinx with autoapi, producing an HTML site with
 index and API reference pages</div>
-</figure></div>
-<div class="section level1">
-<h1 id="writing-good-docstrings">Writing Good Docstrings<a class="anchor" aria-label="anchor" href="#writing-good-docstrings"></a></h1>
-<p>The foundation of automated documentation is the
+</figure></section><section><h2 class="section-heading" id="writing-good-docstrings">Writing Good Docstrings<a class="anchor" aria-label="anchor" href="#writing-good-docstrings"></a></h2>
+<hr class="half-width"><p>The foundation of automated documentation is the
 <strong>docstring</strong>: a string literal that appears as the first
 statement of a function, class, or module. Python stores it in the <code class="verbatim">__doc__</code> attribute, and tools like Sphinx extract
 it to build reference pages.</p>
@@ -417,31 +425,31 @@ it to build reference pages.</p>
 Let’s update <code class="verbatim">src/chemlib/geometry.py</code> with
 proper docstrings:</p>
 <div class="codewrapper sourceCode" id="cb1">
-<h3 class="code-label">SH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode sh" tabindex="0"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="ex">import</span> numpy as np</span>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a></span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a></span>
-<span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a><span class="ex">def</span> center_of_mass<span class="er">(</span><span class="ex">atoms</span><span class="kw">)</span><span class="bu">:</span></span>
-<span id="cb1-5"><a href="#cb1-5" tabindex="-1" aria-label="code-block-1-5"></a>    <span class="st">"""Calculate the geometric center of mass of a set of atoms.</span></span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a><span class="kw">def</span> center_of_mass(atoms):</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1" aria-label="code-block-1-5"></a>    <span class="co">"""Calculate the geometric center of mass of a set of atoms.</span></span>
 <span id="cb1-6"><a href="#cb1-6" tabindex="-1" aria-label="code-block-1-6"></a></span>
-<span id="cb1-7"><a href="#cb1-7" tabindex="-1" aria-label="code-block-1-7"></a><span class="st">    Parameters</span></span>
-<span id="cb1-8"><a href="#cb1-8" tabindex="-1" aria-label="code-block-1-8"></a><span class="st">    ----------</span></span>
-<span id="cb1-9"><a href="#cb1-9" tabindex="-1" aria-label="code-block-1-9"></a><span class="st">    atoms : list of list of float</span></span>
-<span id="cb1-10"><a href="#cb1-10" tabindex="-1" aria-label="code-block-1-10"></a><span class="st">        A list of 3D coordinates, where each element is </span><span class="kw">``</span><span class="st">[x, y, z]</span><span class="kw">``</span><span class="st">.</span></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1" aria-label="code-block-1-7"></a><span class="co">    Parameters</span></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1" aria-label="code-block-1-8"></a><span class="co">    ----------</span></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1" aria-label="code-block-1-9"></a><span class="co">    atoms : list of list of float</span></span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1" aria-label="code-block-1-10"></a><span class="co">        A list of 3D coordinates, where each element is ``[x, y, z]``.</span></span>
 <span id="cb1-11"><a href="#cb1-11" tabindex="-1" aria-label="code-block-1-11"></a></span>
-<span id="cb1-12"><a href="#cb1-12" tabindex="-1" aria-label="code-block-1-12"></a><span class="st">    Returns</span></span>
-<span id="cb1-13"><a href="#cb1-13" tabindex="-1" aria-label="code-block-1-13"></a><span class="st">    -------</span></span>
-<span id="cb1-14"><a href="#cb1-14" tabindex="-1" aria-label="code-block-1-14"></a><span class="st">    numpy.ndarray</span></span>
-<span id="cb1-15"><a href="#cb1-15" tabindex="-1" aria-label="code-block-1-15"></a><span class="st">        The mean position as a 1D array of shape </span><span class="kw">``</span><span class="st">(3,)</span><span class="kw">``</span><span class="st">.</span></span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1" aria-label="code-block-1-12"></a><span class="co">    Returns</span></span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1" aria-label="code-block-1-13"></a><span class="co">    -------</span></span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1" aria-label="code-block-1-14"></a><span class="co">    numpy.ndarray</span></span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1" aria-label="code-block-1-15"></a><span class="co">        The mean position as a 1D array of shape ``(3,)``.</span></span>
 <span id="cb1-16"><a href="#cb1-16" tabindex="-1" aria-label="code-block-1-16"></a></span>
-<span id="cb1-17"><a href="#cb1-17" tabindex="-1" aria-label="code-block-1-17"></a><span class="st">    Examples</span></span>
-<span id="cb1-18"><a href="#cb1-18" tabindex="-1" aria-label="code-block-1-18"></a><span class="st">    --------</span></span>
-<span id="cb1-19"><a href="#cb1-19" tabindex="-1" aria-label="code-block-1-19"></a><span class="st">    &gt;&gt;&gt; center_of_mass([[0, 0, 0], [2, 0, 0]])</span></span>
-<span id="cb1-20"><a href="#cb1-20" tabindex="-1" aria-label="code-block-1-20"></a><span class="st">    array([1., 0., 0.])</span></span>
-<span id="cb1-21"><a href="#cb1-21" tabindex="-1" aria-label="code-block-1-21"></a><span class="st">    """</span></span>
-<span id="cb1-22"><a href="#cb1-22" tabindex="-1" aria-label="code-block-1-22"></a>    <span class="ex">data</span> = np.array<span class="er">(</span><span class="ex">atoms</span><span class="kw">)</span></span>
-<span id="cb1-23"><a href="#cb1-23" tabindex="-1" aria-label="code-block-1-23"></a>    <span class="cf">return</span> <span class="ex">np.mean</span><span class="er">(</span><span class="ex">data,</span> axis=0<span class="kw">)</span></span></code></pre>
+<span id="cb1-17"><a href="#cb1-17" tabindex="-1" aria-label="code-block-1-17"></a><span class="co">    Examples</span></span>
+<span id="cb1-18"><a href="#cb1-18" tabindex="-1" aria-label="code-block-1-18"></a><span class="co">    --------</span></span>
+<span id="cb1-19"><a href="#cb1-19" tabindex="-1" aria-label="code-block-1-19"></a><span class="co">    &gt;&gt;&gt; center_of_mass([[0, 0, 0], [2, 0, 0]])</span></span>
+<span id="cb1-20"><a href="#cb1-20" tabindex="-1" aria-label="code-block-1-20"></a><span class="co">    array([1., 0., 0.])</span></span>
+<span id="cb1-21"><a href="#cb1-21" tabindex="-1" aria-label="code-block-1-21"></a><span class="co">    """</span></span>
+<span id="cb1-22"><a href="#cb1-22" tabindex="-1" aria-label="code-block-1-22"></a>    data <span class="op">=</span> np.array(atoms)</span>
+<span id="cb1-23"><a href="#cb1-23" tabindex="-1" aria-label="code-block-1-23"></a>    <span class="cf">return</span> np.mean(data, axis<span class="op">=</span><span class="dv">0</span>)</span></code></pre>
 </div>
 <div id="callout1" class="callout">
 <div class="callout-square">
@@ -483,7 +491,7 @@ it.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <div class="codewrapper sourceCode" id="cb3">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -516,10 +524,8 @@ it.</p>
 </div>
 </div>
 </div>
-</div>
-<div class="section level1">
-<h1 id="setting-up-sphinx">Setting Up Sphinx<a class="anchor" aria-label="anchor" href="#setting-up-sphinx"></a></h1>
-<p><strong>Sphinx</strong> is the standard documentation generator in
+</section><section><h2 class="section-heading" id="setting-up-sphinx">Setting Up Sphinx<a class="anchor" aria-label="anchor" href="#setting-up-sphinx"></a></h2>
+<hr class="half-width"><p><strong>Sphinx</strong> is the standard documentation generator in
 the Python ecosystem. It reads source files (reStructuredText or
 Markdown), follows imports into your package, and produces HTML, PDF, or
 ePub output.</p>
@@ -547,41 +553,48 @@ documentation tools separate from runtime and dev dependencies:</p>
 </div>
 <p>Create the Sphinx configuration file <code class="verbatim">docs/source/conf.py</code>:</p>
 <div class="codewrapper sourceCode" id="cb7">
-<h3 class="code-label">SH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode sh" tabindex="0"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" tabindex="-1" aria-label="code-block-7-1"></a><span class="ex">import</span> os</span>
-<span id="cb7-2"><a href="#cb7-2" tabindex="-1" aria-label="code-block-7-2"></a><span class="ex">import</span> sys</span>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" tabindex="-1" aria-label="code-block-7-1"></a><span class="im">import</span> os</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1" aria-label="code-block-7-2"></a><span class="im">import</span> sys</span>
 <span id="cb7-3"><a href="#cb7-3" tabindex="-1" aria-label="code-block-7-3"></a></span>
 <span id="cb7-4"><a href="#cb7-4" tabindex="-1" aria-label="code-block-7-4"></a><span class="co"># -- Path setup --------------------------------------------------------------</span></span>
-<span id="cb7-5"><a href="#cb7-5" tabindex="-1" aria-label="code-block-7-5"></a><span class="ex">sys.path.insert</span><span class="er">(</span><span class="ex">0,</span> os.path.abspath<span class="er">(</span><span class="st">"../../src"</span><span class="kw">))</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1" aria-label="code-block-7-5"></a>sys.path.insert(<span class="dv">0</span>, os.path.abspath(<span class="st">"../../src"</span>))</span>
 <span id="cb7-6"><a href="#cb7-6" tabindex="-1" aria-label="code-block-7-6"></a></span>
 <span id="cb7-7"><a href="#cb7-7" tabindex="-1" aria-label="code-block-7-7"></a><span class="co"># -- Project information -----------------------------------------------------</span></span>
-<span id="cb7-8"><a href="#cb7-8" tabindex="-1" aria-label="code-block-7-8"></a><span class="ex">project</span> = <span class="st">"chemlib"</span></span>
-<span id="cb7-9"><a href="#cb7-9" tabindex="-1" aria-label="code-block-7-9"></a><span class="ex">author</span> = <span class="st">"Your Name"</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1" aria-label="code-block-7-8"></a>project <span class="op">=</span> <span class="st">"chemlib"</span></span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1" aria-label="code-block-7-9"></a>author <span class="op">=</span> <span class="st">"Your Name"</span></span>
 <span id="cb7-10"><a href="#cb7-10" tabindex="-1" aria-label="code-block-7-10"></a></span>
 <span id="cb7-11"><a href="#cb7-11" tabindex="-1" aria-label="code-block-7-11"></a><span class="co"># -- Extensions --------------------------------------------------------------</span></span>
-<span id="cb7-12"><a href="#cb7-12" tabindex="-1" aria-label="code-block-7-12"></a><span class="ex">extensions</span> = [</span>
-<span id="cb7-13"><a href="#cb7-13" tabindex="-1" aria-label="code-block-7-13"></a>    <span class="st">"autoapi.extension"</span><span class="ex">,</span>       <span class="co"># Auto-generates API pages from source</span></span>
-<span id="cb7-14"><a href="#cb7-14" tabindex="-1" aria-label="code-block-7-14"></a>    <span class="st">"sphinx.ext.viewcode"</span><span class="ex">,</span>     <span class="co"># Adds [source] links to API docs</span></span>
-<span id="cb7-15"><a href="#cb7-15" tabindex="-1" aria-label="code-block-7-15"></a>    <span class="st">"sphinx.ext.intersphinx"</span><span class="ex">,</span>  <span class="co"># Cross-links to NumPy, Python docs</span></span>
-<span id="cb7-16"><a href="#cb7-16" tabindex="-1" aria-label="code-block-7-16"></a><span class="ex">]</span></span>
-<span id="cb7-17"><a href="#cb7-17" tabindex="-1" aria-label="code-block-7-17"></a></span>
-<span id="cb7-18"><a href="#cb7-18" tabindex="-1" aria-label="code-block-7-18"></a><span class="co"># -- AutoAPI -----------------------------------------------------------------</span></span>
-<span id="cb7-19"><a href="#cb7-19" tabindex="-1" aria-label="code-block-7-19"></a><span class="ex">autoapi_dirs</span> = <span class="pp">[</span><span class="st">"../../src"</span><span class="pp">]</span>   <span class="co"># Where to find the package source</span></span>
-<span id="cb7-20"><a href="#cb7-20" tabindex="-1" aria-label="code-block-7-20"></a><span class="ex">autoapi_type</span> = <span class="st">"python"</span></span>
-<span id="cb7-21"><a href="#cb7-21" tabindex="-1" aria-label="code-block-7-21"></a></span>
-<span id="cb7-22"><a href="#cb7-22" tabindex="-1" aria-label="code-block-7-22"></a><span class="co"># -- Intersphinx -------------------------------------------------------------</span></span>
-<span id="cb7-23"><a href="#cb7-23" tabindex="-1" aria-label="code-block-7-23"></a><span class="ex">intersphinx_mapping</span> = {</span>
-<span id="cb7-24"><a href="#cb7-24" tabindex="-1" aria-label="code-block-7-24"></a>    <span class="st">"python"</span><span class="ex">:</span> <span class="er">(</span><span class="st">"https://docs.python.org/3"</span><span class="ex">,</span> None<span class="kw">)</span><span class="ex">,</span></span>
-<span id="cb7-25"><a href="#cb7-25" tabindex="-1" aria-label="code-block-7-25"></a>    <span class="st">"numpy"</span><span class="ex">:</span> <span class="er">(</span><span class="st">"https://numpy.org/doc/stable"</span><span class="ex">,</span> None<span class="kw">)</span><span class="ex">,</span></span>
-<span id="cb7-26"><a href="#cb7-26" tabindex="-1" aria-label="code-block-7-26"></a><span class="er">}</span></span>
-<span id="cb7-27"><a href="#cb7-27" tabindex="-1" aria-label="code-block-7-27"></a></span>
-<span id="cb7-28"><a href="#cb7-28" tabindex="-1" aria-label="code-block-7-28"></a><span class="co"># -- Theme -------------------------------------------------------------------</span></span>
-<span id="cb7-29"><a href="#cb7-29" tabindex="-1" aria-label="code-block-7-29"></a><span class="ex">html_theme</span> = <span class="st">"shibuya"</span></span></code></pre>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1" aria-label="code-block-7-12"></a>extensions <span class="op">=</span> [</span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1" aria-label="code-block-7-13"></a>    <span class="st">"sphinx.ext.napoleon"</span>,     <span class="co"># Parses NumPy- and Google-style docstrings</span></span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1" aria-label="code-block-7-14"></a>    <span class="st">"autoapi.extension"</span>,       <span class="co"># Auto-generates API pages from source</span></span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1" aria-label="code-block-7-15"></a>    <span class="st">"sphinx.ext.viewcode"</span>,     <span class="co"># Adds [source] links to API docs</span></span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1" aria-label="code-block-7-16"></a>    <span class="st">"sphinx.ext.intersphinx"</span>,  <span class="co"># Cross-links to NumPy, Python docs</span></span>
+<span id="cb7-17"><a href="#cb7-17" tabindex="-1" aria-label="code-block-7-17"></a>]</span>
+<span id="cb7-18"><a href="#cb7-18" tabindex="-1" aria-label="code-block-7-18"></a></span>
+<span id="cb7-19"><a href="#cb7-19" tabindex="-1" aria-label="code-block-7-19"></a><span class="co"># -- AutoAPI -----------------------------------------------------------------</span></span>
+<span id="cb7-20"><a href="#cb7-20" tabindex="-1" aria-label="code-block-7-20"></a>autoapi_dirs <span class="op">=</span> [<span class="st">"../../src"</span>]   <span class="co"># Where to find the package source</span></span>
+<span id="cb7-21"><a href="#cb7-21" tabindex="-1" aria-label="code-block-7-21"></a>autoapi_type <span class="op">=</span> <span class="st">"python"</span></span>
+<span id="cb7-22"><a href="#cb7-22" tabindex="-1" aria-label="code-block-7-22"></a></span>
+<span id="cb7-23"><a href="#cb7-23" tabindex="-1" aria-label="code-block-7-23"></a><span class="co"># -- Intersphinx -------------------------------------------------------------</span></span>
+<span id="cb7-24"><a href="#cb7-24" tabindex="-1" aria-label="code-block-7-24"></a>intersphinx_mapping <span class="op">=</span> {</span>
+<span id="cb7-25"><a href="#cb7-25" tabindex="-1" aria-label="code-block-7-25"></a>    <span class="st">"python"</span>: (<span class="st">"https://docs.python.org/3"</span>, <span class="va">None</span>),</span>
+<span id="cb7-26"><a href="#cb7-26" tabindex="-1" aria-label="code-block-7-26"></a>    <span class="st">"numpy"</span>: (<span class="st">"https://numpy.org/doc/stable"</span>, <span class="va">None</span>),</span>
+<span id="cb7-27"><a href="#cb7-27" tabindex="-1" aria-label="code-block-7-27"></a>}</span>
+<span id="cb7-28"><a href="#cb7-28" tabindex="-1" aria-label="code-block-7-28"></a></span>
+<span id="cb7-29"><a href="#cb7-29" tabindex="-1" aria-label="code-block-7-29"></a><span class="co"># -- Theme -------------------------------------------------------------------</span></span>
+<span id="cb7-30"><a href="#cb7-30" tabindex="-1" aria-label="code-block-7-30"></a>html_theme <span class="op">=</span> <span class="st">"shibuya"</span></span></code></pre>
 </div>
-<div class="section level2">
-<h2 id="what-each-extension-does">What Each Extension Does<a class="anchor" aria-label="anchor" href="#what-each-extension-does"></a></h2>
-<dl><dt><code class="verbatim">autoapi</code></dt>
+<div class="section level3">
+<h3 id="what-each-extension-does">What Each Extension Does<a class="anchor" aria-label="anchor" href="#what-each-extension-does"></a></h3>
+<dl><dt><code class="verbatim">napoleon</code></dt>
+<dd>
+Parses NumPy-style (<code>Parameters</code>, <code>Returns</code>,
+<code>Examples</code>) and Google-style docstrings into structured
+Sphinx reStructuredText.
+</dd>
+<dt><code class="verbatim">autoapi</code></dt>
 <dd>
 Scans your <code class="verbatim">src/</code> directory and builds API
 reference pages for every module, class, and function. You do not need
@@ -594,28 +607,26 @@ documented object, letting readers jump to the implementation.
 </dd>
 <dt><code class="verbatim">intersphinx</code></dt>
 <dd>
-Enables cross-project linking. When you write <code class="verbatim">:class:\`numpy.ndarray\`</code> in a docstring, Sphinx
+Enables cross-project linking. When you write <code class="verbatim">:class:`numpy.ndarray`</code> in a docstring, Sphinx
 automatically links to the NumPy documentation.
 </dd>
 </dl><p>Finally, create a minimal <code class="verbatim">docs/source/index.rst</code>:</p>
 <div class="codewrapper sourceCode" id="cb8">
-<h3 class="code-label">SH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+<h3 class="code-label">RST<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode sh" tabindex="0"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" tabindex="-1" aria-label="code-block-8-1"></a><span class="ex">chemlib</span></span>
-<span id="cb8-2"><a href="#cb8-2" tabindex="-1" aria-label="code-block-8-2"></a><span class="ex">=======</span></span>
+<pre class="sourceCode rst" tabindex="0"><code class="sourceCode rest"><span id="cb8-1"><a href="#cb8-1" tabindex="-1" aria-label="code-block-8-1"></a>chemlib</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1" aria-label="code-block-8-2"></a>=======</span>
 <span id="cb8-3"><a href="#cb8-3" tabindex="-1" aria-label="code-block-8-3"></a></span>
-<span id="cb8-4"><a href="#cb8-4" tabindex="-1" aria-label="code-block-8-4"></a><span class="ex">A</span> small computational chemistry library used to learn Python packaging.</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1" aria-label="code-block-8-4"></a>A small computational chemistry library used to learn Python packaging.</span>
 <span id="cb8-5"><a href="#cb8-5" tabindex="-1" aria-label="code-block-8-5"></a></span>
-<span id="cb8-6"><a href="#cb8-6" tabindex="-1" aria-label="code-block-8-6"></a><span class="ex">..</span> toctree::</span>
-<span id="cb8-7"><a href="#cb8-7" tabindex="-1" aria-label="code-block-8-7"></a>   <span class="ex">:maxdepth:</span> 2</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1" aria-label="code-block-8-6"></a><span class="dt">.. toctree::</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1" aria-label="code-block-8-7"></a>   <span class="fu">:maxdepth:</span> 2</span>
 <span id="cb8-8"><a href="#cb8-8" tabindex="-1" aria-label="code-block-8-8"></a></span>
-<span id="cb8-9"><a href="#cb8-9" tabindex="-1" aria-label="code-block-8-9"></a>   <span class="ex">autoapi/index</span></span></code></pre>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1" aria-label="code-block-8-9"></a>   autoapi/index</span></code></pre>
 </div>
 </div>
-</div>
-<div class="section level1">
-<h1 id="building-the-documentation">Building the Documentation<a class="anchor" aria-label="anchor" href="#building-the-documentation"></a></h1>
-<p>With everything in place, build the HTML output:</p>
+</section><section><h2 class="section-heading" id="building-the-documentation">Building the Documentation<a class="anchor" aria-label="anchor" href="#building-the-documentation"></a></h2>
+<hr class="half-width"><p>With everything in place, build the HTML output:</p>
 <div class="codewrapper sourceCode" id="cb9">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -654,7 +665,7 @@ above.</li>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
 <div class="accordion-body">
 <p>The rebuild cycle is:</p>
 <ol style="list-style-type: decimal"><li><p>Edit <code class="verbatim">src/chemlib/geometry.py</code> (or
@@ -675,10 +686,8 @@ package.</p>
 </div>
 </div>
 </div>
-</div>
-<div class="section level1">
-<h1 id="deploying-to-the-web">Deploying to the Web<a class="anchor" aria-label="anchor" href="#deploying-to-the-web"></a></h1>
-<p>Building locally is useful during development, but you ultimately
+</section><section><h2 class="section-heading" id="deploying-to-the-web">Deploying to the Web<a class="anchor" aria-label="anchor" href="#deploying-to-the-web"></a></h2>
+<hr class="half-width"><p>Building locally is useful during development, but you ultimately
 want the documentation available online. The most common approach in the
 Python ecosystem is <strong>GitHub Pages</strong>, deployed
 automatically via GitHub Actions.</p>
@@ -692,51 +701,51 @@ you push code. The pattern for documentation deployment is:</p>
 artifact.</li>
 <li>
 <strong>Deploy:</strong> On pushes to <code class="verbatim">main</code>, publish the artifact to GitHub Pages.</li>
-</ol><!-- --><div class="codewrapper sourceCode" id="cb12">
-<h3 class="code-label">SH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</ol><div class="codewrapper sourceCode" id="cb12">
+<h3 class="code-label">YAML<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode sh" tabindex="0"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" tabindex="-1" aria-label="code-block-12-1"></a><span class="ex">name:</span> Documentation</span>
+<pre class="sourceCode yaml" tabindex="0"><code class="sourceCode yaml"><span id="cb12-1"><a href="#cb12-1" tabindex="-1" aria-label="code-block-12-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> Documentation</span></span>
 <span id="cb12-2"><a href="#cb12-2" tabindex="-1" aria-label="code-block-12-2"></a></span>
-<span id="cb12-3"><a href="#cb12-3" tabindex="-1" aria-label="code-block-12-3"></a><span class="ex">concurrency:</span></span>
-<span id="cb12-4"><a href="#cb12-4" tabindex="-1" aria-label="code-block-12-4"></a>  <span class="ex">group:</span> <span class="st">"pages"</span></span>
-<span id="cb12-5"><a href="#cb12-5" tabindex="-1" aria-label="code-block-12-5"></a>  <span class="ex">cancel-in-progress:</span> true</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1" aria-label="code-block-12-3"></a><span class="fu">concurrency</span><span class="kw">:</span></span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1" aria-label="code-block-12-4"></a><span class="at">  </span><span class="fu">group</span><span class="kw">:</span><span class="at"> </span><span class="st">"pages"</span></span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1" aria-label="code-block-12-5"></a><span class="at">  </span><span class="fu">cancel-in-progress</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
 <span id="cb12-6"><a href="#cb12-6" tabindex="-1" aria-label="code-block-12-6"></a></span>
-<span id="cb12-7"><a href="#cb12-7" tabindex="-1" aria-label="code-block-12-7"></a><span class="ex">on:</span></span>
-<span id="cb12-8"><a href="#cb12-8" tabindex="-1" aria-label="code-block-12-8"></a>  <span class="ex">push:</span></span>
-<span id="cb12-9"><a href="#cb12-9" tabindex="-1" aria-label="code-block-12-9"></a>    <span class="ex">branches:</span> <span class="pp">[</span><span class="ss">main</span><span class="pp">]</span></span>
-<span id="cb12-10"><a href="#cb12-10" tabindex="-1" aria-label="code-block-12-10"></a>  <span class="ex">pull_request:</span></span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1" aria-label="code-block-12-7"></a><span class="fu">on</span><span class="kw">:</span></span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1" aria-label="code-block-12-8"></a><span class="at">  </span><span class="fu">push</span><span class="kw">:</span></span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1" aria-label="code-block-12-9"></a><span class="at">    </span><span class="fu">branches</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">main</span><span class="kw">]</span></span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1" aria-label="code-block-12-10"></a><span class="at">  </span><span class="fu">pull_request</span><span class="kw">:</span></span>
 <span id="cb12-11"><a href="#cb12-11" tabindex="-1" aria-label="code-block-12-11"></a></span>
-<span id="cb12-12"><a href="#cb12-12" tabindex="-1" aria-label="code-block-12-12"></a><span class="ex">jobs:</span></span>
-<span id="cb12-13"><a href="#cb12-13" tabindex="-1" aria-label="code-block-12-13"></a>  <span class="ex">docs:</span></span>
-<span id="cb12-14"><a href="#cb12-14" tabindex="-1" aria-label="code-block-12-14"></a>    <span class="ex">runs-on:</span> ubuntu-latest</span>
-<span id="cb12-15"><a href="#cb12-15" tabindex="-1" aria-label="code-block-12-15"></a>    <span class="ex">permissions:</span></span>
-<span id="cb12-16"><a href="#cb12-16" tabindex="-1" aria-label="code-block-12-16"></a>      <span class="ex">contents:</span> write</span>
+<span id="cb12-12"><a href="#cb12-12" tabindex="-1" aria-label="code-block-12-12"></a><span class="fu">jobs</span><span class="kw">:</span></span>
+<span id="cb12-13"><a href="#cb12-13" tabindex="-1" aria-label="code-block-12-13"></a><span class="at">  </span><span class="fu">docs</span><span class="kw">:</span></span>
+<span id="cb12-14"><a href="#cb12-14" tabindex="-1" aria-label="code-block-12-14"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-latest</span></span>
+<span id="cb12-15"><a href="#cb12-15" tabindex="-1" aria-label="code-block-12-15"></a><span class="at">    </span><span class="fu">permissions</span><span class="kw">:</span></span>
+<span id="cb12-16"><a href="#cb12-16" tabindex="-1" aria-label="code-block-12-16"></a><span class="at">      </span><span class="fu">contents</span><span class="kw">:</span><span class="at"> write</span></span>
 <span id="cb12-17"><a href="#cb12-17" tabindex="-1" aria-label="code-block-12-17"></a></span>
-<span id="cb12-18"><a href="#cb12-18" tabindex="-1" aria-label="code-block-12-18"></a>    <span class="ex">steps:</span></span>
-<span id="cb12-19"><a href="#cb12-19" tabindex="-1" aria-label="code-block-12-19"></a>      <span class="ex">-</span> uses: actions/checkout@v4</span>
-<span id="cb12-20"><a href="#cb12-20" tabindex="-1" aria-label="code-block-12-20"></a>        <span class="ex">with:</span></span>
-<span id="cb12-21"><a href="#cb12-21" tabindex="-1" aria-label="code-block-12-21"></a>          <span class="ex">fetch-depth:</span> 0</span>
+<span id="cb12-18"><a href="#cb12-18" tabindex="-1" aria-label="code-block-12-18"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
+<span id="cb12-19"><a href="#cb12-19" tabindex="-1" aria-label="code-block-12-19"></a><span class="at">      </span><span class="kw">- </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@v4</span></span>
+<span id="cb12-20"><a href="#cb12-20" tabindex="-1" aria-label="code-block-12-20"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb12-21"><a href="#cb12-21" tabindex="-1" aria-label="code-block-12-21"></a><span class="at">          </span><span class="fu">fetch-depth</span><span class="kw">:</span><span class="at"> </span><span class="dv">0</span></span>
 <span id="cb12-22"><a href="#cb12-22" tabindex="-1" aria-label="code-block-12-22"></a></span>
-<span id="cb12-23"><a href="#cb12-23" tabindex="-1" aria-label="code-block-12-23"></a>      <span class="ex">-</span> uses: astral-sh/setup-uv@v5</span>
+<span id="cb12-23"><a href="#cb12-23" tabindex="-1" aria-label="code-block-12-23"></a><span class="at">      </span><span class="kw">- </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> astral-sh/setup-uv@v5</span></span>
 <span id="cb12-24"><a href="#cb12-24" tabindex="-1" aria-label="code-block-12-24"></a></span>
-<span id="cb12-25"><a href="#cb12-25" tabindex="-1" aria-label="code-block-12-25"></a>      <span class="ex">-</span> name: Install dependencies</span>
-<span id="cb12-26"><a href="#cb12-26" tabindex="-1" aria-label="code-block-12-26"></a>        <span class="ex">run:</span> uv sync <span class="at">--group</span> docs</span>
+<span id="cb12-25"><a href="#cb12-25" tabindex="-1" aria-label="code-block-12-25"></a><span class="at">      </span><span class="kw">- </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Install dependencies</span></span>
+<span id="cb12-26"><a href="#cb12-26" tabindex="-1" aria-label="code-block-12-26"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> uv sync --group docs</span></span>
 <span id="cb12-27"><a href="#cb12-27" tabindex="-1" aria-label="code-block-12-27"></a></span>
-<span id="cb12-28"><a href="#cb12-28" tabindex="-1" aria-label="code-block-12-28"></a>      <span class="ex">-</span> name: Build documentation</span>
-<span id="cb12-29"><a href="#cb12-29" tabindex="-1" aria-label="code-block-12-29"></a>        <span class="ex">run:</span> uv run sphinx-build <span class="at">-b</span> html docs/source docs/build/html</span>
+<span id="cb12-28"><a href="#cb12-28" tabindex="-1" aria-label="code-block-12-28"></a><span class="at">      </span><span class="kw">- </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Build documentation</span></span>
+<span id="cb12-29"><a href="#cb12-29" tabindex="-1" aria-label="code-block-12-29"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> uv run sphinx-build -b html docs/source docs/build/html</span></span>
 <span id="cb12-30"><a href="#cb12-30" tabindex="-1" aria-label="code-block-12-30"></a></span>
-<span id="cb12-31"><a href="#cb12-31" tabindex="-1" aria-label="code-block-12-31"></a>      <span class="ex">-</span> name: Upload artifact</span>
-<span id="cb12-32"><a href="#cb12-32" tabindex="-1" aria-label="code-block-12-32"></a>        <span class="ex">uses:</span> actions/upload-artifact@v4</span>
-<span id="cb12-33"><a href="#cb12-33" tabindex="-1" aria-label="code-block-12-33"></a>        <span class="ex">with:</span></span>
-<span id="cb12-34"><a href="#cb12-34" tabindex="-1" aria-label="code-block-12-34"></a>          <span class="ex">name:</span> documentation</span>
-<span id="cb12-35"><a href="#cb12-35" tabindex="-1" aria-label="code-block-12-35"></a>          <span class="ex">path:</span> docs/build/html</span>
+<span id="cb12-31"><a href="#cb12-31" tabindex="-1" aria-label="code-block-12-31"></a><span class="at">      </span><span class="kw">- </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Upload artifact</span></span>
+<span id="cb12-32"><a href="#cb12-32" tabindex="-1" aria-label="code-block-12-32"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/upload-artifact@v4</span></span>
+<span id="cb12-33"><a href="#cb12-33" tabindex="-1" aria-label="code-block-12-33"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb12-34"><a href="#cb12-34" tabindex="-1" aria-label="code-block-12-34"></a><span class="at">          </span><span class="fu">name</span><span class="kw">:</span><span class="at"> documentation</span></span>
+<span id="cb12-35"><a href="#cb12-35" tabindex="-1" aria-label="code-block-12-35"></a><span class="at">          </span><span class="fu">path</span><span class="kw">:</span><span class="at"> docs/build/html</span></span>
 <span id="cb12-36"><a href="#cb12-36" tabindex="-1" aria-label="code-block-12-36"></a></span>
-<span id="cb12-37"><a href="#cb12-37" tabindex="-1" aria-label="code-block-12-37"></a>      <span class="ex">-</span> name: Deploy to GitHub Pages</span>
-<span id="cb12-38"><a href="#cb12-38" tabindex="-1" aria-label="code-block-12-38"></a>        <span class="ex">if:</span> github.event_name == <span class="st">'push'</span> <span class="kw">&amp;&amp;</span> <span class="ex">github.ref</span> == <span class="st">'refs/heads/main'</span></span>
-<span id="cb12-39"><a href="#cb12-39" tabindex="-1" aria-label="code-block-12-39"></a>        <span class="ex">uses:</span> peaceiris/actions-gh-pages@v4</span>
-<span id="cb12-40"><a href="#cb12-40" tabindex="-1" aria-label="code-block-12-40"></a>        <span class="ex">with:</span></span>
-<span id="cb12-41"><a href="#cb12-41" tabindex="-1" aria-label="code-block-12-41"></a>          <span class="ex">github_token:</span> <span class="va">${</span><span class="er">{ secrets.GITHUB_TOKEN </span><span class="va">}</span>}</span>
-<span id="cb12-42"><a href="#cb12-42" tabindex="-1" aria-label="code-block-12-42"></a>          <span class="ex">publish_dir:</span> docs/build/html</span></code></pre>
+<span id="cb12-37"><a href="#cb12-37" tabindex="-1" aria-label="code-block-12-37"></a><span class="at">      </span><span class="kw">- </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Deploy to GitHub Pages</span></span>
+<span id="cb12-38"><a href="#cb12-38" tabindex="-1" aria-label="code-block-12-38"></a><span class="at">        </span><span class="fu">if</span><span class="kw">:</span><span class="at"> github.event_name == 'push' &amp;&amp; github.ref == 'refs/heads/main'</span></span>
+<span id="cb12-39"><a href="#cb12-39" tabindex="-1" aria-label="code-block-12-39"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> peaceiris/actions-gh-pages@v4</span></span>
+<span id="cb12-40"><a href="#cb12-40" tabindex="-1" aria-label="code-block-12-40"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb12-41"><a href="#cb12-41" tabindex="-1" aria-label="code-block-12-41"></a><span class="at">          </span><span class="fu">github_token</span><span class="kw">:</span><span class="at"> ${{ secrets.GITHUB_TOKEN }}</span></span>
+<span id="cb12-42"><a href="#cb12-42" tabindex="-1" aria-label="code-block-12-42"></a><span class="at">          </span><span class="fu">publish_dir</span><span class="kw">:</span><span class="at"> docs/build/html</span></span></code></pre>
 </div>
 <div id="callout2" class="callout">
 <div class="callout-square">
@@ -752,8 +761,8 @@ before merge.</p>
 </div>
 </div>
 </div>
-<div class="section level2">
-<h2 id="pr-previews">PR Previews<a class="anchor" aria-label="anchor" href="#pr-previews"></a></h2>
+<div class="section level3">
+<h3 id="pr-previews">PR Previews<a class="anchor" aria-label="anchor" href="#pr-previews"></a></h3>
 <p>Catching a broken build is useful, but what about
 <strong>visual</strong> regressions—a mangled table, a missing image, or
 a heading that renders wrong? You cannot tell from a green checkmark
@@ -768,32 +777,32 @@ uploads an artifact, then pr_comment.yml downloading it and posting a
 preview link as a PR comment</div>
 </figure><p>Add this second workflow file <code class="verbatim">.github/workflows/pr_comment.yml</code>:</p>
 <div class="codewrapper sourceCode" id="cb13">
-<h3 class="code-label">SH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+<h3 class="code-label">YAML<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode sh" tabindex="0"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" tabindex="-1" aria-label="code-block-13-1"></a><span class="ex">name:</span> Comment on pull request</span>
+<pre class="sourceCode yaml" tabindex="0"><code class="sourceCode yaml"><span id="cb13-1"><a href="#cb13-1" tabindex="-1" aria-label="code-block-13-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> Comment on pull request</span></span>
 <span id="cb13-2"><a href="#cb13-2" tabindex="-1" aria-label="code-block-13-2"></a></span>
-<span id="cb13-3"><a href="#cb13-3" tabindex="-1" aria-label="code-block-13-3"></a><span class="ex">on:</span></span>
-<span id="cb13-4"><a href="#cb13-4" tabindex="-1" aria-label="code-block-13-4"></a>  <span class="ex">workflow_run:</span></span>
-<span id="cb13-5"><a href="#cb13-5" tabindex="-1" aria-label="code-block-13-5"></a>    <span class="ex">workflows:</span> <span class="pp">[</span><span class="st">"Documentation"</span><span class="pp">]</span></span>
-<span id="cb13-6"><a href="#cb13-6" tabindex="-1" aria-label="code-block-13-6"></a>    <span class="ex">types:</span> <span class="pp">[</span><span class="ss">completed</span><span class="pp">]</span></span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1" aria-label="code-block-13-3"></a><span class="fu">on</span><span class="kw">:</span></span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1" aria-label="code-block-13-4"></a><span class="at">  </span><span class="fu">workflow_run</span><span class="kw">:</span></span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1" aria-label="code-block-13-5"></a><span class="at">    </span><span class="fu">workflows</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">"Documentation"</span><span class="kw">]</span></span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1" aria-label="code-block-13-6"></a><span class="at">    </span><span class="fu">types</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">completed</span><span class="kw">]</span></span>
 <span id="cb13-7"><a href="#cb13-7" tabindex="-1" aria-label="code-block-13-7"></a></span>
-<span id="cb13-8"><a href="#cb13-8" tabindex="-1" aria-label="code-block-13-8"></a><span class="ex">jobs:</span></span>
-<span id="cb13-9"><a href="#cb13-9" tabindex="-1" aria-label="code-block-13-9"></a>  <span class="ex">pr_comment:</span></span>
-<span id="cb13-10"><a href="#cb13-10" tabindex="-1" aria-label="code-block-13-10"></a>    <span class="ex">if:</span> <span class="op">&gt;</span>-</span>
-<span id="cb13-11"><a href="#cb13-11" tabindex="-1" aria-label="code-block-13-11"></a>      <span class="ex">github.event.workflow_run.event</span> == <span class="st">'pull_request'</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb13-12"><a href="#cb13-12" tabindex="-1" aria-label="code-block-13-12"></a>      <span class="ex">github.event.workflow_run.conclusion</span> == <span class="st">'success'</span></span>
-<span id="cb13-13"><a href="#cb13-13" tabindex="-1" aria-label="code-block-13-13"></a>    <span class="ex">runs-on:</span> ubuntu-latest</span>
-<span id="cb13-14"><a href="#cb13-14" tabindex="-1" aria-label="code-block-13-14"></a>    <span class="ex">permissions:</span></span>
-<span id="cb13-15"><a href="#cb13-15" tabindex="-1" aria-label="code-block-13-15"></a>      <span class="ex">pull-requests:</span> write</span>
-<span id="cb13-16"><a href="#cb13-16" tabindex="-1" aria-label="code-block-13-16"></a>      <span class="ex">issues:</span> write</span>
-<span id="cb13-17"><a href="#cb13-17" tabindex="-1" aria-label="code-block-13-17"></a>      <span class="ex">actions:</span> read</span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1" aria-label="code-block-13-8"></a><span class="fu">jobs</span><span class="kw">:</span></span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1" aria-label="code-block-13-9"></a><span class="at">  </span><span class="fu">pr_comment</span><span class="kw">:</span></span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1" aria-label="code-block-13-10"></a><span class="at">    </span><span class="fu">if</span><span class="kw">:</span><span class="at"> </span><span class="ch">&gt;-</span></span>
+<span id="cb13-11"><a href="#cb13-11" tabindex="-1" aria-label="code-block-13-11"></a><span class="at">      github.event.workflow_run.event == 'pull_request' &amp;&amp;</span></span>
+<span id="cb13-12"><a href="#cb13-12" tabindex="-1" aria-label="code-block-13-12"></a><span class="at">      github.event.workflow_run.conclusion == 'success'</span></span>
+<span id="cb13-13"><a href="#cb13-13" tabindex="-1" aria-label="code-block-13-13"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-latest</span></span>
+<span id="cb13-14"><a href="#cb13-14" tabindex="-1" aria-label="code-block-13-14"></a><span class="at">    </span><span class="fu">permissions</span><span class="kw">:</span></span>
+<span id="cb13-15"><a href="#cb13-15" tabindex="-1" aria-label="code-block-13-15"></a><span class="at">      </span><span class="fu">pull-requests</span><span class="kw">:</span><span class="at"> write</span></span>
+<span id="cb13-16"><a href="#cb13-16" tabindex="-1" aria-label="code-block-13-16"></a><span class="at">      </span><span class="fu">issues</span><span class="kw">:</span><span class="at"> write</span></span>
+<span id="cb13-17"><a href="#cb13-17" tabindex="-1" aria-label="code-block-13-17"></a><span class="at">      </span><span class="fu">actions</span><span class="kw">:</span><span class="at"> read</span></span>
 <span id="cb13-18"><a href="#cb13-18" tabindex="-1" aria-label="code-block-13-18"></a></span>
-<span id="cb13-19"><a href="#cb13-19" tabindex="-1" aria-label="code-block-13-19"></a>    <span class="ex">steps:</span></span>
-<span id="cb13-20"><a href="#cb13-20" tabindex="-1" aria-label="code-block-13-20"></a>      <span class="ex">-</span> uses: HaoZeke/doc-previewer@v0.0.1</span>
-<span id="cb13-21"><a href="#cb13-21" tabindex="-1" aria-label="code-block-13-21"></a>        <span class="ex">with:</span></span>
-<span id="cb13-22"><a href="#cb13-22" tabindex="-1" aria-label="code-block-13-22"></a>          <span class="ex">workflow_run_id:</span> <span class="va">${</span><span class="er">{ github.event.workflow_run.id </span><span class="va">}</span>}</span>
-<span id="cb13-23"><a href="#cb13-23" tabindex="-1" aria-label="code-block-13-23"></a>          <span class="ex">head_sha:</span> <span class="va">${</span><span class="er">{ github.event.workflow_run.head_sha </span><span class="va">}</span>}</span>
-<span id="cb13-24"><a href="#cb13-24" tabindex="-1" aria-label="code-block-13-24"></a>          <span class="ex">artifact_name:</span> documentation</span></code></pre>
+<span id="cb13-19"><a href="#cb13-19" tabindex="-1" aria-label="code-block-13-19"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
+<span id="cb13-20"><a href="#cb13-20" tabindex="-1" aria-label="code-block-13-20"></a><span class="at">      </span><span class="kw">- </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> HaoZeke/doc-previewer@v1.0.0</span></span>
+<span id="cb13-21"><a href="#cb13-21" tabindex="-1" aria-label="code-block-13-21"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb13-22"><a href="#cb13-22" tabindex="-1" aria-label="code-block-13-22"></a><span class="at">          </span><span class="fu">workflow_run_id</span><span class="kw">:</span><span class="at"> ${{ github.event.workflow_run.id }}</span></span>
+<span id="cb13-23"><a href="#cb13-23" tabindex="-1" aria-label="code-block-13-23"></a><span class="at">          </span><span class="fu">head_sha</span><span class="kw">:</span><span class="at"> ${{ github.event.workflow_run.head_sha }}</span></span>
+<span id="cb13-24"><a href="#cb13-24" tabindex="-1" aria-label="code-block-13-24"></a><span class="at">          </span><span class="fu">artifact_name</span><span class="kw">:</span><span class="at"> documentation</span></span></code></pre>
 </div>
 <p>This uses a <code class="verbatim">workflow_run</code> trigger, which
 means it only fires <strong>after</strong> <code class="verbatim">docs.yml</code> completes. The two-workflow pattern is
@@ -832,10 +841,10 @@ hyperlink?</li>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
   <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
 </button>
-<div id="collapseSolution3" class="accordion-collapse collapse" aria-labelledby="headingSolution3" data-bs-parent="#accordionSolution3">
+<div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
 <div class="accordion-body">
 <ol style="list-style-type: decimal"><li>
-<strong>Yes.</strong> Sphinx resolves the <code class="verbatim">:class:\`numpy.ndarray\`</code> role using the
+<strong>Yes.</strong> Sphinx resolves the <code class="verbatim">:class:`numpy.ndarray`</code> role using the
 intersphinx inventory downloaded from <code class="verbatim">numpy.org</code>.</li>
 <li>The link points to <code class="verbatim">https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html</code>.</li>
 </ol><p>This works because we configured <code class="verbatim">intersphinx_mapping</code> with the NumPy docs URL in
@@ -858,7 +867,7 @@ time and uses it to resolve cross-references.</p>
 Use the NumPy style (<code class="verbatim">Parameters</code>, <code class="verbatim">Returns</code>, <code class="verbatim">Examples</code>)
 for scientific code.</li>
 <li>
-<code class="verbatim">Sphinx</code> with <code class="verbatim">autoapi</code> generates a complete API reference by
+<code class="verbatim">Sphinx</code> with <code class="verbatim">napoleon</code> and <code class="verbatim">autoapi</code> generates a complete API reference by
 scanning your source code, requiring no manual <code class="verbatim">.rst</code> files per module.</li>
 <li>
 <code class="verbatim">intersphinx</code> enables cross-project
@@ -878,11 +887,7 @@ Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
  -->
 </div>
-</div>
-
-
-
-      </div> <!-- / div.lesson-content -->
+</section></div> <!-- / div.lesson-content -->
     </main><!-- / main#main-content.main-content --><nav class="bottom-pagination mx-md-4" aria-label="Previous and Next Chapter Bottom"><div class="d-block d-sm-block d-md-none">
         <a class="chapter-link" href="release_engineering.html"><i aria-hidden="true" class="small-arrow" data-feather="arrow-left"></i>Previous</a>
         <a class="chapter-link float-end" href="ci_cd.html">Next<i aria-hidden="true" class="small-arrow" data-feather="arrow-right"></i></a>
@@ -891,7 +896,7 @@ any links that you are not going to use.
       <div class="d-none d-sm-none d-md-block">
         <a class="chapter-link" href="release_engineering.html" rel="prev">
           <i aria-hidden="true" class="small-arrow" data-feather="arrow-left"></i>
-          Home
+          Previous: Release Engineering: Logs and Artifacts...
         </a>
         <a class="chapter-link float-end" href="ci_cd.html" rel="next">
           Next: The Gatekeeper: Continuous Integration...
@@ -906,11 +911,11 @@ any links that you are not going to use.
         <p>This lesson is subject to the <a href="CODE_OF_CONDUCT.html">Code of Conduct</a></p>
         <p>
 
-        <a href="https://github.com/HaoZeke/python_packaging_workbench/edit/main/episodes/documentation.md" class="external-link">Edit on GitHub</a>
+        <a href="https://github.com/HaoZeke/python_dissemination_workbench/edit/main/episodes/documentation.md" class="external-link">Edit on GitHub</a>
 
 	
-        | <a href="https://github.com/HaoZeke/python_packaging_workbench/blob/main/CONTRIBUTING.md" class="external-link">Contributing</a>
-        | <a href="https://github.com/HaoZeke/python_packaging_workbench/" class="external-link">Source</a></p>
+        | <a href="https://github.com/HaoZeke/python_dissemination_workbench/blob/main/CONTRIBUTING.md" class="external-link">Contributing</a>
+        | <a href="https://github.com/HaoZeke/python_dissemination_workbench/" class="external-link">Source</a></p>
         <p>
         <a href="citation.html">Cite</a>
         | <a href="mailto:rgoswami@ieee.org">Contact</a> | <a href="https://carpentries.org/about/" class="external-link">About</a></p>
@@ -932,18 +937,18 @@ any links that you are not going to use.
     {
   "@context": "https://schema.org",
   "@type": "LearningResource",
-  "@id": "https://HaoZeke.github.io/python_packaging_workbench/documentation.html",
+  "@id": "https://pydissem.rgoswami.me/documentation.html",
   "inLanguage": "en",
   "dct:conformsTo": "https://bioschemas.org/profiles/LearningResource/1.0-RELEASE",
   "description": "A Carpentries Lesson teaching foundational data and coding skills to researchers worldwide",
   "keywords": "software, lesson, python, packaging, scripts",
   "name": "If It Isn't Documented, It Doesn't Exist",
   "creativeWorkStatus": "active",
-  "url": "https://HaoZeke.github.io/python_packaging_workbench/documentation.html",
-  "identifier": "https://HaoZeke.github.io/python_packaging_workbench/documentation.html",
+  "url": "https://pydissem.rgoswami.me/documentation.html",
+  "identifier": "https://pydissem.rgoswami.me/documentation.html",
   "dateCreated": "2026-02-10",
-  "dateModified": "2026-02-15",
-  "datePublished": "2026-12-17"
+  "dateModified": "2026-12-21",
+  "datePublished": "2026-12-21"
 }
 
   </script><script>

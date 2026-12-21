@@ -123,7 +123,7 @@
     <a id="search-button-nav" class="btn btn-primary" href="../instructor/aio.html" role="button" aria-label="Search the All In One page">Search the All In One page</a>
   </div><!--/div.container-fluid -->
 </nav><aside class="col-md-12 lesson-progress"><div class="progress incubator">
-    <div class="progress-bar incubator" role="progressbar" style="width: 67%" aria-valuenow="67" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">67%</div>
+    <div class="progress-bar incubator" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">70%</div>
   </div>
 </aside><div class="container">
       <div class="row">
@@ -244,7 +244,7 @@
 <div class="accordion accordion-flush" id="accordionFlush6">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading6">
-        <a href="release_engineering.html">5. </a>
+        <a href="release_engineering.html">5. Release Engineering: Logs and Artifacts</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -262,12 +262,22 @@
 <div class="accordion accordion-flush" id="accordionFlushcurrent">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-headingcurrent">
+      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapsecurrent" aria-expanded="true" aria-controls="flush-collapsecurrent">
         <span class="visually-hidden">Current Chapter</span>
         <span class="current-chapter">
         7. The Gatekeeper: Continuous Integration
         </span>
-      
+      </button>
     </div><!--/div.accordion-header-->
+
+    <div id="flush-collapsecurrent" class="accordion-collapse collapse show" data-bs-parent="#accordionFlushcurrent">
+      <div class="accordion-body">
+        <ul><li><a href="#the-limits-of-local-hooks">The Limits of Local Hooks</a></li>
+<li><a href="#anatomy-of-a-workflow-file">Anatomy of a Workflow File</a></li>
+<li><a href="#the-test-matrix">The Test Matrix</a></li>
+<li><a href="#connecting-ci-to-releases">Connecting CI to Releases</a></li>
+        </ul></div><!--/div.accordion-body-->
+    </div><!--/div.accordion-collapse-->
 
   </div><!--/div.accordion-item-->
 </div><!--/div.accordion-flush-->
@@ -353,9 +363,9 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>The Gatekeeper: Continuous Integration</h1>
-        <p>Last updated on 2026-02-15 |
+        <p>Last updated on 2026-12-21 |
 
-        <a href="https://github.com/HaoZeke/python_packaging_workbench/edit/main/episodes/ci_cd.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
+        <a href="https://github.com/HaoZeke/python_dissemination_workbench/edit/main/episodes/ci_cd.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
 
 
@@ -398,9 +408,8 @@ episode.</li>
 </div>
 </div>
 </div>
-<div class="section level1">
-<h1 id="the-limits-of-local-hooks">The Limits of Local Hooks<a class="anchor" aria-label="anchor" href="#the-limits-of-local-hooks"></a></h1>
-<p>In the Quality Assurance episode, we installed <code class="verbatim">prek</code> to run <code class="verbatim">ruff</code>
+<section><h2 class="section-heading" id="the-limits-of-local-hooks">The Limits of Local Hooks<a class="anchor" aria-label="anchor" href="#the-limits-of-local-hooks"></a></h2>
+<hr class="half-width"><p>In the Quality Assurance episode, we installed <code class="verbatim">prek</code> to run <code class="verbatim">ruff</code>
 before every commit. That is a good first line of defence, but it has
 gaps:</p>
 <ul><li>A collaborator can bypass hooks with <code class="verbatim">git commit --no-verify</code>.</li>
@@ -414,10 +423,8 @@ It is the “gatekeeper” that protects the <code class="verbatim">main</code> 
 <figure><img src="../fig/ci-gatekeeper-flow.png" alt="Flowchart showing a developer pushing code, GitHub Actions running checkout, install, lint, and test steps, then either allowing merge or blocking" class="figure mx-auto d-block"><div class="figcaption">Flowchart showing a developer pushing code,
 GitHub Actions running checkout, install, lint, and test steps, then
 either allowing merge or blocking</div>
-</figure></div>
-<div class="section level1">
-<h1 id="anatomy-of-a-workflow-file">Anatomy of a Workflow File<a class="anchor" aria-label="anchor" href="#anatomy-of-a-workflow-file"></a></h1>
-<p>GitHub Actions reads YAML files from <code class="verbatim">.github/workflows/</code>. Each file describes
+</figure></section><section><h2 class="section-heading" id="anatomy-of-a-workflow-file">Anatomy of a Workflow File<a class="anchor" aria-label="anchor" href="#anatomy-of-a-workflow-file"></a></h2>
+<hr class="half-width"><p>GitHub Actions reads YAML files from <code class="verbatim">.github/workflows/</code>. Each file describes
 <strong>when</strong> to run (<code class="verbatim">on</code>),
 <strong>what machine</strong> to use (<code class="verbatim">runs-on</code>), and <strong>what commands</strong> to
 execute (<code class="verbatim">steps</code>).</p>
@@ -431,42 +438,42 @@ execute (<code class="verbatim">steps</code>).</p>
 with the following content. This mirrors exactly what we did locally in
 the Quality Assurance episode: lint, then test.</p>
 <div class="codewrapper sourceCode" id="cb2">
-<h3 class="code-label">SH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+<h3 class="code-label">YAML<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode sh" tabindex="0"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="ex">name:</span> CI</span>
+<pre class="sourceCode yaml" tabindex="0"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> CI</span></span>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1" aria-label="code-block-2-2"></a></span>
-<span id="cb2-3"><a href="#cb2-3" tabindex="-1" aria-label="code-block-2-3"></a><span class="ex">on:</span></span>
-<span id="cb2-4"><a href="#cb2-4" tabindex="-1" aria-label="code-block-2-4"></a>  <span class="ex">push:</span></span>
-<span id="cb2-5"><a href="#cb2-5" tabindex="-1" aria-label="code-block-2-5"></a>    <span class="ex">branches:</span> <span class="pp">[</span><span class="ss">main</span><span class="pp">]</span></span>
-<span id="cb2-6"><a href="#cb2-6" tabindex="-1" aria-label="code-block-2-6"></a>  <span class="ex">pull_request:</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1" aria-label="code-block-2-3"></a><span class="fu">on</span><span class="kw">:</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1" aria-label="code-block-2-4"></a><span class="at">  </span><span class="fu">push</span><span class="kw">:</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1" aria-label="code-block-2-5"></a><span class="at">    </span><span class="fu">branches</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">main</span><span class="kw">]</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1" aria-label="code-block-2-6"></a><span class="at">  </span><span class="fu">pull_request</span><span class="kw">:</span></span>
 <span id="cb2-7"><a href="#cb2-7" tabindex="-1" aria-label="code-block-2-7"></a></span>
-<span id="cb2-8"><a href="#cb2-8" tabindex="-1" aria-label="code-block-2-8"></a><span class="ex">jobs:</span></span>
-<span id="cb2-9"><a href="#cb2-9" tabindex="-1" aria-label="code-block-2-9"></a>  <span class="ex">check:</span></span>
-<span id="cb2-10"><a href="#cb2-10" tabindex="-1" aria-label="code-block-2-10"></a>    <span class="ex">name:</span> Lint and Test</span>
-<span id="cb2-11"><a href="#cb2-11" tabindex="-1" aria-label="code-block-2-11"></a>    <span class="ex">runs-on:</span> ubuntu-latest</span>
-<span id="cb2-12"><a href="#cb2-12" tabindex="-1" aria-label="code-block-2-12"></a>    <span class="ex">steps:</span></span>
-<span id="cb2-13"><a href="#cb2-13" tabindex="-1" aria-label="code-block-2-13"></a>      <span class="ex">-</span> name: Checkout Code</span>
-<span id="cb2-14"><a href="#cb2-14" tabindex="-1" aria-label="code-block-2-14"></a>        <span class="ex">uses:</span> actions/checkout@v4</span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1" aria-label="code-block-2-8"></a><span class="fu">jobs</span><span class="kw">:</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1" aria-label="code-block-2-9"></a><span class="at">  </span><span class="fu">check</span><span class="kw">:</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1" aria-label="code-block-2-10"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Lint and Test</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1" aria-label="code-block-2-11"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-latest</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1" aria-label="code-block-2-12"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1" aria-label="code-block-2-13"></a><span class="at">      </span><span class="kw">- </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Checkout Code</span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1" aria-label="code-block-2-14"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@v4</span></span>
 <span id="cb2-15"><a href="#cb2-15" tabindex="-1" aria-label="code-block-2-15"></a></span>
-<span id="cb2-16"><a href="#cb2-16" tabindex="-1" aria-label="code-block-2-16"></a>      <span class="ex">-</span> name: Install uv</span>
-<span id="cb2-17"><a href="#cb2-17" tabindex="-1" aria-label="code-block-2-17"></a>        <span class="ex">uses:</span> astral-sh/setup-uv@v5</span>
-<span id="cb2-18"><a href="#cb2-18" tabindex="-1" aria-label="code-block-2-18"></a>        <span class="ex">with:</span></span>
-<span id="cb2-19"><a href="#cb2-19" tabindex="-1" aria-label="code-block-2-19"></a>          <span class="ex">enable-cache:</span> true</span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1" aria-label="code-block-2-16"></a><span class="at">      </span><span class="kw">- </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Install uv</span></span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1" aria-label="code-block-2-17"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> astral-sh/setup-uv@v5</span></span>
+<span id="cb2-18"><a href="#cb2-18" tabindex="-1" aria-label="code-block-2-18"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb2-19"><a href="#cb2-19" tabindex="-1" aria-label="code-block-2-19"></a><span class="at">          </span><span class="fu">enable-cache</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
 <span id="cb2-20"><a href="#cb2-20" tabindex="-1" aria-label="code-block-2-20"></a></span>
-<span id="cb2-21"><a href="#cb2-21" tabindex="-1" aria-label="code-block-2-21"></a>      <span class="ex">-</span> name: Set up Python</span>
-<span id="cb2-22"><a href="#cb2-22" tabindex="-1" aria-label="code-block-2-22"></a>        <span class="ex">run:</span> uv python install 3.12</span>
+<span id="cb2-21"><a href="#cb2-21" tabindex="-1" aria-label="code-block-2-21"></a><span class="at">      </span><span class="kw">- </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Set up Python</span></span>
+<span id="cb2-22"><a href="#cb2-22" tabindex="-1" aria-label="code-block-2-22"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> uv python install 3.12</span></span>
 <span id="cb2-23"><a href="#cb2-23" tabindex="-1" aria-label="code-block-2-23"></a></span>
-<span id="cb2-24"><a href="#cb2-24" tabindex="-1" aria-label="code-block-2-24"></a>      <span class="ex">-</span> name: Install Dependencies</span>
-<span id="cb2-25"><a href="#cb2-25" tabindex="-1" aria-label="code-block-2-25"></a>        <span class="ex">run:</span> uv sync <span class="at">--all-extras</span> <span class="at">--dev</span></span>
+<span id="cb2-24"><a href="#cb2-24" tabindex="-1" aria-label="code-block-2-24"></a><span class="at">      </span><span class="kw">- </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Install Dependencies</span></span>
+<span id="cb2-25"><a href="#cb2-25" tabindex="-1" aria-label="code-block-2-25"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> uv sync --all-extras --dev</span></span>
 <span id="cb2-26"><a href="#cb2-26" tabindex="-1" aria-label="code-block-2-26"></a></span>
-<span id="cb2-27"><a href="#cb2-27" tabindex="-1" aria-label="code-block-2-27"></a>      <span class="ex">-</span> name: Lint</span>
-<span id="cb2-28"><a href="#cb2-28" tabindex="-1" aria-label="code-block-2-28"></a>        <span class="ex">run:</span> uv run ruff check .</span>
+<span id="cb2-27"><a href="#cb2-27" tabindex="-1" aria-label="code-block-2-27"></a><span class="at">      </span><span class="kw">- </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Lint</span></span>
+<span id="cb2-28"><a href="#cb2-28" tabindex="-1" aria-label="code-block-2-28"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> uv run ruff check .</span></span>
 <span id="cb2-29"><a href="#cb2-29" tabindex="-1" aria-label="code-block-2-29"></a></span>
-<span id="cb2-30"><a href="#cb2-30" tabindex="-1" aria-label="code-block-2-30"></a>      <span class="ex">-</span> name: Format Check</span>
-<span id="cb2-31"><a href="#cb2-31" tabindex="-1" aria-label="code-block-2-31"></a>        <span class="ex">run:</span> uv run ruff format <span class="at">--check</span> .</span>
+<span id="cb2-30"><a href="#cb2-30" tabindex="-1" aria-label="code-block-2-30"></a><span class="at">      </span><span class="kw">- </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Format Check</span></span>
+<span id="cb2-31"><a href="#cb2-31" tabindex="-1" aria-label="code-block-2-31"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> uv run ruff format --check .</span></span>
 <span id="cb2-32"><a href="#cb2-32" tabindex="-1" aria-label="code-block-2-32"></a></span>
-<span id="cb2-33"><a href="#cb2-33" tabindex="-1" aria-label="code-block-2-33"></a>      <span class="ex">-</span> name: Test</span>
-<span id="cb2-34"><a href="#cb2-34" tabindex="-1" aria-label="code-block-2-34"></a>        <span class="ex">run:</span> uv run pytest <span class="at">--cov</span><span class="op">=</span>src</span></code></pre>
+<span id="cb2-33"><a href="#cb2-33" tabindex="-1" aria-label="code-block-2-33"></a><span class="at">      </span><span class="kw">- </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Test</span></span>
+<span id="cb2-34"><a href="#cb2-34" tabindex="-1" aria-label="code-block-2-34"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> uv run pytest --cov=src</span></span></code></pre>
 </div>
 <div id="callout1" class="callout">
 <div class="callout-square">
@@ -521,14 +528,14 @@ locally and commit the result.</li>
 </div>
 </div>
 </div>
-</div>
-<div class="section level1">
-<h1 id="the-test-matrix">The Test Matrix<a class="anchor" aria-label="anchor" href="#the-test-matrix"></a></h1>
-<p>The workflow above runs on one OS with one Python version. That is
+</section><section><h2 class="section-heading" id="the-test-matrix">The Test Matrix<a class="anchor" aria-label="anchor" href="#the-test-matrix"></a></h2>
+<hr class="half-width"><p>The workflow above runs on one OS with one Python version. That is
 better than nothing, but one of the biggest risks in scientific Python
 is <strong>compatibility</strong>.</p>
-<ul><li>A script might work on Linux but fail on Windows due to path
-separators (<code class="verbatim">/</code> vs <code class="verbatim">\</code>).</li>
+<ul><li>A script written on Windows with hardcoded backslash separators
+(<code class="verbatim">\</code>) will fail on Linux and macOS, while
+string operations assuming <code class="verbatim">/</code> break when
+given Windows <code class="verbatim">os.path</code> strings.</li>
 <li>Code might work on Python 3.12 but fail on 3.11 because it uses a
 feature added in 3.12 (like <code class="verbatim">type</code> statement
 syntax).</li>
@@ -538,71 +545,75 @@ legal on Linux but reserved on Windows.</li>
 across every combination of parameters. We define the axes (Python
 versions, operating systems) and GitHub spins up one runner per
 combination.</p>
-<p>Replace the <code class="verbatim">jobs:</code> block in your <code class="verbatim">ci.yml</code> with the version below. The <code class="verbatim">steps</code> remain identical; only the job header
-changes.</p>
+<p>Replace the <code class="verbatim">on:</code> and <code class="verbatim">jobs:</code> blocks in your <code class="verbatim">ci.yml</code> with the version below. Notice that
+<code>on.push</code> now also listens for <code class="verbatim">tags: ["v*"]</code> so version tags trigger CI, and the
+<code class="verbatim">steps</code> remain identical.</p>
 <div class="codewrapper sourceCode" id="cb3">
-<h3 class="code-label">SH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+<h3 class="code-label">YAML<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode sh" tabindex="0"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" tabindex="-1" aria-label="code-block-3-1"></a><span class="ex">name:</span> CI</span>
+<pre class="sourceCode yaml" tabindex="0"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" tabindex="-1" aria-label="code-block-3-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> CI</span></span>
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1" aria-label="code-block-3-2"></a></span>
-<span id="cb3-3"><a href="#cb3-3" tabindex="-1" aria-label="code-block-3-3"></a><span class="ex">on:</span></span>
-<span id="cb3-4"><a href="#cb3-4" tabindex="-1" aria-label="code-block-3-4"></a>  <span class="ex">push:</span></span>
-<span id="cb3-5"><a href="#cb3-5" tabindex="-1" aria-label="code-block-3-5"></a>    <span class="ex">branches:</span> <span class="pp">[</span><span class="ss">main</span><span class="pp">]</span></span>
-<span id="cb3-6"><a href="#cb3-6" tabindex="-1" aria-label="code-block-3-6"></a>  <span class="ex">pull_request:</span></span>
-<span id="cb3-7"><a href="#cb3-7" tabindex="-1" aria-label="code-block-3-7"></a></span>
-<span id="cb3-8"><a href="#cb3-8" tabindex="-1" aria-label="code-block-3-8"></a><span class="ex">jobs:</span></span>
-<span id="cb3-9"><a href="#cb3-9" tabindex="-1" aria-label="code-block-3-9"></a>  <span class="ex">check:</span></span>
-<span id="cb3-10"><a href="#cb3-10" tabindex="-1" aria-label="code-block-3-10"></a>    <span class="ex">name:</span> Test on <span class="va">${</span><span class="er">{ matrix.os </span><span class="va">}</span>} / Py <span class="va">${</span><span class="er">{ matrix.python-version </span><span class="va">}</span>}</span>
-<span id="cb3-11"><a href="#cb3-11" tabindex="-1" aria-label="code-block-3-11"></a>    <span class="ex">runs-on:</span> <span class="va">${</span><span class="er">{ matrix.os </span><span class="va">}</span>}</span>
-<span id="cb3-12"><a href="#cb3-12" tabindex="-1" aria-label="code-block-3-12"></a>    <span class="ex">strategy:</span></span>
-<span id="cb3-13"><a href="#cb3-13" tabindex="-1" aria-label="code-block-3-13"></a>      <span class="ex">fail-fast:</span> false</span>
-<span id="cb3-14"><a href="#cb3-14" tabindex="-1" aria-label="code-block-3-14"></a>      <span class="ex">matrix:</span></span>
-<span id="cb3-15"><a href="#cb3-15" tabindex="-1" aria-label="code-block-3-15"></a>        <span class="ex">python-version:</span> [<span class="st">"3.11"</span>, <span class="st">"3.12"</span>]</span>
-<span id="cb3-16"><a href="#cb3-16" tabindex="-1" aria-label="code-block-3-16"></a>        <span class="ex">os:</span> [ubuntu-latest, windows-latest, macos-latest]</span>
-<span id="cb3-17"><a href="#cb3-17" tabindex="-1" aria-label="code-block-3-17"></a></span>
-<span id="cb3-18"><a href="#cb3-18" tabindex="-1" aria-label="code-block-3-18"></a>    <span class="ex">steps:</span></span>
-<span id="cb3-19"><a href="#cb3-19" tabindex="-1" aria-label="code-block-3-19"></a>      <span class="ex">-</span> uses: actions/checkout@v4</span>
-<span id="cb3-20"><a href="#cb3-20" tabindex="-1" aria-label="code-block-3-20"></a></span>
-<span id="cb3-21"><a href="#cb3-21" tabindex="-1" aria-label="code-block-3-21"></a>      <span class="ex">-</span> uses: astral-sh/setup-uv@v5</span>
-<span id="cb3-22"><a href="#cb3-22" tabindex="-1" aria-label="code-block-3-22"></a>        <span class="ex">with:</span></span>
-<span id="cb3-23"><a href="#cb3-23" tabindex="-1" aria-label="code-block-3-23"></a>          <span class="ex">enable-cache:</span> true</span>
-<span id="cb3-24"><a href="#cb3-24" tabindex="-1" aria-label="code-block-3-24"></a></span>
-<span id="cb3-25"><a href="#cb3-25" tabindex="-1" aria-label="code-block-3-25"></a>      <span class="ex">-</span> name: Install Python <span class="va">${</span><span class="er">{ matrix.python-version </span><span class="va">}</span>}</span>
-<span id="cb3-26"><a href="#cb3-26" tabindex="-1" aria-label="code-block-3-26"></a>        <span class="ex">run:</span> uv python install <span class="va">${</span><span class="er">{ matrix.python-version </span><span class="va">}</span>}</span>
-<span id="cb3-27"><a href="#cb3-27" tabindex="-1" aria-label="code-block-3-27"></a></span>
-<span id="cb3-28"><a href="#cb3-28" tabindex="-1" aria-label="code-block-3-28"></a>      <span class="ex">-</span> name: Install Dependencies</span>
-<span id="cb3-29"><a href="#cb3-29" tabindex="-1" aria-label="code-block-3-29"></a>        <span class="ex">run:</span> uv sync <span class="at">--all-extras</span> <span class="at">--dev</span></span>
-<span id="cb3-30"><a href="#cb3-30" tabindex="-1" aria-label="code-block-3-30"></a></span>
-<span id="cb3-31"><a href="#cb3-31" tabindex="-1" aria-label="code-block-3-31"></a>      <span class="ex">-</span> name: Lint</span>
-<span id="cb3-32"><a href="#cb3-32" tabindex="-1" aria-label="code-block-3-32"></a>        <span class="ex">run:</span> uv run ruff check .</span>
-<span id="cb3-33"><a href="#cb3-33" tabindex="-1" aria-label="code-block-3-33"></a></span>
-<span id="cb3-34"><a href="#cb3-34" tabindex="-1" aria-label="code-block-3-34"></a>      <span class="ex">-</span> name: Format Check</span>
-<span id="cb3-35"><a href="#cb3-35" tabindex="-1" aria-label="code-block-3-35"></a>        <span class="ex">run:</span> uv run ruff format <span class="at">--check</span> .</span>
-<span id="cb3-36"><a href="#cb3-36" tabindex="-1" aria-label="code-block-3-36"></a></span>
-<span id="cb3-37"><a href="#cb3-37" tabindex="-1" aria-label="code-block-3-37"></a>      <span class="ex">-</span> name: Test</span>
-<span id="cb3-38"><a href="#cb3-38" tabindex="-1" aria-label="code-block-3-38"></a>        <span class="ex">run:</span> uv run pytest <span class="at">--cov</span><span class="op">=</span>src</span></code></pre>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1" aria-label="code-block-3-3"></a><span class="fu">on</span><span class="kw">:</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1" aria-label="code-block-3-4"></a><span class="at">  </span><span class="fu">push</span><span class="kw">:</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1" aria-label="code-block-3-5"></a><span class="at">    </span><span class="fu">branches</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">main</span><span class="kw">]</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1" aria-label="code-block-3-6"></a><span class="at">    </span><span class="fu">tags</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">"v*"</span><span class="kw">]</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1" aria-label="code-block-3-7"></a><span class="at">  </span><span class="fu">pull_request</span><span class="kw">:</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1" aria-label="code-block-3-8"></a></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1" aria-label="code-block-3-9"></a><span class="fu">jobs</span><span class="kw">:</span></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1" aria-label="code-block-3-10"></a><span class="at">  </span><span class="fu">check</span><span class="kw">:</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1" aria-label="code-block-3-11"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Test on ${{ matrix.os }} / Py ${{ matrix.python-version }}</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1" aria-label="code-block-3-12"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ${{ matrix.os }}</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1" aria-label="code-block-3-13"></a><span class="at">    </span><span class="fu">strategy</span><span class="kw">:</span></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1" aria-label="code-block-3-14"></a><span class="at">      </span><span class="fu">fail-fast</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1" aria-label="code-block-3-15"></a><span class="at">      </span><span class="fu">matrix</span><span class="kw">:</span></span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1" aria-label="code-block-3-16"></a><span class="at">        </span><span class="fu">python-version</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">"3.11"</span><span class="kw">,</span><span class="at"> </span><span class="st">"3.12"</span><span class="kw">]</span></span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1" aria-label="code-block-3-17"></a><span class="at">        </span><span class="fu">os</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">ubuntu-latest</span><span class="kw">,</span><span class="at"> windows-latest</span><span class="kw">,</span><span class="at"> macos-latest</span><span class="kw">]</span></span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1" aria-label="code-block-3-18"></a></span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1" aria-label="code-block-3-19"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1" aria-label="code-block-3-20"></a><span class="at">      </span><span class="kw">- </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@v4</span></span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1" aria-label="code-block-3-21"></a></span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1" aria-label="code-block-3-22"></a><span class="at">      </span><span class="kw">- </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> astral-sh/setup-uv@v5</span></span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1" aria-label="code-block-3-23"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb3-24"><a href="#cb3-24" tabindex="-1" aria-label="code-block-3-24"></a><span class="at">          </span><span class="fu">enable-cache</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb3-25"><a href="#cb3-25" tabindex="-1" aria-label="code-block-3-25"></a></span>
+<span id="cb3-26"><a href="#cb3-26" tabindex="-1" aria-label="code-block-3-26"></a><span class="at">      </span><span class="kw">- </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Install Python ${{ matrix.python-version }}</span></span>
+<span id="cb3-27"><a href="#cb3-27" tabindex="-1" aria-label="code-block-3-27"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> uv python install ${{ matrix.python-version }}</span></span>
+<span id="cb3-28"><a href="#cb3-28" tabindex="-1" aria-label="code-block-3-28"></a></span>
+<span id="cb3-29"><a href="#cb3-29" tabindex="-1" aria-label="code-block-3-29"></a><span class="at">      </span><span class="kw">- </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Install Dependencies</span></span>
+<span id="cb3-30"><a href="#cb3-30" tabindex="-1" aria-label="code-block-3-30"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> uv sync --all-extras --dev</span></span>
+<span id="cb3-31"><a href="#cb3-31" tabindex="-1" aria-label="code-block-3-31"></a></span>
+<span id="cb3-32"><a href="#cb3-32" tabindex="-1" aria-label="code-block-3-32"></a><span class="at">      </span><span class="kw">- </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Lint</span></span>
+<span id="cb3-33"><a href="#cb3-33" tabindex="-1" aria-label="code-block-3-33"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> uv run ruff check .</span></span>
+<span id="cb3-34"><a href="#cb3-34" tabindex="-1" aria-label="code-block-3-34"></a></span>
+<span id="cb3-35"><a href="#cb3-35" tabindex="-1" aria-label="code-block-3-35"></a><span class="at">      </span><span class="kw">- </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Format Check</span></span>
+<span id="cb3-36"><a href="#cb3-36" tabindex="-1" aria-label="code-block-3-36"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> uv run ruff format --check .</span></span>
+<span id="cb3-37"><a href="#cb3-37" tabindex="-1" aria-label="code-block-3-37"></a></span>
+<span id="cb3-38"><a href="#cb3-38" tabindex="-1" aria-label="code-block-3-38"></a><span class="at">      </span><span class="kw">- </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Test</span></span>
+<span id="cb3-39"><a href="#cb3-39" tabindex="-1" aria-label="code-block-3-39"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> uv run pytest --cov=src</span></span></code></pre>
 </div>
 <p>Two Python versions times three operating systems gives <strong>six
 parallel jobs</strong>. If any single job fails, the Pull Request is
 blocked.</p>
-<figure><img src="../../episodes/fig/ci-matrix.png" class="figure mx-auto d-block"></figure><figure><img src="../fig/ci-matrix.png" alt="Diagram showing a git push triggering six parallel CI jobs across two Python versions and three operating systems, all feeding into a merge decision" class="figure mx-auto d-block"><div class="figcaption">Diagram showing a git push triggering six
+<figure><img src="../fig/ci-matrix.png" alt="Diagram showing a git push triggering six parallel CI jobs across two Python versions and three operating systems, all feeding into a merge decision" class="figure mx-auto d-block"><div class="figcaption">Diagram showing a git push triggering six
 parallel CI jobs across two Python versions and three operating systems,
 all feeding into a merge decision</div>
-</figure><div id="challenge-the-windows-path-bug" class="callout challenge">
+</figure><div id="challenge-the-cross-platform-path-bug" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
 </div>
 <span class="callout-header">Challenge</span>
-<div id="challenge-the-windows-path-bug" class="callout-inner">
-<h3 class="callout-title">Challenge: The Windows Path Bug</h3>
+<div id="challenge-the-cross-platform-path-bug" class="callout-inner">
+<h3 class="callout-title">Challenge: The Cross-Platform Path Bug</h3>
 <div class="callout-content">
-<p>Consider the following line in <code class="verbatim">chemlib</code>:</p>
+<p>Consider the following line written by a collaborator on Windows in
+<code class="verbatim">chemlib</code>:</p>
 <div class="codewrapper sourceCode" id="cb4">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a>data_path <span class="op">=</span> <span class="st">"src/chemlib/data/file.txt"</span></span></code></pre>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a>data_path <span class="op">=</span> <span class="st">"src</span><span class="ch">\\</span><span class="st">chemlib</span><span class="ch">\\</span><span class="st">data</span><span class="ch">\\</span><span class="st">file.txt"</span></span></code></pre>
 </div>
-<ol style="list-style-type: decimal"><li>Why would this fail on the <code class="verbatim">windows-latest</code> runner?</li>
+<ol style="list-style-type: decimal"><li>Why does this work on <code class="verbatim">windows-latest</code>
+yet fail on the <code class="verbatim">ubuntu-latest</code> and <code class="verbatim">macos-latest</code> runners?</li>
 <li>Rewrite it using <code class="verbatim">pathlib</code> so it works
 on all three operating systems.</li>
 <li>Which episode’s key lesson does this reinforce?</li>
@@ -616,9 +627,9 @@ on all three operating systems.</li>
 </button>
 <div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
 <div class="accordion-body">
-<ol style="list-style-type: decimal"><li><p>Windows uses backslash (<code class="verbatim">\</code>) as the
-path separator. A hardcoded forward slash string will not resolve
-correctly on Windows.</p></li>
+<ol style="list-style-type: decimal"><li><p>Windows treats <code class="verbatim">\</code> as a directory
+separator, whereas POSIX systems (Linux and macOS) treat <code class="verbatim">\</code> as an ordinary character in a filename and
+look for a single file literally named <code class="verbatim">src\chemlib\data\file.txt</code>.</p></li>
 <li>
 <p>Use <code class="verbatim">pathlib.Path</code>:</p>
 <div class="codewrapper sourceCode" id="cb5">
@@ -635,16 +646,15 @@ handling.</p></li>
 </div>
 </div>
 </div>
-</div>
-<div class="section level1">
-<h1 id="connecting-ci-to-releases">Connecting CI to Releases<a class="anchor" aria-label="anchor" href="#connecting-ci-to-releases"></a></h1>
-<p>In the Release Engineering episode, we manually uploaded artifacts to
+</section><section><h2 class="section-heading" id="connecting-ci-to-releases">Connecting CI to Releases<a class="anchor" aria-label="anchor" href="#connecting-ci-to-releases"></a></h2>
+<hr class="half-width"><p>In the Release Engineering episode, we manually uploaded artifacts to
 TestPyPI with <code class="verbatim">uvx twine</code>. We also previewed
 an automated release job. Now that we understand how workflows are
 structured, let’s see the complete picture.</p>
 <p>Add a second job to the same <code class="verbatim">ci.yml</code>
-file. This job only runs when you push a version tag (e.g., <code class="verbatim">v0.1.0</code>) and only <strong>after</strong> the test
-matrix passes.</p>
+file (which already triggers on <code class="verbatim">tags: ["v*"]</code>). This job only runs when you push
+a version tag (e.g., <code class="verbatim">v0.1.0</code>) and only
+<strong>after</strong> the test matrix passes.</p>
 <div class="codewrapper sourceCode" id="cb6">
 <h3 class="code-label">YAML<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -712,9 +722,9 @@ job fails. Does the release still happen?</li>
 <ol style="list-style-type: decimal"><li>
 <strong>No.</strong> The <code class="verbatim">if:</code> condition
 requires the ref to start with <code class="verbatim">refs/tags/v</code>. A push to <code class="verbatim">main</code> does not match.</li>
-<li>The tag push triggers CI. All six matrix jobs run. If they pass, the
-<code class="verbatim">release</code> job runs: it builds the wheel and
-sdist, then publishes to TestPyPI via OIDC.</li>
+<li>The tag push matches <code class="verbatim">tags: ["v*"]</code> and
+triggers CI. All six matrix jobs run. If they pass, the <code class="verbatim">release</code> job runs: it builds the wheel and sdist,
+then publishes to TestPyPI via OIDC.</li>
 <li>
 <strong>No.</strong> The <code class="verbatim">needs: check</code>
 dependency means the <code class="verbatim">release</code> job is
@@ -751,11 +761,7 @@ publishing.</li>
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
  -->
-</div>
-
-
-
-      </div> <!-- / div.lesson-content -->
+</section></div> <!-- / div.lesson-content -->
     </main><!-- / main#main-content.main-content --><nav class="bottom-pagination mx-md-4" aria-label="Previous and Next Chapter Bottom"><div class="d-block d-sm-block d-md-none">
         <a class="chapter-link" href="../instructor/documentation.html"><i aria-hidden="true" class="small-arrow" data-feather="arrow-left"></i>Previous</a>
         <a class="chapter-link float-end" href="../instructor/compiled_extensions.html">Next<i aria-hidden="true" class="small-arrow" data-feather="arrow-right"></i></a>
@@ -779,11 +785,11 @@ any links that you are not going to use.
         <p>This lesson is subject to the <a href="CODE_OF_CONDUCT.html">Code of Conduct</a></p>
         <p>
 
-        <a href="https://github.com/HaoZeke/python_packaging_workbench/edit/main/episodes/ci_cd.md" class="external-link">Edit on GitHub</a>
+        <a href="https://github.com/HaoZeke/python_dissemination_workbench/edit/main/episodes/ci_cd.md" class="external-link">Edit on GitHub</a>
 
 	
-        | <a href="https://github.com/HaoZeke/python_packaging_workbench/blob/main/CONTRIBUTING.md" class="external-link">Contributing</a>
-        | <a href="https://github.com/HaoZeke/python_packaging_workbench/" class="external-link">Source</a></p>
+        | <a href="https://github.com/HaoZeke/python_dissemination_workbench/blob/main/CONTRIBUTING.md" class="external-link">Contributing</a>
+        | <a href="https://github.com/HaoZeke/python_dissemination_workbench/" class="external-link">Source</a></p>
         <p>
         <a href="../citation.html">Cite</a>
         | <a href="mailto:rgoswami@ieee.org">Contact</a> | <a href="https://carpentries.org/about/" class="external-link">About</a></p>
@@ -805,18 +811,18 @@ any links that you are not going to use.
     {
   "@context": "https://schema.org",
   "@type": "LearningResource",
-  "@id": "https://HaoZeke.github.io/python_packaging_workbench/instructor/ci_cd.html",
+  "@id": "https://pydissem.rgoswami.me/instructor/ci_cd.html",
   "inLanguage": "en",
   "dct:conformsTo": "https://bioschemas.org/profiles/LearningResource/1.0-RELEASE",
   "description": "A Carpentries Lesson teaching foundational data and coding skills to researchers worldwide",
   "keywords": "software, lesson, python, packaging, scripts",
   "name": "The Gatekeeper: Continuous Integration",
   "creativeWorkStatus": "active",
-  "url": "https://HaoZeke.github.io/python_packaging_workbench/instructor/ci_cd.html",
-  "identifier": "https://HaoZeke.github.io/python_packaging_workbench/instructor/ci_cd.html",
+  "url": "https://pydissem.rgoswami.me/instructor/ci_cd.html",
+  "identifier": "https://pydissem.rgoswami.me/instructor/ci_cd.html",
   "dateCreated": "2026-02-10",
-  "dateModified": "2026-02-15",
-  "datePublished": "2026-12-17"
+  "dateModified": "2026-12-21",
+  "datePublished": "2026-12-21"
 }
 
   </script><script>

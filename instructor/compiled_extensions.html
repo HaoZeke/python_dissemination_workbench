@@ -123,7 +123,7 @@
     <a id="search-button-nav" class="btn btn-primary" href="../instructor/aio.html" role="button" aria-label="Search the All In One page">Search the All In One page</a>
   </div><!--/div.container-fluid -->
 </nav><aside class="col-md-12 lesson-progress"><div class="progress incubator">
-    <div class="progress-bar incubator" role="progressbar" style="width: 79%" aria-valuenow="79" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">79%</div>
+    <div class="progress-bar incubator" role="progressbar" style="width: 81%" aria-valuenow="81" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">81%</div>
   </div>
 </aside><div class="container">
       <div class="row">
@@ -244,7 +244,7 @@
 <div class="accordion accordion-flush" id="accordionFlush6">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading6">
-        <a href="release_engineering.html">5. </a>
+        <a href="release_engineering.html">5. Release Engineering: Logs and Artifacts</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -363,9 +363,9 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Compiled Extensions: The Shared Object Pipeline</h1>
-        <p>Last updated on 2026-02-12 |
+        <p>Last updated on 2026-12-21 |
 
-        <a href="https://github.com/HaoZeke/python_packaging_workbench/edit/main/episodes/compiled_extensions.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
+        <a href="https://github.com/HaoZeke/python_dissemination_workbench/edit/main/episodes/compiled_extensions.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
 
 
@@ -397,10 +397,13 @@ software distribution?</li>
 <div class="card-body">
 <div class="inner bordered">
 <h3 class="card-title">Objectives</h3>
-<ul><li>Construct a Python extension module from a Fortran kernel using
-Meson.</li>
-<li>Configure a build-backend for compiled extensions using <code class="verbatim">meson-python</code>.</li>
-<li>Setup a CI pipeline to generate binary wheels for distribution.</li>
+<ul><li>Compile a Fortran computational kernel into a Python extension
+module with <code class="verbatim">f2py</code> and inspect its generated
+Meson build files.</li>
+<li>Explain how compiled shared objects are installed into <code class="verbatim">site-packages</code> and orchestrated by build backends
+such as <code class="verbatim">meson-python</code>.</li>
+<li>Describe how <code class="verbatim">cibuildwheel</code> and the
+Manylinux standard produce portable binary wheels across platforms.</li>
 </ul></div>
 </div>
 </div>
@@ -553,8 +556,8 @@ files.</p>
 <span id="cb6-17"><a href="#cb6-17" tabindex="-1" aria-label="code-block-6-17"></a><span class="st">    Wrote C/API module "</span>tmp<span class="st">" to file "</span>./tmpmodule.c<span class="st">"</span></span>
 <span id="cb6-18"><a href="#cb6-18" tabindex="-1" aria-label="code-block-6-18"></a><span class="st">The Meson build system</span></span>
 <span id="cb6-19"><a href="#cb6-19" tabindex="-1" aria-label="code-block-6-19"></a><span class="st">Version: 1.10.1</span></span>
-<span id="cb6-20"><a href="#cb6-20" tabindex="-1" aria-label="code-block-6-20"></a><span class="st">Source dir: /home/rgoswami/Git/Github/epfl/pixi_envs/teaching/python_packaging_workbench/python_packaging_workbench/org_src/episodes/data/chemlib/src/chemlib/tmp_out</span></span>
-<span id="cb6-21"><a href="#cb6-21" tabindex="-1" aria-label="code-block-6-21"></a><span class="st">Build dir: /home/rgoswami/Git/Github/epfl/pixi_envs/teaching/python_packaging_workbench/python_packaging_workbench/org_src/episodes/data/chemlib/src/chemlib/tmp_out/bbdir</span></span>
+<span id="cb6-20"><a href="#cb6-20" tabindex="-1" aria-label="code-block-6-20"></a><span class="st">Source dir: /path/to/chemlib/src/chemlib/tmp_out</span></span>
+<span id="cb6-21"><a href="#cb6-21" tabindex="-1" aria-label="code-block-6-21"></a><span class="st">Build dir: /path/to/chemlib/src/chemlib/tmp_out/bbdir</span></span>
 <span id="cb6-22"><a href="#cb6-22" tabindex="-1" aria-label="code-block-6-22"></a><span class="st">Build type: native build</span></span>
 <span id="cb6-23"><a href="#cb6-23" tabindex="-1" aria-label="code-block-6-23"></a><span class="st">Project name: tmp</span></span>
 <span id="cb6-24"><a href="#cb6-24" tabindex="-1" aria-label="code-block-6-24"></a><span class="st">Project version: 0.1</span></span>
@@ -570,8 +573,8 @@ files.</p>
 <span id="cb6-34"><a href="#cb6-34" tabindex="-1" aria-label="code-block-6-34"></a></span>
 <span id="cb6-35"><a href="#cb6-35" tabindex="-1" aria-label="code-block-6-35"></a><span class="st">Found ninja-1.13.2 at /usr/bin/ninja</span></span>
 <span id="cb6-36"><a href="#cb6-36" tabindex="-1" aria-label="code-block-6-36"></a><span class="st">INFO: autodetecting backend as ninja                                    </span></span>
-<span id="cb6-37"><a href="#cb6-37" tabindex="-1" aria-label="code-block-6-37"></a><span class="st">INFO: calculating backend command to run: /usr/bin/ninja -C /home/rgoswami/Git/Github/epfl/pixi_envs/teaching/python_packaging_workbench/python_packaging_workbench/org_src/episodes/data/chemlib/src/chemlib/tmp_out/bbdir</span></span>
-<span id="cb6-38"><a href="#cb6-38" tabindex="-1" aria-label="code-block-6-38"></a><span class="st">ninja: Entering directory </span><span class="kw">`</span><span class="ex">/home/rgoswami/Git/Github/epfl/pixi_envs/teaching/python_packaging_workbench/python_packaging_workbench/org_src/episodes/data/chemlib/src/chemlib/tmp_out/bbdir</span><span class="st">'</span></span>
+<span id="cb6-37"><a href="#cb6-37" tabindex="-1" aria-label="code-block-6-37"></a><span class="st">INFO: calculating backend command to run: /usr/bin/ninja -C /path/to/chemlib/src/chemlib/tmp_out/bbdir</span></span>
+<span id="cb6-38"><a href="#cb6-38" tabindex="-1" aria-label="code-block-6-38"></a><span class="st">ninja: Entering directory </span><span class="kw">`</span><span class="ex">/path/to/chemlib/src/chemlib/tmp_out/bbdir</span><span class="st">'</span></span>
 <span id="cb6-39"><a href="#cb6-39" tabindex="-1" aria-label="code-block-6-39"></a><span class="st">[7/7] Linking target tmp.cpython-314-x86_64-linux-gnu.so</span></span></code></pre>
 </div>
 </div>
@@ -733,15 +736,14 @@ import the local file).</p>
 <div class="codewrapper sourceCode" id="cb13">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" tabindex="-1" aria-label="code-block-13-1"></a></span>
-<span id="cb13-2"><a href="#cb13-2" tabindex="-1" aria-label="code-block-13-2"></a><span class="ex">1.</span> Get the path</span>
-<span id="cb13-3"><a href="#cb13-3" tabindex="-1" aria-label="code-block-13-3"></a><span class="va">SITE_PACKAGES</span><span class="op">=</span><span class="va">$(</span><span class="ex">uv</span> run python <span class="at">-c</span> <span class="st">"import site; print(site.getsitepackages()[0])"</span><span class="va">)</span></span>
-<span id="cb13-4"><a href="#cb13-4" tabindex="-1" aria-label="code-block-13-4"></a></span>
-<span id="cb13-5"><a href="#cb13-5" tabindex="-1" aria-label="code-block-13-5"></a><span class="ex">2.</span> Copy the artifact</span>
-<span id="cb13-6"><a href="#cb13-6" tabindex="-1" aria-label="code-block-13-6"></a><span class="fu">cp</span> src/chemlib/tmp.cpython<span class="pp">*</span>.so <span class="st">"</span><span class="va">$SITE_PACKAGES</span><span class="st">/"</span></span>
-<span id="cb13-7"><a href="#cb13-7" tabindex="-1" aria-label="code-block-13-7"></a></span>
-<span id="cb13-8"><a href="#cb13-8" tabindex="-1" aria-label="code-block-13-8"></a><span class="ex">3.</span> Move away and test</span>
-<span id="cb13-9"><a href="#cb13-9" tabindex="-1" aria-label="code-block-13-9"></a><span class="bu">cd</span> ~ uv run python <span class="at">-c</span> <span class="st">"import tmp; print(tmp.calc_distance([0,0,0], [1,1,1]))"</span></span></code></pre>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" tabindex="-1" aria-label="code-block-13-1"></a><span class="co"># 1. Get the path</span></span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1" aria-label="code-block-13-2"></a><span class="va">SITE_PACKAGES</span><span class="op">=</span><span class="va">$(</span><span class="ex">uv</span> run python <span class="at">-c</span> <span class="st">"import site; print(site.getsitepackages()[0])"</span><span class="va">)</span></span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1" aria-label="code-block-13-3"></a></span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1" aria-label="code-block-13-4"></a><span class="co"># 2. Copy the artifact</span></span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1" aria-label="code-block-13-5"></a><span class="fu">cp</span> src/chemlib/tmp.cpython<span class="pp">*</span>.so <span class="st">"</span><span class="va">$SITE_PACKAGES</span><span class="st">/"</span></span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1" aria-label="code-block-13-6"></a></span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1" aria-label="code-block-13-7"></a><span class="co"># 3. Move away and test</span></span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1" aria-label="code-block-13-8"></a><span class="bu">cd</span> ~ <span class="kw">&amp;&amp;</span> <span class="ex">uv</span> run python <span class="at">-c</span> <span class="st">"import tmp; print(tmp.calc_distance([0,0,0], [1,1,1]))"</span></span></code></pre>
 </div>
 </div>
 </div>
@@ -771,7 +773,8 @@ remains: <strong>Portability</strong>.</p>
 <p>The <code>.so</code> file you just generated links against:</p>
 <ul><li>The specific version of Python on your machine.</li>
 <li>The system C library (glibc) on your machine.</li>
-<li>The CPU architecture (x86<sub>64</sub>, ARM64) of your machine.</li>
+<li>The CPU architecture (<code>x86_64</code>, <code>ARM64</code>) of
+your machine.</li>
 </ul><p>If you email this file to a colleague running Windows, or even a
 different version of Linux, it will crash.</p>
 <p>To distribute this code, we cannot ask every user to install a
@@ -904,11 +907,11 @@ any links that you are not going to use.
         <p>This lesson is subject to the <a href="CODE_OF_CONDUCT.html">Code of Conduct</a></p>
         <p>
 
-        <a href="https://github.com/HaoZeke/python_packaging_workbench/edit/main/episodes/compiled_extensions.md" class="external-link">Edit on GitHub</a>
+        <a href="https://github.com/HaoZeke/python_dissemination_workbench/edit/main/episodes/compiled_extensions.md" class="external-link">Edit on GitHub</a>
 
 	
-        | <a href="https://github.com/HaoZeke/python_packaging_workbench/blob/main/CONTRIBUTING.md" class="external-link">Contributing</a>
-        | <a href="https://github.com/HaoZeke/python_packaging_workbench/" class="external-link">Source</a></p>
+        | <a href="https://github.com/HaoZeke/python_dissemination_workbench/blob/main/CONTRIBUTING.md" class="external-link">Contributing</a>
+        | <a href="https://github.com/HaoZeke/python_dissemination_workbench/" class="external-link">Source</a></p>
         <p>
         <a href="../citation.html">Cite</a>
         | <a href="mailto:rgoswami@ieee.org">Contact</a> | <a href="https://carpentries.org/about/" class="external-link">About</a></p>
@@ -930,18 +933,18 @@ any links that you are not going to use.
     {
   "@context": "https://schema.org",
   "@type": "LearningResource",
-  "@id": "https://HaoZeke.github.io/python_packaging_workbench/instructor/compiled_extensions.html",
+  "@id": "https://pydissem.rgoswami.me/instructor/compiled_extensions.html",
   "inLanguage": "en",
   "dct:conformsTo": "https://bioschemas.org/profiles/LearningResource/1.0-RELEASE",
   "description": "A Carpentries Lesson teaching foundational data and coding skills to researchers worldwide",
   "keywords": "software, lesson, python, packaging, scripts",
   "name": "Compiled Extensions: The Shared Object Pipeline",
   "creativeWorkStatus": "active",
-  "url": "https://HaoZeke.github.io/python_packaging_workbench/instructor/compiled_extensions.html",
-  "identifier": "https://HaoZeke.github.io/python_packaging_workbench/instructor/compiled_extensions.html",
+  "url": "https://pydissem.rgoswami.me/instructor/compiled_extensions.html",
+  "identifier": "https://pydissem.rgoswami.me/instructor/compiled_extensions.html",
   "dateCreated": "2026-02-10",
-  "dateModified": "2026-02-12",
-  "datePublished": "2026-12-17"
+  "dateModified": "2026-12-21",
+  "datePublished": "2026-12-21"
 }
 
   </script><script>

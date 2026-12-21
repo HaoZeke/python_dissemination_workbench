@@ -245,7 +245,7 @@
 <div class="accordion accordion-flush" id="accordionFlush6">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading6">
-        <a href="release_engineering.html">5. </a>
+        <a href="release_engineering.html">5. Release Engineering: Logs and Artifacts</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -366,18 +366,18 @@ scripts</label></li>
   Do I know enough Python?
   </h3>
 </button>
-<div id="collapseSpoiler1" class="accordion-collapse collapse" aria-labelledby="headingSpoiler1" data-bs-parent="#accordionSpoiler1">
+<div id="collapseSpoiler1" class="accordion-collapse collapse" data-bs-parent="#accordionSpoiler1" aria-labelledby="headingSpoiler1">
 <div class="accordion-body">
 <p>Knowledge of the interactive terminal or a <a href="https://jupyter.org/try-jupyter/lab/" class="external-link">Jupyter instance</a>
 suffices.</p>
 <div class="codewrapper sourceCode" id="cb1">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a>a <span class="op">=</span> [<span class="dv">3</span>,<span class="dv">5</span>,<span class="fl">6.0</span>]</span>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a>a <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">5</span>, <span class="fl">6.0</span>]</span>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a></span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a><span class="kw">def</span> mysquarer(_a):</span>
-<span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a>    <span class="cf">for</span> x <span class="kw">in</span> _a:</span>
-<span id="cb1-5"><a href="#cb1-5" tabindex="-1" aria-label="code-block-1-5"></a>        x<span class="op">=</span>x<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a>    <span class="cf">for</span> i, x <span class="kw">in</span> <span class="bu">enumerate</span>(_a):</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1" aria-label="code-block-1-5"></a>        _a[i] <span class="op">=</span> x<span class="op">**</span><span class="dv">2</span></span>
 <span id="cb1-6"><a href="#cb1-6" tabindex="-1" aria-label="code-block-1-6"></a>    <span class="cf">return</span> _a</span>
 <span id="cb1-7"><a href="#cb1-7" tabindex="-1" aria-label="code-block-1-7"></a></span>
 <span id="cb1-8"><a href="#cb1-8" tabindex="-1" aria-label="code-block-1-8"></a>mysquarer(a)</span></code></pre>
@@ -394,7 +394,7 @@ suffices.</p>
   Do I know enough Shell scripting?
   </h3>
 </button>
-<div id="collapseSpoiler2" class="accordion-collapse collapse" aria-labelledby="headingSpoiler2" data-bs-parent="#accordionSpoiler2">
+<div id="collapseSpoiler2" class="accordion-collapse collapse" data-bs-parent="#accordionSpoiler2" aria-labelledby="headingSpoiler2">
 <div class="accordion-body">
 <p>Navigation of the file system through a terminal will suffice, as
 well as remembering that <strong>everything is a file</strong> on Unix
@@ -407,7 +407,7 @@ systems, as far as the contents of the lesson at any rate.</p>
 <span id="cb2-3"><a href="#cb2-3" tabindex="-1" aria-label="code-block-2-3"></a><span class="co"># get directory name</span></span>
 <span id="cb2-4"><a href="#cb2-4" tabindex="-1" aria-label="code-block-2-4"></a><span class="bu">pwd</span></span>
 <span id="cb2-5"><a href="#cb2-5" tabindex="-1" aria-label="code-block-2-5"></a><span class="co"># view first few lines of a file</span></span>
-<span id="cb2-6"><a href="#cb2-6" tabindex="-1" aria-label="code-block-2-6"></a><span class="fu">head</span> readme.org</span></code></pre>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1" aria-label="code-block-2-6"></a><span class="fu">head</span> pyproject.toml</span></code></pre>
 </div>
 </div>
 </div>
@@ -475,14 +475,15 @@ pre-commit hooks?<br>:::
 <span class="visually-hidden">Duration: </span>01h 50m
 </td>
 <td>
- 5. <a href="release_engineering.html">release_engineering.md</a>
+ 5. <a href="release_engineering.html">Release Engineering: Logs and
+Artifacts</a>
 </td>
 <td>
 How do I manage release notes without merge conflicts?<br>How do I
 publish my package to the world (safely)?<br>:::
 </td>
 </tr><tr><td>
-<span class="visually-hidden">Duration: </span>02h 00m
+<span class="visually-hidden">Duration: </span>02h 30m
 </td>
 <td>
  6. <a href="documentation.html">If It Isn’t Documented, It Doesn’t
@@ -495,7 +496,7 @@ pages?<br>How do I link my documentation to other projects like
 NumPy?<br>:::
 </td>
 </tr><tr><td>
-<span class="visually-hidden">Duration: </span>02h 40m
+<span class="visually-hidden">Duration: </span>03h 10m
 </td>
 <td>
  7. <a href="ci_cd.html">The Gatekeeper: Continuous Integration</a>
@@ -506,7 +507,7 @@ ensure my code works on Windows, Linux, and macOS?<br>How do I automate
 <code class="verbatim">uv</code> in the cloud?<br>:::
 </td>
 </tr><tr><td>
-<span class="visually-hidden">Duration: </span>03h 10m
+<span class="visually-hidden">Duration: </span>03h 40m
 </td>
 <td>
  8. <a href="compiled_extensions.html">Compiled Extensions: The Shared
@@ -519,7 +520,7 @@ to<br>users?<br>What distinguishes a “Source Distribution” from a
 software<br>distribution?<br>:::
 </td>
 </tr><tr><td>
-<span class="visually-hidden">Duration: </span>04h 00m
+<span class="visually-hidden">Duration: </span>04h 30m
 </td>
 <td>
 Finish
@@ -557,7 +558,7 @@ conciseness, we reproduce the most direct instructions below.</p>
   Windows
   </h3>
 </button>
-<div id="collapseSpoiler1" class="accordion-collapse collapse" aria-labelledby="headingSpoiler1" data-bs-parent="#accordionSpoiler1">
+<div id="collapseSpoiler1" class="accordion-collapse collapse" data-bs-parent="#accordionSpoiler1" aria-labelledby="headingSpoiler1">
 <div class="accordion-body">
 <p>Following along with the <code>pixi</code> <a href="https://pixi.prefix.dev/latest/installation/#__tabbed_1_2" class="external-link">instructions
 upstream here</a>.</p>
@@ -585,7 +586,7 @@ official installation documentation</a>.</p>
   MacOS and Linux
   </h3>
 </button>
-<div id="collapseSpoiler2" class="accordion-collapse collapse" aria-labelledby="headingSpoiler2" data-bs-parent="#accordionSpoiler2">
+<div id="collapseSpoiler2" class="accordion-collapse collapse" data-bs-parent="#accordionSpoiler2" aria-labelledby="headingSpoiler2">
 <div class="accordion-body">
 <p>Following along with the <code>pixi</code> <a href="https://pixi.prefix.dev/latest/installation/#__tabbed_1_1" class="external-link">instructions
 upstream here</a>.</p>
@@ -656,11 +657,11 @@ any links that you are not going to use.
         <p>This lesson is subject to the <a href="CODE_OF_CONDUCT.html">Code of Conduct</a></p>
         <p>
 
-        <a href="https://github.com/HaoZeke/python_packaging_workbench/edit/main/index.md" class="external-link">Edit on GitHub</a>
+        <a href="https://github.com/HaoZeke/python_dissemination_workbench/edit/main/index.md" class="external-link">Edit on GitHub</a>
 
 	
-        | <a href="https://github.com/HaoZeke/python_packaging_workbench/blob/main/CONTRIBUTING.md" class="external-link">Contributing</a>
-        | <a href="https://github.com/HaoZeke/python_packaging_workbench/" class="external-link">Source</a></p>
+        | <a href="https://github.com/HaoZeke/python_dissemination_workbench/blob/main/CONTRIBUTING.md" class="external-link">Contributing</a>
+        | <a href="https://github.com/HaoZeke/python_dissemination_workbench/" class="external-link">Source</a></p>
         <p>
         <a href="../citation.html">Cite</a>
         | <a href="mailto:rgoswami@ieee.org">Contact</a> | <a href="https://carpentries.org/about/" class="external-link">About</a></p>
@@ -682,18 +683,18 @@ any links that you are not going to use.
     {
   "@context": "https://schema.org",
   "@type": "LearningResource",
-  "@id": "https://HaoZeke.github.io/python_packaging_workbench/instructor/index.html",
+  "@id": "https://pydissem.rgoswami.me/instructor/index.html",
   "inLanguage": "en",
   "dct:conformsTo": "https://bioschemas.org/profiles/LearningResource/1.0-RELEASE",
   "description": "A Carpentries Lesson teaching foundational data and coding skills to researchers worldwide",
   "keywords": "software, lesson, python, packaging, scripts",
   "name": "Python Dissemination",
   "creativeWorkStatus": "active",
-  "url": "https://HaoZeke.github.io/python_packaging_workbench/instructor/index.html",
-  "identifier": "https://HaoZeke.github.io/python_packaging_workbench/instructor/index.html",
+  "url": "https://pydissem.rgoswami.me/instructor/index.html",
+  "identifier": "https://pydissem.rgoswami.me/instructor/index.html",
   "dateCreated": "2026-02-10",
-  "dateModified": "2026-12-17",
-  "datePublished": "2026-12-17"
+  "dateModified": "2026-12-21",
+  "datePublished": "2026-12-21"
 }
 
   </script><script>
