@@ -50,14 +50,13 @@ This updates `pyproject.toml`{.verbatim}:
 [dependency-groups]
 dev = [
     "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+    "pytest-randomly>=3.15.0",
     "ruff>=0.1.0",
 ]
 ```
 
-```{=org}
-#+RESULTS[2a00339aa9b4a78152f15707cdefa44dec0c5ff0]:
-```
-![Diagram showing how end users only get runtime dependencies while developers get both runtime and dev tools](fig/dependency-groups.png)
+![Diagram showing how end users only get runtime dependencies while developers get both runtime and dev tools](fig/dependency-groups.png){alt="Diagram showing how end users only get runtime dependencies while developers get both runtime and dev tools"}
 
 ## Linting and Formatting with `ruff`
 
@@ -89,20 +88,22 @@ uv run ruff check
 ```
 
 ``` example
-src/chemlib/geometry.py:2:8: F401 [*] =os= imported but unused
-src/chemlib/geometry.py:6:5: F841 [*] Local variable =x= is assigned to but never used
+src/chemlib/geometry.py:2:8: F401 [*] `os` imported but unused
+src/chemlib/geometry.py:6:5: F841 [*] Local variable `x` is assigned to but never used
 Found 2 errors.
 ```
 
-`ruff`{.verbatim} found code-smell. Now let's fix the formatting
-automatically:
+`ruff`{.verbatim} found code smells. First, auto-fix the lint findings
+(such as removing unused imports), then format the code according to
+community style standards:
 
 ``` bash
+uv run ruff check --fix
 uv run ruff format
 ```
 
-Your code is now perfectly spaced and sorted according to community
-standards.
+Your code is now free of unused imports and consistently formatted
+according to community standards.
 
 ## Testing with `pytest`{.verbatim}
 
@@ -119,29 +120,31 @@ touch tests/__init__.py
 
 Create a test file `tests/test_geometry.py`{.verbatim}:
 
-    import numpy as np
-    import pytest
-    from chemlib.geometry import center_of_mass
+``` python
+import numpy as np
+import pytest
+from chemlib.geometry import center_of_mass
 
-    def test_center_of_mass_simple():
-        """Test COM of a simple diatomic molecule."""
-        atoms = [[0, 0, 0], [2, 0, 0]]
-        expected = [1.0, 0.0, 0.0]
+def test_center_of_mass_simple():
+    """Test COM of a simple diatomic molecule."""
+    atoms = [[0, 0, 0], [2, 0, 0]]
+    expected = [1.0, 0.0, 0.0]
 
-        result = center_of_mass(atoms)
+    result = center_of_mass(atoms)
 
-        # Use numpy's assertion helper for float comparisons
-        np.testing.assert_allclose(result, expected)
+    # Use numpy's assertion helper for float comparisons
+    np.testing.assert_allclose(result, expected)
 
-    def test_center_of_mass_cube():
-        """Test COM of a unit cube."""
-        atoms = [
-            [0,0,0], [1,0,0], [0,1,0], [0,0,1],
-            [1,1,0], [1,0,1], [0,1,1], [1,1,1]
-        ]
-        expected = [0.5, 0.5, 0.5]
-        result = center_of_mass(atoms)
-        np.testing.assert_allclose(result, expected)
+def test_center_of_mass_cube():
+    """Test COM of a unit cube."""
+    atoms = [
+        [0,0,0], [1,0,0], [0,1,0], [0,0,1],
+        [1,1,0], [1,0,1], [0,1,1], [1,1,1]
+    ]
+    expected = [0.5, 0.5, 0.5]
+    result = center_of_mass(atoms)
+    np.testing.assert_allclose(result, expected)
+```
 
 Run the tests using `uv run`{.verbatim}. We include the
 `--cov`{.verbatim} flag (from `pytest-cov`{.verbatim}) to see which
@@ -191,14 +194,11 @@ divide by `len(data) - 1`{.verbatim} instead of the true mean).
 
 ## Automating best practices
 
-```{=org}
-#+RESULTS[a21399f94d704dc996b892a1daaac953f3da96b9]:
-```
-![Flowchart showing git commit triggering ruff checks, which either pass to the repo or fail and require fixes](fig/pre-commit-flow.png)
+![Flowchart showing git commit triggering ruff checks, which either pass to the repo or fail and require fixes](fig/pre-commit-flow.png){alt="Flowchart showing git commit triggering ruff checks, which either pass to the repo or fail and require fixes"}
 
 We have tools, but we have to remember to run them. **pre-commit** hooks
 automate this by running checks **before** you can commit code. We will
-use `prek`{.verbatim}, [a Rust rewrite](https://prek.j178.dev/cli/) of
+use `prek`{.verbatim}, [a Rust rewrite](https://prek.j178.dev/) of
 the venerable [pre-commit](https://pre-commit.com/).
 
 First, add it to our dev tools:
@@ -210,13 +210,15 @@ uv add --dev prek
 Create a configuration file `.pre-commit-config.yaml`{.verbatim} in the
 root directory:
 
-    repos:
-      - repo: https://github.com/astral-sh/ruff-pre-commit
-        rev: v0.1.0
-        hooks:
-          - id: ruff
-            args: [ --fix ]
-          - id: ruff-format
+``` yaml
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.1.0
+    hooks:
+      - id: ruff
+        args: [ --fix ]
+      - id: ruff-format
+```
 
 Now, run the hook:
 

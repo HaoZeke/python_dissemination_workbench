@@ -39,7 +39,7 @@ deliberately minimal and serves only as a realistic motivating example.
   unfamiliar even to experienced Python users. Emphasize that this is a new
   standard and not yet widely adopted.
 - The =pixi= task runner integration is optional but useful for showing how
-  system-level dependencies (like =ase=) can be pinned alongside Python
+  system-level dependencies (like =eon=) can be pinned alongside Python
   dependencies.
 
 ** Modules, Packages, and The Search Path (15 min teaching / 5 min exercises)
@@ -89,7 +89,7 @@ a working, tested package with a release pipeline.
   exercise gives learners an immediate, tangible skill even if they never set
   up Sphinx.
 - Sphinx configuration can feel overwhelming. The episode uses a minimal
-  =conf.py= with only three extensions: =autoapi=, =viewcode=, and
+  =conf.py= with four extensions: =napoleon=, =autoapi=, =viewcode=, and
   =intersphinx=. Resist the urge to add more.
 - The Shibuya theme is recommended for its clean modern look, but any theme
   works. If learners prefer Read the Docs, that is fine.
@@ -128,9 +128,9 @@ structure should not be entirely new.
   3 operating systems = 6 parallel jobs. This is where CI earns its keep.
 - The release job at the end ties back to =uvx twine= from Release Engineering.
   Emphasize that =needs: check= means a broken build is never published.
-- Common issue: Windows path separators. If a learner has hardcoded =/= in
-  file paths, the Windows job will fail. This loops back to =pathlib= from
-  the very first episode.
+- Common issue: cross-platform path separators. If a learner has hardcoded
+  Windows =\= separators in file paths, the Linux and macOS jobs will fail.
+  This loops back to =pathlib= from the very first episode.
 - If time is short, skip the matrix and just show the basic single-OS pipeline.
   The matrix can be assigned as homework.
 

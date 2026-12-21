@@ -171,7 +171,7 @@ digraph UVFlow {
 
 #+RESULTS[b3a143a9d3ffb6b10bccf134e617ef4318364ed7]:
 
-@@markdown:![Flowchart showing uv taking a script with metadata, creating a temporary environment, installing dependencies, and executing the code](fig/uv-pep723-flow.png)@@
+@@markdown:![Flowchart showing uv taking a script with metadata, creating a temporary environment, installing dependencies, and executing the code](fig/uv-pep723-flow.png){alt="Flowchart showing uv taking a script with metadata, creating a temporary environment, installing dependencies, and executing the code"}@@
 
 We can add a special comment block at the top of our script:
 
@@ -211,8 +211,8 @@ without messing up their own python environments.
 
 * Beyond Python: The =pixibang=
 
-PEP 723 is fantastic for installable Python packages [fn:: most often this means
-things you can find on [[https://pypi.org/][PyPI]]).
+PEP 723 is fantastic for installable Python packages [fn:: Most often this means
+packages you can find on [[https://pypi.org/][PyPI]].].
 
 However, for scientific software, we often rely on compiled binaries and
 libraries that are not Python packages—things like =LAMMPS=, =GROMACS=, or *eOn*
@@ -377,7 +377,7 @@ digraph PixiStack {
 
 #+RESULTS[aa278f3c87957881f9fbc5dc632c76d1fc12d2ee]:
 
-@@markdown:![Diagram showing the nested layers: Pixi providing system binaries like eonclient, wrapping UV which provides Python libraries like numpy, both supporting the script](fig/pixi-uv-stack.png)@@
+@@markdown:![Diagram showing the nested layers: Pixi providing system binaries like eonclient, wrapping UV which provides Python libraries like numpy, both supporting the script](fig/pixi-uv-stack.png){alt="Diagram showing the nested layers: Pixi providing system binaries like eonclient, wrapping UV which provides Python libraries like numpy, both supporting the script"}@@
 
 ** The Result
 
@@ -467,10 +467,11 @@ So we get the same result, but with more steps...
 
 ** Key Features of the Pixibang
 
-1.  *The Shebang:* =#!/usr/bin/env -S pixi run python= tells the shell to use
-    =pixi= to execute the script.
-2.  *Channels:* We can specify =conda-forge= (for general tools) and
-    =lab-cosmo= (where the EON package lives).
+1.  *The Shebang:* =#!/usr/bin/env -S pixi exec --spec eon --spec uv -- uv run=
+    tells the shell to use =pixi= to create the outer environment and hand
+    execution to =uv run=.
+2.  *Channels:* By default =pixi= resolves packages from =conda-forge= (which
+    hosts =eon=), and extra channels can be added with =--channel= when needed.
 3.  *Binary Access:* Because we listed =eon= in the dependencies, the
     =eonclient= binary is automatically downloaded and added to the path when
     the script runs.
@@ -489,7 +490,7 @@ You have three scenarios. Which tool (=pip=, =uv=, or =pixi=) fits best?
 3. You are working on a machine where you don't have permission to install Conda, but you can use a virtual environment.
 
 #+begin_solution
-1. *uv (PEP 723):* Perfect for pure Python dependencies like +matplotlib+. It's fast and standard.
+1. *uv (PEP 723):* Perfect for pure Python dependencies like =matplotlib=. It's fast and standard.
 2. *pixi:* Perfect here. =openmm= and =ffmpeg= are complex binary dependencies that are often painful to install via =pip= alone.
 3. *pip/uv:* If you cannot use Conda/Pixi, standard Python tools are your fallback, though you might have to install system libraries manually.
 #+end_solution
@@ -501,7 +502,7 @@ You have three scenarios. Which tool (=pip=, =uv=, or =pixi=) fits best?
 | *Dependencies* | System + Python           | Pure Python            |
 | *Use Case*     | HPC / Heavy Simulations   | Analysis / Prototyping |
 
-While the Python version seems easier to setup, the eOn C++ client is often more performant, and equally trivial with the c.
+While the Python version seems easier to set up, the eOn C++ client is often more performant, and equally trivial to run with a pixibang.
 
 #+begin_keypoints
 - *PEP 723* allows inline metadata for Python dependencies.

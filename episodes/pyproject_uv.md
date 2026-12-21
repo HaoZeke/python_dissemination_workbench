@@ -30,7 +30,7 @@ As far as Python is concerned, an "installation" involves placing the
 files somewhere the interpreter will find them. One of the simplest ways
 involves setting the `PYTHONPATH`{.verbatim} terminal variable.
 
-![The packaging gradient, from the [Hashemi PyBay'17](https://www.youtube.com/watch?v=iLVNWfPWAC8) and [Goswami PyCon 2020](https://rgoswami.me/posts/pycon-in-2020-meta) presentation](fig/The_Installation_Problem/2026-02-11_06-21-53_screenshot.png)
+![The packaging gradient, from the [Hashemi PyBay'17](https://www.youtube.com/watch?v=iLVNWfPWAC8) and [Goswami PyCon 2020](https://rgoswami.me/posts/pycon-in-2020-meta) presentation](fig/The_Installation_Problem/2026-02-11_06-21-53_screenshot.png){alt="The packaging gradient from the Hashemi PyBay 2017 and Goswami PyCon 2020 presentations"}
 
 ::: callout
 ::: spoiler
@@ -77,13 +77,13 @@ An annotated timeline of tooling:
     metadata in `pyproject.toml`{.verbatim}, removing the need for
     `setup.py`{.verbatim} configuration
 
-2022
-:   [PEP 668](https://peps.python.org/pep-0668/) marks system Python
-    environments as "externally managed" to prevent accidental breakage
-
 2021
 :   [PEP 665](https://peps.python.org/pep-0665/) attempts (and fails) to
     standardize lockfiles. [^3]
+
+2022
+:   [PEP 668](https://peps.python.org/pep-0668/) marks system Python
+    environments as "externally managed" to prevent accidental breakage
 
 2024
 :   [PEP 723](https://peps.python.org/pep-0723/) enables inline script
@@ -127,22 +127,24 @@ cd project_folder
 uv init --lib --name chemlib
 ```
 
-This creates a \`pyproject.toml\` file. Let's inspect it.
+This creates a `pyproject.toml`{.verbatim} file. Let's inspect it.
 
-    [project]
-    name = "chemlib"
-    version = "0.1.0"
-    description = "Add your description here"
-    readme = "README.md"
-    authors = [
-        { name = "Rohit Goswami", email = "rohit.goswami@epfl.ch" }
-    ]
-    requires-python = ">=3.12"
-    dependencies = []
+``` toml
+[project]
+name = "chemlib"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Rohit Goswami", email = "rohit.goswami@epfl.ch" }
+]
+requires-python = ">=3.12"
+dependencies = []
 
-    [build-system]
-    requires = ["uv_build>=0.9.26,<0.10.0"]
-    build-backend = "uv_build"
+[build-system]
+requires = ["uv_build>=0.9.26,<0.10.0"]
+build-backend = "uv_build"
+```
 
 ## Breakdown
 
@@ -174,10 +176,7 @@ project_folder/
 │       └── py.typed
 ```
 
-```{=org}
-#+RESULTS[f8aa6f2cce00a7f09ffc523323b0cfc003e91e3c]:
-```
-![Comparison of Flat Layout vs Src Layout folder structures](fig/src-vs-flat-layout.png)
+![Comparison of Flat Layout vs Src Layout folder structures](fig/src-vs-flat-layout.png){alt="Comparison of Flat Layout vs Src Layout folder structures"}
 
 ### Why the `src`{.verbatim} directory?
 
@@ -197,13 +196,13 @@ properly.
 
 ``` bash
 uv add numpy
-Using CPython 3.11.14
+Using CPython 3.12.9
 Creating virtual environment at: .venv
 Resolved 2 packages in 120ms
-      Built chemlib @ file:///home/goswami/blah
+      Built chemlib @ file:///path/to/chemlib
 Prepared 2 packages in 414ms
 Installed 2 packages in 20ms
- + chemlib==0.1.0 (from file:///home/goswami/blah)
+ + chemlib==0.1.0 (from file:///path/to/chemlib)
  + numpy==2.4.2
 ```
 
@@ -214,7 +213,7 @@ This performs two critical actions:
 2.  It creates a **`uv.lock`{.verbatim}** file.
 
 **The Lockfile:** This file records the **exact** version of numpy
-(e.g., `2.1.0`{.verbatim}) and every underlying dependency installed.
+(e.g., `2.4.2`{.verbatim}) and every underlying dependency installed.
 This guarantees that your teammates (and your future self) get the exact
 same environment.
 
@@ -330,10 +329,7 @@ help: If you want to add the package regardless of the failed resolution, provid
       to skip locking and syncing.
 ```
 
-```{=org}
-#+RESULTS[5cbccd4e85f635ec5a65ef70148fff2236a4a32f]:
-```
-![Graph showing two dependencies requiring incompatible versions of pydantic](fig/dependency-conflict.png)
+![Graph showing two dependencies requiring incompatible versions of pydantic](fig/dependency-conflict.png){alt="Graph showing two dependencies requiring incompatible versions of pydantic"}
 
 This failure protects the development environment. `uv`{.verbatim}
 refuses to install a broken state.

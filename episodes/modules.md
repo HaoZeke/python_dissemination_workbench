@@ -52,9 +52,6 @@ from pprint import pprint
 pprint(sys.path)
 ```
 
-```{=org}
-#+RESULTS[9928dfd935ff441f9112b0f45ebc8affdd7148b9]:
-```
 ``` python
 ['',
  '/usr/lib/python314.zip',
@@ -106,10 +103,7 @@ bugs!
 :::
 :::
 
-```{=org}
-#+RESULTS[f61c12f9db08f20e8a6a27cda51290890e345782]:
-```
-![Search order for packages](fig/python-import-search-path.png)
+![Search order for packages](fig/python-import-search-path.png){alt="Search order for packages"}
 
 ## The Anatomy of a Package
 
@@ -131,9 +125,11 @@ touch chemlib/__init__.py
 Now, create a module inside this directory called
 `geometry.py`{.verbatim}:
 
-    def center_of_mass(atoms):
-        print("Calculating Center of Mass...")
-        return [0.0, 0.0, 0.0]
+``` python
+def center_of_mass(atoms):
+    print("Calculating Center of Mass...")
+    return [0.0, 0.0, 0.0]
+```
 
 Your directory structure should look like this:
 
@@ -203,10 +199,7 @@ it, Python's search through `sys.path`{.verbatim} fails to find it.
 :::
 :::
 
-```{=org}
-#+RESULTS[ee48a63200ba0a649484b95681826ae5bad2e1fc]:
-```
-![Directory structure for current setup](fig/python-package-structure.png)
+![Directory structure for current setup](fig/python-package-structure.png){alt="Directory structure for current setup"}
 
 To solve this, we need a standard way to tell Python "This package
 exists, please add it to your search path permanently." This is the job

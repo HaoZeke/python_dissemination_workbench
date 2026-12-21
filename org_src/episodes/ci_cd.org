@@ -72,7 +72,7 @@ digraph CIFlow {
 
 #+RESULTS[101b528c6cf264381dd12c73180ae27bad4d61de]:
 
-@@markdown:![Flowchart showing a developer pushing code, GitHub Actions running checkout, install, lint, and test steps, then either allowing merge or blocking](fig/ci-gatekeeper-flow.png)@@
+@@markdown:![Flowchart showing a developer pushing code, GitHub Actions running checkout, install, lint, and test steps, then either allowing merge or blocking](fig/ci-gatekeeper-flow.png){alt="Flowchart showing a developer pushing code, GitHub Actions running checkout, install, lint, and test steps, then either allowing merge or blocking"}@@
 
 * Anatomy of a Workflow File
 
@@ -158,8 +158,9 @@ following:
 The workflow above runs on one OS with one Python version. That is better than
 nothing, but one of the biggest risks in scientific Python is *compatibility*.
 
-- A script might work on Linux but fail on Windows due to path separators
-  (=/= vs =\=).
+- A script written on Windows with hardcoded backslash separators (=\=) will
+  fail on Linux and macOS, while string operations assuming =/= break when
+  given Windows =os.path= strings.
 - Code might work on Python 3.12 but fail on 3.11 because it uses a feature
   added in 3.12 (like =type= statement syntax).
 - A filename like =aux.py= is perfectly legal on Linux but reserved on Windows.
@@ -168,8 +169,9 @@ A *Matrix Strategy* tells GitHub to run the same job across every combination of
 parameters. We define the axes (Python versions, operating systems) and GitHub
 spins up one runner per combination.
 
-Replace the =jobs:= block in your =ci.yml= with the version below. The =steps=
-remain identical; only the job header changes.
+Replace the =on:= and =jobs:= blocks in your =ci.yml= with the version below.
+Notice that =on.push= now also listens for =tags: ["v*"]= so version tags
+trigger CI, and the =steps= remain identical.
 
 #+begin_src yaml filename=".github/workflows/ci.yml"
 name: CI
@@ -177,6 +179,7 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
 
 jobs:
@@ -257,26 +260,27 @@ digraph Matrix {
 #+END_SRC
 
 #+RESULTS[70f95fccaa944451588cb37e5a915ed886cbbb6c]:
-[[file:../../episodes/fig/ci-matrix.png]]
 
-@@markdown:![Diagram showing a git push triggering six parallel CI jobs across two Python versions and three operating systems, all feeding into a merge decision](fig/ci-matrix.png)@@
+@@markdown:![Diagram showing a git push triggering six parallel CI jobs across two Python versions and three operating systems, all feeding into a merge decision](fig/ci-matrix.png){alt="Diagram showing a git push triggering six parallel CI jobs across two Python versions and three operating systems, all feeding into a merge decision"}@@
 
 #+begin_challenge
-{{{mdheader(## Challenge: The Windows Path Bug)}}}
+{{{mdheader(## Challenge: The Cross-Platform Path Bug)}}}
 
-Consider the following line in =chemlib=:
+Consider the following line written by a collaborator on Windows in =chemlib=:
 
 #+begin_src python
-data_path = "src/chemlib/data/file.txt"
+data_path = "src\\chemlib\\data\\file.txt"
 #+end_src
 
-1. Why would this fail on the =windows-latest= runner?
+1. Why does this work on =windows-latest= yet fail on the =ubuntu-latest= and
+   =macos-latest= runners?
 2. Rewrite it using =pathlib= so it works on all three operating systems.
 3. Which episode's key lesson does this reinforce?
 
 #+begin_solution
-1. Windows uses backslash (=\=) as the path separator. A hardcoded forward
-   slash string will not resolve correctly on Windows.
+1. Windows treats =\= as a directory separator, whereas POSIX systems (Linux
+   and macOS) treat =\= as an ordinary character in a filename and look for a
+   single file literally named =src\chemlib\data\file.txt=.
 2. Use =pathlib.Path=:
    #+begin_src python
    from pathlib import Path

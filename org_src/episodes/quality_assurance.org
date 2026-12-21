@@ -52,6 +52,8 @@ This updates =pyproject.toml=:
 [dependency-groups]
 dev = [
     "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+    "pytest-randomly>=3.15.0",
     "ruff>=0.1.0",
 ]
 #+end_src
@@ -94,7 +96,7 @@ digraph DepGroups {
 
 #+RESULTS[2a00339aa9b4a78152f15707cdefa44dec0c5ff0]:
 
-@@markdown:![Diagram showing how end users only get runtime dependencies while developers get both runtime and dev tools](fig/dependency-groups.png)@@
+@@markdown:![Diagram showing how end users only get runtime dependencies while developers get both runtime and dev tools](fig/dependency-groups.png){alt="Diagram showing how end users only get runtime dependencies while developers get both runtime and dev tools"}@@
 
 * Linting and Formatting with ~ruff~
 
@@ -121,18 +123,20 @@ uv run ruff check
 #+end_src
 
 #+begin_example
-src/chemlib/geometry.py:2:8: F401 [*] =os= imported but unused
-src/chemlib/geometry.py:6:5: F841 [*] Local variable =x= is assigned to but never used
+src/chemlib/geometry.py:2:8: F401 [*] `os` imported but unused
+src/chemlib/geometry.py:6:5: F841 [*] Local variable `x` is assigned to but never used
 Found 2 errors.
 #+end_example
 
-=ruff= found code-smell. Now let's fix the formatting automatically:
+=ruff= found code smells. First, auto-fix the lint findings (such as removing
+unused imports), then format the code according to community style standards:
 
 #+begin_src bash
+uv run ruff check --fix
 uv run ruff format
 #+end_src
 
-Your code is now perfectly spaced and sorted according to community standards.
+Your code is now free of unused imports and consistently formatted according to community standards.
 
 * Testing with =pytest=
 
@@ -252,10 +256,10 @@ digraph PreCommit {
 
 #+RESULTS[a21399f94d704dc996b892a1daaac953f3da96b9]:
 
-@@markdown:![Flowchart showing git commit triggering ruff checks, which either pass to the repo or fail and require fixes](fig/pre-commit-flow.png)@@
+@@markdown:![Flowchart showing git commit triggering ruff checks, which either pass to the repo or fail and require fixes](fig/pre-commit-flow.png){alt="Flowchart showing git commit triggering ruff checks, which either pass to the repo or fail and require fixes"}@@
 
 We have tools, but we have to remember to run them. *pre-commit* hooks automate
-this by running checks *before* you can commit code. We will use =prek=, [[https://prek.j178.dev/cli/][a Rust rewrite]] of the venerable [[https://pre-commit.com/][pre-commit]].
+this by running checks *before* you can commit code. We will use =prek=, [[https://prek.j178.dev/][a Rust rewrite]] of the venerable [[https://pre-commit.com/][pre-commit]].
 
 First, add it to our dev tools:
 

@@ -64,7 +64,7 @@ digraph DocsPipeline {
 
 #+RESULTS[05f9cf2ac8b7aebc44cfaff010715962487ba99e]:
 
-@@markdown:![Diagram showing source code with docstrings and conf.py feeding into Sphinx with autoapi, producing an HTML site with index and API reference pages](fig/docs-pipeline.png)@@
+@@markdown:![Diagram showing source code with docstrings and conf.py feeding into Sphinx with autoapi, producing an HTML site with index and API reference pages](fig/docs-pipeline.png){alt="Diagram showing source code with docstrings and conf.py feeding into Sphinx with autoapi, producing an HTML site with index and API reference pages"}@@
 
 * Writing Good Docstrings
 
@@ -193,6 +193,7 @@ author = "Your Name"
 
 # -- Extensions --------------------------------------------------------------
 extensions = [
+    "sphinx.ext.napoleon",     # Parses NumPy- and Google-style docstrings
     "autoapi.extension",       # Auto-generates API pages from source
     "sphinx.ext.viewcode",     # Adds [source] links to API docs
     "sphinx.ext.intersphinx",  # Cross-links to NumPy, Python docs
@@ -214,13 +215,15 @@ html_theme = "shibuya"
 
 ** What Each Extension Does
 
+- =napoleon= :: Parses NumPy-style (=Parameters=, =Returns=, =Examples=) and
+  Google-style docstrings into structured Sphinx reStructuredText.
 - =autoapi= :: Scans your =src/= directory and builds API reference pages for
   every module, class, and function. You do not need to write =.rst= files by
   hand.
 - =viewcode= :: Adds "[source]" links next to each documented object, letting
   readers jump to the implementation.
 - =intersphinx= :: Enables cross-project linking. When you write
-  =:class:\`numpy.ndarray\`= in a docstring, Sphinx automatically links to the
+  =:class:`numpy.ndarray`= in a docstring, Sphinx automatically links to the
   NumPy documentation.
 
 Finally, create a minimal =docs/source/index.rst=:
@@ -379,7 +382,7 @@ digraph PRPreview {
 
 #+RESULTS[74d350f229fe7f6ee5fe37ad25a660d8fdf68879]:
 
-@@markdown:![Diagram showing a PR triggering docs.yml, which uploads an artifact, then pr_comment.yml downloading it and posting a preview link as a PR comment](fig/pr-preview-flow.png)@@
+@@markdown:![Diagram showing a PR triggering docs.yml, which uploads an artifact, then pr_comment.yml downloading it and posting a preview link as a PR comment](fig/pr-preview-flow.png){alt="Diagram showing a PR triggering docs.yml, which uploads an artifact, then pr_comment.yml downloading it and posting a preview link as a PR comment"}@@
 
 Add this second workflow file =.github/workflows/pr_comment.yml=:
 
@@ -403,7 +406,7 @@ jobs:
       actions: read
 
     steps:
-      - uses: HaoZeke/doc-previewer@v0.0.1
+      - uses: HaoZeke/doc-previewer@v1.0.0
         with:
           workflow_run_id: ${{ github.event.workflow_run.id }}
           head_sha: ${{ github.event.workflow_run.head_sha }}
@@ -436,7 +439,7 @@ Rebuild the docs and inspect the output.
 2. Where does the link point to?
 
 #+begin_solution
-1. *Yes.* Sphinx resolves the =:class:\`numpy.ndarray\`= role using the
+1. *Yes.* Sphinx resolves the =:class:`numpy.ndarray`= role using the
    intersphinx inventory downloaded from =numpy.org=.
 2. The link points to
    =https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html=.

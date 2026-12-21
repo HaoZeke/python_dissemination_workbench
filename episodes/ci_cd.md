@@ -21,7 +21,7 @@ exercises: 10
     episode.
 :::
 
-# The Limits of Local Hooks
+## The Limits of Local Hooks
 
 In the Quality Assurance episode, we installed `prek`{.verbatim} to run
 `ruff`{.verbatim} before every commit. That is a good first line of
@@ -38,12 +38,9 @@ defence, but it has gaps:
 suite on a neutral server every time code is pushed. It is the
 "gatekeeper" that protects the `main`{.verbatim} branch.
 
-```{=org}
-#+RESULTS[101b528c6cf264381dd12c73180ae27bad4d61de]:
-```
-![Flowchart showing a developer pushing code, GitHub Actions running checkout, install, lint, and test steps, then either allowing merge or blocking](fig/ci-gatekeeper-flow.png)
+![Flowchart showing a developer pushing code, GitHub Actions running checkout, install, lint, and test steps, then either allowing merge or blocking](fig/ci-gatekeeper-flow.png){alt="Flowchart showing a developer pushing code, GitHub Actions running checkout, install, lint, and test steps, then either allowing merge or blocking"}
 
-# Anatomy of a Workflow File
+## Anatomy of a Workflow File
 
 GitHub Actions reads YAML files from `.github/workflows/`{.verbatim}.
 Each file describes **when** to run (`on`{.verbatim}), **what machine**
@@ -60,40 +57,42 @@ Now create `.github/workflows/ci.yml`{.verbatim} with the following
 content. This mirrors exactly what we did locally in the Quality
 Assurance episode: lint, then test.
 
-    name: CI
+``` yaml
+name: CI
 
-    on:
-      push:
-        branches: [main]
-      pull_request:
+on:
+  push:
+    branches: [main]
+  pull_request:
 
-    jobs:
-      check:
-        name: Lint and Test
-        runs-on: ubuntu-latest
-        steps:
-          - name: Checkout Code
-            uses: actions/checkout@v4
+jobs:
+  check:
+    name: Lint and Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
-          - name: Install uv
-            uses: astral-sh/setup-uv@v5
-            with:
-              enable-cache: true
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
 
-          - name: Set up Python
-            run: uv python install 3.12
+      - name: Set up Python
+        run: uv python install 3.12
 
-          - name: Install Dependencies
-            run: uv sync --all-extras --dev
+      - name: Install Dependencies
+        run: uv sync --all-extras --dev
 
-          - name: Lint
-            run: uv run ruff check .
+      - name: Lint
+        run: uv run ruff check .
 
-          - name: Format Check
-            run: uv run ruff format --check .
+      - name: Format Check
+        run: uv run ruff format --check .
 
-          - name: Test
-            run: uv run pytest --cov=src
+      - name: Test
+        run: uv run pytest --cov=src
+```
 
 ::: callout
 The `astral-sh/setup-uv`{.verbatim} action installs `uv`{.verbatim} and
@@ -125,14 +124,16 @@ the following:
 :::
 :::
 
-# The Test Matrix
+## The Test Matrix
 
 The workflow above runs on one OS with one Python version. That is
 better than nothing, but one of the biggest risks in scientific Python
 is **compatibility**.
 
--   A script might work on Linux but fail on Windows due to path
-    separators (`/`{.verbatim} vs `\`{.verbatim}).
+-   A script written on Windows with hardcoded backslash separators
+    (`\`{.verbatim}) will fail on Linux and macOS, while string
+    operations assuming `/`{.verbatim} break when given Windows
+    `os.path`{.verbatim} strings.
 -   Code might work on Python 3.12 but fail on 3.11 because it uses a
     feature added in 3.12 (like `type`{.verbatim} statement syntax).
 -   A filename like `aux.py`{.verbatim} is perfectly legal on Linux but
@@ -142,77 +143,79 @@ A **Matrix Strategy** tells GitHub to run the same job across every
 combination of parameters. We define the axes (Python versions,
 operating systems) and GitHub spins up one runner per combination.
 
-Replace the `jobs:`{.verbatim} block in your `ci.yml`{.verbatim} with
-the version below. The `steps`{.verbatim} remain identical; only the job
-header changes.
+Replace the `on:`{.verbatim} and `jobs:`{.verbatim} blocks in your
+`ci.yml`{.verbatim} with the version below. Notice that `on.push` now
+also listens for `tags: ["v*"]`{.verbatim} so version tags trigger CI,
+and the `steps`{.verbatim} remain identical.
 
-    name: CI
+``` yaml
+name: CI
 
-    on:
-      push:
-        branches: [main]
-      pull_request:
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
 
-    jobs:
-      check:
-        name: Test on ${{ matrix.os }} / Py ${{ matrix.python-version }}
-        runs-on: ${{ matrix.os }}
-        strategy:
-          fail-fast: false
-          matrix:
-            python-version: ["3.11", "3.12"]
-            os: [ubuntu-latest, windows-latest, macos-latest]
+jobs:
+  check:
+    name: Test on ${{ matrix.os }} / Py ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+        os: [ubuntu-latest, windows-latest, macos-latest]
 
-        steps:
-          - uses: actions/checkout@v4
+    steps:
+      - uses: actions/checkout@v4
 
-          - uses: astral-sh/setup-uv@v5
-            with:
-              enable-cache: true
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
 
-          - name: Install Python ${{ matrix.python-version }}
-            run: uv python install ${{ matrix.python-version }}
+      - name: Install Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
 
-          - name: Install Dependencies
-            run: uv sync --all-extras --dev
+      - name: Install Dependencies
+        run: uv sync --all-extras --dev
 
-          - name: Lint
-            run: uv run ruff check .
+      - name: Lint
+        run: uv run ruff check .
 
-          - name: Format Check
-            run: uv run ruff format --check .
+      - name: Format Check
+        run: uv run ruff format --check .
 
-          - name: Test
-            run: uv run pytest --cov=src
+      - name: Test
+        run: uv run pytest --cov=src
+```
 
 Two Python versions times three operating systems gives **six parallel
 jobs**. If any single job fails, the Pull Request is blocked.
 
-```{=org}
-#+RESULTS[70f95fccaa944451588cb37e5a915ed886cbbb6c]:
-```
-![](../../episodes/fig/ci-matrix.png)
-
-![Diagram showing a git push triggering six parallel CI jobs across two Python versions and three operating systems, all feeding into a merge decision](fig/ci-matrix.png)
+![Diagram showing a git push triggering six parallel CI jobs across two Python versions and three operating systems, all feeding into a merge decision](fig/ci-matrix.png){alt="Diagram showing a git push triggering six parallel CI jobs across two Python versions and three operating systems, all feeding into a merge decision"}
 
 ::: challenge
-## Challenge: The Windows Path Bug
+## Challenge: The Cross-Platform Path Bug
 
-Consider the following line in `chemlib`{.verbatim}:
+Consider the following line written by a collaborator on Windows in
+`chemlib`{.verbatim}:
 
 ``` python
-data_path = "src/chemlib/data/file.txt"
+data_path = "src\\chemlib\\data\\file.txt"
 ```
 
-1.  Why would this fail on the `windows-latest`{.verbatim} runner?
+1.  Why does this work on `windows-latest`{.verbatim} yet fail on the
+    `ubuntu-latest`{.verbatim} and `macos-latest`{.verbatim} runners?
 2.  Rewrite it using `pathlib`{.verbatim} so it works on all three
     operating systems.
 3.  Which episode's key lesson does this reinforce?
 
 ::: solution
-1.  Windows uses backslash (`\`{.verbatim}) as the path separator. A
-    hardcoded forward slash string will not resolve correctly on
-    Windows.
+1.  Windows treats `\`{.verbatim} as a directory separator, whereas
+    POSIX systems (Linux and macOS) treat `\`{.verbatim} as an ordinary
+    character in a filename and look for a single file literally named
+    `src\chemlib\data\file.txt`{.verbatim}.
 
 2.  Use `pathlib.Path`{.verbatim}:
 
@@ -226,16 +229,17 @@ data_path = "src/chemlib/data/file.txt"
 :::
 :::
 
-# Connecting CI to Releases
+## Connecting CI to Releases
 
 In the Release Engineering episode, we manually uploaded artifacts to
 TestPyPI with `uvx twine`{.verbatim}. We also previewed an automated
 release job. Now that we understand how workflows are structured, let's
 see the complete picture.
 
-Add a second job to the same `ci.yml`{.verbatim} file. This job only
-runs when you push a version tag (e.g., `v0.1.0`{.verbatim}) and only
-**after** the test matrix passes.
+Add a second job to the same `ci.yml`{.verbatim} file (which already
+triggers on `tags: ["v*"]`{.verbatim}). This job only runs when you push
+a version tag (e.g., `v0.1.0`{.verbatim}) and only **after** the test
+matrix passes.
 
 ``` yaml
 release:
@@ -290,9 +294,10 @@ Walk through the following scenario:
 1.  **No.** The `if:`{.verbatim} condition requires the ref to start
     with `refs/tags/v`{.verbatim}. A push to `main`{.verbatim} does not
     match.
-2.  The tag push triggers CI. All six matrix jobs run. If they pass, the
-    `release`{.verbatim} job runs: it builds the wheel and sdist, then
-    publishes to TestPyPI via OIDC.
+2.  The tag push matches `tags: ["v*"]`{.verbatim} and triggers CI. All
+    six matrix jobs run. If they pass, the `release`{.verbatim} job
+    runs: it builds the wheel and sdist, then publishes to TestPyPI via
+    OIDC.
 3.  **No.** The `needs: check`{.verbatim} dependency means the
     `release`{.verbatim} job is skipped when any matrix job fails. The
     tag remains, and you can re-trigger after fixing the issue.
