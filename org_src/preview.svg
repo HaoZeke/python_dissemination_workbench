@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+  <title id="title">Python Dissemination</title>
+  <desc id="desc">Turn a Python script into a package, test it, build the documentation and publish a release in eight practical lessons.</desc>
+  <rect width="1200" height="630" fill="#132137"/>
+  <path d="M712 0h488v630H712z" fill="#ffdc8b"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#faf7ed">
+    <text x="62" y="90" fill="#ffdc8b" font-size="22" font-weight="bold" letter-spacing="4">WORKSHOP</text>
+    <text x="56" y="233" font-weight="bold" font-size="76" letter-spacing="-3">Python</text>
+    <text x="56" y="315" font-weight="bold" font-size="76" letter-spacing="-3">Dissemination</text>
+    <text x="61" y="407" font-size="35">Take a Python script</text>
+    <text x="61" y="455" font-size="35">through its first release.</text>
+    <path d="M62 533h585" stroke="#6b7889"/>
+    <text x="62" y="579" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#ffdc8b">pydissem.rgoswami.me</text>
+  </g>
+  <g transform="translate(780 140)">
+    <path d="M0 99 176 12 352 99 176 187Z" fill="#faf7ed"/><path d="M0 110 171 196V363L0 278Z" fill="#132137"/><path d="M181 196 352 110V278L181 363Z" fill="#b96534"/><path d="M80 59 256 146V223L284 209V132L108 45Z" fill="#ffdc8b"/>
+    <path d="M33 233L90 261" stroke="#faf7ed" stroke-width="9"/>
+    <path d="M33 254L68 272" stroke="#faf7ed" stroke-width="9"/>
+  </g>
+</svg>
