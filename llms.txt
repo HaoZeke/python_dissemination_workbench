@@ -1,0 +1,13 @@
+# Python Dissemination
+
+> Turn a Python script into a package, test it, build the documentation and publish a release in eight practical lessons.
+
+- [Setup and schedule](https://pydissem.rgoswami.me/)
+- [Specify the dependencies of a Python script and run it from a clean environment.](https://pydissem.rgoswami.me/python_scripts.html)
+- [Split a script into modules and check where Python looks for an import.](https://pydissem.rgoswami.me/modules.html)
+- [Describe a package in pyproject.toml and install it with uv.](https://pydissem.rgoswami.me/pyproject_uv.html)
+- [Call a Fortran routine from Python and build an installable extension with Meson.](https://pydissem.rgoswami.me/compiled_extensions.html)
+- [Write tests for the example package and use a linter to check the code.](https://pydissem.rgoswami.me/quality_assurance.html)
+- [Write docstrings for the example functions and build a Sphinx manual.](https://pydissem.rgoswami.me/documentation.html)
+- [Run the test suite on a matrix of Python versions in a continuous integration workflow.](https://pydissem.rgoswami.me/ci_cd.html)
+- [Prepare a distribution of the example package and check the release.](https://pydissem.rgoswami.me/release_engineering.html)
