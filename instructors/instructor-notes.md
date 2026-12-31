@@ -2,7 +2,7 @@
 title: "Instructor Notes"
 ---
 
-## Overall Lesson Design
+## Overall lesson design
 
 This lesson follows a progressive arc from standalone scripts to
 published packages with compiled extensions. Each episode builds on the
@@ -14,48 +14,48 @@ Engineering), with the remaining three assigned as self-study.
 
 The running example is a small computational chemistry library
 (`chemlib`{.verbatim}) that evolves from a single script into a full
-package with Fortran extensions. You do not need domain expertise to
-teach this lesson; the chemistry content is deliberately minimal and
-serves only as a realistic motivating example.
+package with Fortran extensions. Teaching this lesson requires no
+chemistry background; the minimal chemistry snippets serve purely as a
+working motivating example.
 
-## Before the Workshop
+## Before the workshop
 
 -   Ensure learners have `pixi`{.verbatim} and `uv`{.verbatim} installed
     (see the Setup page).
 -   Ask learners to create a [Test
     PyPI](https://test.pypi.org/account/register/) account before
     arriving.
--   Have a working internet connection; several episodes download
+-   Have a working internet connection; multiple episodes download
     packages.
 -   Pre-download the example data files if you expect connectivity
     issues.
 
-## Episode-Specific Notes
+## Episode-specific notes
 
-### Writing Reproducible Python (20 min teaching / 10 min exercises)
+### Writing reproducible Python (20 min teaching / 10 min exercises)
 
 -   Start by asking learners how they share scripts today. That
     discussion shows the pain points that the lesson addresses.
--   The inline script metadata (PEP 723) feature requires
-    `uv`{.verbatim} and may be unfamiliar even to experienced Python
-    users. Point out that PEP 723 is a newer standard still gaining
-    adoption.
+-   The inline script metadata (Python Enhancement Proposal (PEP) 723)
+    feature requires `uv`{.verbatim} and may be unfamiliar even to
+    experienced Python users. Point out that PEP 723 is a newer standard
+    still gaining adoption.
 -   The `pixi`{.verbatim} task runner integration is optional but useful
     for showing how system-level dependencies (like `eon`{.verbatim})
     can be pinned alongside Python dependencies.
 
-### Modules, Packages, and The Search Path (15 min teaching / 5 min exercises)
+### Modules, packages, and the search path (15 min teaching / 5 min exercises)
 
 -   Learners often confuse "module" (a single `.py`{.verbatim} file)
-    with "package" (a directory with `__init__.py`{.verbatim}). Draw the
-    distinction clearly.
+    with "package" (a directory with `__init__.py`{.verbatim}).
+    Highlight that structural distinction early.
 -   The `sys.path`{.verbatim} inspection is the key conceptual moment.
     Have learners run it interactively and compare outputs.
--   Common misconception: learners may believe `import`{.verbatim}
-    searches the entire filesystem. Clarify that it only searches
+-   Common misconception: learners often expect `import`{.verbatim} to
+    search the entire filesystem. Clarify that it only searches
     `sys.path`{.verbatim} entries.
 
-### The Project Standard: pyproject.toml (20 min teaching / 10 min exercises)
+### The project standard: pyproject.toml (20 min teaching / 10 min exercises)
 
 -   This is the densest episode. Consider a short break before it.
 -   The `src`{.verbatim} layout is non-obvious to beginners. Explain
@@ -68,7 +68,7 @@ serves only as a realistic motivating example.
     redirect to `pyproject.toml`{.verbatim} as the current standard (PEP
     621).
 
-### Quality Assurance: Testing and Linting (20 min teaching / 10 min exercises)
+### Quality assurance: testing and linting (20 min teaching / 10 min exercises)
 
 -   Learners often resist testing because their code "works." Frame
     testing as a way to save time when refactoring or onboarding new
@@ -79,7 +79,7 @@ serves only as a realistic motivating example.
     critical concept. Make sure learners understand why linters and test
     frameworks should not be runtime dependencies.
 
-### Release Engineering: Logs and Artifacts (25 min teaching / 15 min exercises)
+### Release engineering: logs and artifacts (25 min teaching / 15 min exercises)
 
 -   The `towncrier`{.verbatim} fragment workflow may feel heavyweight
     for small projects. Acknowledge this and explain that it scales well
@@ -90,13 +90,13 @@ serves only as a realistic motivating example.
 -   Common issue: package name collisions on Test PyPI. Have learners
     use unique suffixes (e.g., `chemlib-<username>`{.verbatim}).
 
-### If It Isn't Documented, It Doesn't Exist (25 min teaching / 15 min exercises)
+### If it isn't documented, it doesn't exist (25 min teaching / 15 min exercises)
 
-This episode focuses on docstrings and Sphinx. It assumes learners
-already have a working, tested package with a release pipeline.
+This episode focuses on docstrings and Sphinx, extending a working,
+tested package with a release pipeline.
 
 -   Start with docstrings, not Sphinx. The "write a NumPy-style
-    docstring" exercise gives learners an immediate, tangible skill even
+    docstring" exercise gives learners an immediate, reusable skill even
     if they never set up Sphinx.
 -   Sphinx configuration can feel overwhelming. The episode uses a
     minimal `conf.py`{.verbatim} with four extensions:
@@ -123,7 +123,7 @@ already have a working, tested package with a release pipeline.
 -   If time is short, the PR preview can be skipped or shown as a demo.
     The core value of the episode is docstrings + Sphinx + autoapi.
 
-### The Gatekeeper: Continuous Integration (20 min teaching / 10 min exercises)
+### The gatekeeper: continuous integration (20 min teaching / 10 min exercises)
 
 This episode follows naturally from Quality Assurance (local hooks) and
 Release Engineering (manual publishing). It closes the loop by
@@ -152,7 +152,7 @@ Documentation episode, so the YAML structure should not be entirely new.
 -   If time is short, skip the matrix and just show the basic single-OS
     pipeline. The matrix can be assigned as homework.
 
-### Compiled Extensions: The Shared Object Pipeline (35 min teaching / 15 min exercises)
+### Compiled extensions: the shared object pipeline (35 min teaching / 15 min exercises)
 
 This episode is the most advanced and caps off the lesson. By this point
 learners have the full toolchain (packaging, testing, docs, CI) and are
@@ -166,10 +166,10 @@ ready to tackle the binary distribution problem.
     `setuptools`{.verbatim}. Explain that it exists specifically for
     compiled code and is used by `numpy`{.verbatim} and
     `scipy`{.verbatim}.
--   `cibuildwheel`{.verbatim} can take a long time to run in CI.
-    Consider showing pre-recorded output if live demos are not feasible.
-    Learners now understand CI from the previous episode, so the
-    `cibuildwheel`{.verbatim} matrix diagram should feel familiar.
+-   Since `cibuildwheel`{.verbatim} runs slowly in CI, pre-recorded
+    output works better than a live run. Having covered CI in the prior
+    episode, learners already recognize the `cibuildwheel`{.verbatim}
+    matrix diagram.
 -   The "manual install" challenge (copying `.so`{.verbatim} into
     `site-packages`{.verbatim}) is deliberately low-level. It
     demystifies what `pip install`{.verbatim} does under the hood and
@@ -178,70 +178,68 @@ ready to tackle the binary distribution problem.
     follow along conceptually; the `f2py`{.verbatim} output is shown in
     the lesson.
 
-## Suggested Workshop Schedules
+## Suggested workshop schedules
 
-### Half-Day Workshop (3.5 hours, episodes 1-5)
+### Half-day workshop (3.5 hours, episodes 1-5)
 
-  Time            Activity
-  --------------- ---------------------------------
-  09:00 - 09:30   Reproducible Python (Scripts)
-  09:30 - 09:50   Modules and the Search Path
-  09:50 - 10:00   **Break**
-  10:00 - 10:30   pyproject.toml with uv
-  10:30 - 11:00   Quality Assurance
-  11:00 - 11:10   **Break**
-  11:10 - 11:50   Release Engineering
-  11:50 - 12:30   Q&A / Apply to your own project
+| Time | Activity |
+| --- | --- |
+| 09:00 - 09:30 | Reproducible Python (Scripts) |
+| 09:30 - 09:50 | Modules and the Search Path |
+| 09:50 - 10:00 | **Break** |
+| 10:00 - 10:30 | pyproject.toml with uv |
+| 10:30 - 11:00 | Quality Assurance |
+| 11:00 - 11:10 | **Break** |
+| 11:10 - 11:50 | Release Engineering |
+| 11:50 - 12:30 | Q&A / Apply to your own project |
 
-This covers the core "script to published package" arc. Documentation,
-CI, and Compiled Extensions can be assigned as self-study or covered in
-a follow-up session.
+This half-day schedule covers the core "script to published package"
+arc. Documentation, CI, and Compiled Extensions can be assigned as
+self-study or covered in a follow-up session.
 
-### Shorter Session (2 hours, episodes 1-4)
+### Shorter session (2 hours, episodes 1-4)
 
 Cover Scripts through Quality Assurance. This gives learners a complete
 workflow from script to tested package and can be done without internet
 access (no publishing step).
 
-### Full-Day Workshop (all 8 episodes)
+### Full-day workshop (all 8 episodes)
 
-  Time            Activity
-  --------------- ---------------------------------
-  09:00 - 09:30   Reproducible Python (Scripts)
-  09:30 - 09:50   Modules and the Search Path
-  09:50 - 10:00   **Break**
-  10:00 - 10:30   pyproject.toml with uv
-  10:30 - 11:00   Quality Assurance
-  11:00 - 11:10   **Break**
-  11:10 - 11:50   Release Engineering
-  11:50 - 12:30   Documentation
-  12:30 - 13:30   **Lunch**
-  13:30 - 14:00   Continuous Integration
-  14:00 - 14:50   Compiled Extensions
-  14:50 - 15:00   **Break**
-  15:00 - 15:30   Apply to your own project (Q&A)
+The full-day track follows the same 09:00 - 11:50 morning schedule for
+episodes 1-5, then replaces the morning wrap-up with the afternoon
+sequence below:
 
-## Timing Guide
+| Time | Activity |
+| --- | --- |
+| 09:00 - 11:50 | Episodes 1-5 (Half-day morning) |
+| 11:50 - 12:30 | Documentation |
+| 12:30 - 13:30 | **Lunch** |
+| 13:30 - 14:00 | Continuous Integration |
+| 14:00 - 14:50 | Compiled Extensions |
+| 14:50 - 15:00 | **Break** |
+| 15:00 - 15:30 | Apply to your own project (Q&A) |
 
-  Episode                  Teaching      Exercises    Total
-  ------------------------ ------------- ------------ -------------
-  Reproducible Python      20 min        10 min       30 min
-  Modules                  15 min        5 min        20 min
-  pyproject.toml & uv      20 min        10 min       30 min
-  Quality Assurance        20 min        10 min       30 min
-  Release Engineering      25 min        15 min       40 min
-  Documentation            25 min        15 min       40 min
-  Continuous Integration   20 min        10 min       30 min
-  Compiled Extensions      35 min        15 min       50 min
-  **Total**                **180 min**   **90 min**   **270 min**
+## Timing guide
 
-For a half-day workshop (3.5 hours with breaks), the first five episodes
-(through Release Engineering) fit comfortably. For a shorter session,
-stop after Quality Assurance. For a full-day workshop, cover all eight
-episodes with Documentation and CI in the late morning and Compiled
-Extensions after lunch.
+| Episode | Teaching | Exercises | Total |
+| --- | --- | --- | --- |
+| Reproducible Python | 20 min | 10 min | 30 min |
+| Modules | 15 min | 5 min | 20 min |
+| pyproject.toml & uv | 20 min | 10 min | 30 min |
+| Quality Assurance | 20 min | 10 min | 30 min |
+| Release Engineering | 25 min | 15 min | 40 min |
+| Documentation | 25 min | 15 min | 40 min |
+| Continuous Integration | 20 min | 10 min | 30 min |
+| Compiled Extensions | 35 min | 15 min | 50 min |
+| **Total** | **180 min** | **90 min** | **270 min** |
 
-## Common Pitfalls
+A half-day workshop (3.5 hours with breaks) fits the first five episodes
+through Release Engineering. A two-hour session stops after Quality
+Assurance. Covering all eight episodes in a full day places
+Documentation and CI in the late morning and Compiled Extensions after
+lunch.
+
+## Common pitfalls
 
 -   Learners on Windows may have PATH issues with `pixi`{.verbatim} and
     `uv`{.verbatim} after installation. Have them restart their
@@ -251,9 +249,9 @@ Extensions after lunch.
     `uv`{.verbatim}. Ask them to deactivate first.
 -   The `editable install`{.verbatim} concept
     (`uv pip install -e .`{.verbatim}) is powerful but can confuse
-    learners who expect changes to require reinstallation. Clarify when
-    editable installs do and do not pick up changes (new files require
-    reinstall).
+    learners who expect changes to require reinstallation. Clarify which
+    edits take effect immediately and which require a reinstall (such as
+    adding new files).
 -   TestPyPI name collisions: package names are global. Have learners
     append a unique suffix (e.g., `chemlib-<username>`{.verbatim}) to
     avoid conflicts.
@@ -266,15 +264,13 @@ Extensions after lunch.
     learners who are used to activating virtual environments. Explain
     that `uv run`{.verbatim} handles environment activation and
     execution in one command.
--   If GitHub Actions workflows do not trigger, check that the YAML file
-    is in the default branch and that the file is valid YAML
-    (indentation matters).
--   `ruff`{.verbatim} version pinning: the
-    `.pre-commit-config.yaml`{.verbatim} pins a `ruff`{.verbatim}
-    version. If learners see different lint results locally vs in CI,
-    version mismatch is usually the cause.
+-   If a GitHub Actions workflow stays idle, verify two things: the YAML
+    file lives on the default branch, and its indentation is valid.
+-   `ruff`{.verbatim} version pinning: `.pre-commit-config.yaml`{.verbatim}
+    pins a `ruff`{.verbatim} version. A version mismatch explains why
+    local lint output differs from CI.
 
-## Accessibility and Inclusivity
+## Accessibility and inclusivity
 
 -   All diagrams in the lesson have alt-text descriptions. If projecting
     slides, read the diagram aloud for visually impaired learners.

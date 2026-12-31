@@ -23,16 +23,18 @@ exercises: 15
 - Deploy documentation to the web using GitHub Pages.
 #+end_objectives
 
-* The Documentation Gap
+* The documentation gap
 
 Our =chemlib= package now has tests, a changelog, and a release pipeline.
-A collaborator can install it from TestPyPI with a single command. But when they
-type =import chemlib=, how do they know what functions are available? What
-arguments does =center_of_mass= expect? What does it return?
+A collaborator can install it from TestPyPI with a single command. Once they
+type =import chemlib=, however, nothing tells them which functions exist, what
+arguments =center_of_mass= expects, or what it returns.
 
-Without documentation, the only option is to read the source code. That works
-for you (the author), but it does not scale. New users, reviewers, and your
-future self all benefit from a browsable, searchable reference.
+Without documentation describing those arguments and return values,
+collaborators have to read the source code directly. Reading source works for
+the original author, yet becomes impractical as a project grows. New users,
+reviewers, and your future self all benefit from a browsable, searchable
+reference.
 
 #+BEGIN_SRC dot :file ../../episodes/fig/docs-pipeline.png :cmdline -Kdot -Tpng -Gdpi=150 :cache yes :exports none
 digraph DocsPipeline {
@@ -66,7 +68,7 @@ digraph DocsPipeline {
 
 @@markdown:![Diagram showing source code with docstrings and conf.py feeding into Sphinx with autoapi, producing an HTML site with index and API reference pages](fig/docs-pipeline.png){alt="Diagram showing source code with docstrings and conf.py feeding into Sphinx with autoapi, producing an HTML site with index and API reference pages"}@@
 
-* Writing Good Docstrings
+* Writing good docstrings
 
 The foundation of automated documentation is the *docstring*: a string literal
 that appears as the first statement of a function, class, or module. Python
@@ -110,7 +112,7 @@ uv run python -c "from chemlib.geometry import center_of_mass; help(center_of_ma
 #+end_callout
 
 #+begin_challenge
-{{{mdheader(## Challenge: Document a Second Function)}}}
+{{{mdheader(## Challenge: document a second function)}}}
 
 Imagine you add a helper function =distance= to =chemlib/geometry.py= that
 computes the Euclidean distance between two points. Write a complete NumPy-style
@@ -151,14 +153,14 @@ def distance(r_a, r_b):
 #+end_solution
 #+end_challenge
 
-* Setting Up Sphinx
+* Sphinx configuration
 
 *Sphinx* is the standard documentation generator in the Python ecosystem. It
 reads source files (reStructuredText or Markdown), follows imports into your
 package, and produces HTML, PDF, or ePub output.
 
-We will use a *dependency group* (introduced in the =pyproject.toml= episode) to
-keep documentation tools separate from runtime and dev dependencies:
+A *dependency group* (introduced in the =pyproject.toml= episode) keeps Sphinx
+and its theme separate from runtime and dev dependencies:
 
 #+begin_src bash
 uv add --group docs sphinx sphinx-autoapi shibuya
@@ -213,13 +215,12 @@ intersphinx_mapping = {
 html_theme = "shibuya"
 #+end_src
 
-** What Each Extension Does
+** What each extension does
 
 - =napoleon= :: Parses NumPy-style (=Parameters=, =Returns=, =Examples=) and
   Google-style docstrings into structured Sphinx reStructuredText.
 - =autoapi= :: Scans your =src/= directory and builds API reference pages for
-  every module, class, and function. You do not need to write =.rst= files by
-  hand.
+  every module, class, and function, replacing hand-written =.rst= files.
 - =viewcode= :: Adds "[source]" links next to each documented object, letting
   readers jump to the implementation.
 - =intersphinx= :: Enables cross-project linking. When you write
@@ -240,7 +241,7 @@ A small computational chemistry library used to learn Python packaging.
    autoapi/index
 #+end_src
 
-* Building the Documentation
+* Building the documentation
 
 With everything in place, build the HTML output:
 
@@ -262,7 +263,7 @@ Open =docs/build/html/index.html= in your browser. You should see a clean site
 with an "API Reference" section listing every function and its docstring.
 
 #+begin_challenge
-{{{mdheader(## Challenge: The Missing Docstring)}}}
+{{{mdheader(## Challenge: The missing docstring)}}}
 
 1. Open the generated API reference page in your browser.
 2. Find a function that has *no* docstring (or only a placeholder).
@@ -285,7 +286,7 @@ immediately without reinstalling the package.
 #+end_solution
 #+end_challenge
 
-* Deploying to the Web
+* Deploying to the web
 
 Building locally is useful during development, but you ultimately want the
 documentation available online. The most common approach in the Python ecosystem
@@ -345,16 +346,16 @@ jobs:
 #+end_src
 
 #+begin_callout
-On pull requests the workflow builds the documentation and reports
-success or failure, but does *not* deploy. That gate keeps broken docs off
-the live site, while still catching build errors before merge.
+On pull requests, the workflow builds the HTML artifact and reports success or
+failure while skipping the GitHub Pages deployment. That guard keeps broken docs
+off the live site while catching build errors before merge.
 #+end_callout
 
-** PR Previews
+** PR previews
 
 Catching a broken build is useful, but what about *visual* regressions: a
-mangled table, a missing image, or a heading that renders wrong? You cannot tell
-from a green checkmark alone.
+mangled table, a missing image, or a heading that renders wrong? A green
+checkmark confirms compilation, yet misses layout problems.
 
 A *PR preview* solves this: a second workflow waits for the docs build to
 finish, then posts a comment on the Pull Request with a link to a temporary
@@ -420,7 +421,7 @@ comment workflow runs with write access to post on the PR. That split prevents a
 malicious PR from using elevated permissions during the build step.
 
 #+begin_challenge
-{{{mdheader(## Challenge: Intersphinx in Action)}}}
+{{{mdheader(## Challenge: Intersphinx in action)}}}
 
 Add the following docstring to a function in =chemlib=:
 
@@ -452,8 +453,8 @@ URL at build time and uses it to resolve cross-references.
 
 #+begin_keypoints
 - *Docstrings* are the raw material for documentation. Use the NumPy style (=Parameters=, =Returns=, =Examples=) for scientific code.
-- =Sphinx= with =autoapi= generates a complete API reference by scanning your source code, requiring no manual =.rst= files per module.
-- =intersphinx= enables cross-project links (e.g., to NumPy, Python) so your documentation connects with the wider ecosystem.
+- =Sphinx= with =napoleon= and =autoapi= scans your source code to generate a complete API reference, replacing manual =.rst= files per module.
+- =intersphinx= links your documentation directly to external projects such as NumPy and Python.
 - Documentation builds can be automated with GitHub Actions and deployed to GitHub Pages on every push to =main=.
 - *PR Previews* let reviewers see documentation changes visually before merging, catching formatting issues that a green checkmark cannot.
 #+end_keypoints

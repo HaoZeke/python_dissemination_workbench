@@ -26,7 +26,7 @@ exercises: 10
 - Automate checks using =prek=.
 #+end_objectives
 
-* The "Works on My Machine" Problem (Again)
+* The "Works on my machine" problem (again)
 
 We have a =pyproject.toml= that defines what our package needs to *run* (e.g., =numpy=).
 
@@ -35,9 +35,10 @@ As developers, however, we need more tools. We need tools to:
 2.  *Lint* code (to catch bugs before running).
 3.  *Test* code (to verify correctness).
 
-We don't want to force our users to install these tools just to *use* our library. We need *Development Dependencies*.
+End users need only the runtime requirements. Formatters, linters, and test
+runners belong in *development dependencies*.
 
-* Development Dependencies with ~uv~
+* Development dependencies with ~uv~
 
 We will use =uv= to add tools to a special =dev= group. This keeps them separate from the main =dependencies=.
 
@@ -98,9 +99,9 @@ digraph DepGroups {
 
 @@markdown:![Diagram showing how end users only get runtime dependencies while developers get both runtime and dev tools](fig/dependency-groups.png){alt="Diagram showing how end users only get runtime dependencies while developers get both runtime and dev tools"}@@
 
-* Linting and Formatting with ~ruff~
+* Linting and formatting with ~ruff~
 
-[[https://astral.sh/ruff][*Ruff* is an extremely fast static analysis tool]] that replaces older tools like =flake8= (linting), =black= (formatting), and =isort= (sorting imports).
+[[https://astral.sh/ruff][*Ruff* is a fast static analysis tool]] that replaces older tools like =flake8= (linting), =black= (formatting), and =isort= (sorting imports).
 
 Let's see how messy our code is. Open =src/chemlib/geometry.py= and make it "ugly": add some unused imports or bad spacing.
 
@@ -204,7 +205,7 @@ TOTAL                           4      0   100%
 Because of the *Src Layout* established earlier, =uv run= installs the package in editable mode. =pytest= imports =chemlib= as if it existed as a standard installed library.
 
 #+begin_challenge
-{{{mdheader(## Challenge: Break the Test)}}}
+{{{mdheader(## Challenge: Break the test)}}}
 
 Modify =src/chemlib/geometry.py= to introduce a bug (e.g., divide by =len(data) - 1= instead of the true mean).
 
@@ -256,10 +257,10 @@ digraph PreCommit {
 
 #+RESULTS[a21399f94d704dc996b892a1daaac953f3da96b9]:
 
-@@markdown:![Flowchart showing git commit triggering ruff checks, which either pass to the repo or fail and require fixes](fig/pre-commit-flow.png){alt="Flowchart showing git commit triggering ruff checks, which either pass to the repo or fail and require fixes"}@@
+@@markdown:![Pre-commit flowchart from git commit through ruff checks to repo commit or rejection](fig/pre-commit-flow.png){alt="Pre-commit flowchart from git commit through ruff checks to repo commit or rejection"}@@
 
-We have tools, but we have to remember to run them. *pre-commit* hooks automate
-this by running checks *before* you can commit code. We will use =prek=, [[https://prek.j178.dev/][a Rust rewrite]] of the venerable [[https://pre-commit.com/][pre-commit]].
+Developers often forget manual checks. Pre-commit hooks run lint and format
+checks automatically *before* each commit. We use =prek=, [[https://prek.j178.dev/][a Rust rewrite]] of [[https://pre-commit.com/][pre-commit]].
 
 First, add it to our dev tools:
 

@@ -18,21 +18,23 @@ exercises: 15
 -   Deploy documentation to the web using GitHub Pages.
 :::
 
-## The Documentation Gap
+## The documentation gap
 
 Our `chemlib`{.verbatim} package now has tests, a changelog, and a
 release pipeline. A collaborator can install it from TestPyPI with a
-single command. But when they type `import chemlib`{.verbatim}, how do
-they know what functions are available? What arguments does
-`center_of_mass`{.verbatim} expect? What does it return?
+single command. Once they type `import chemlib`{.verbatim}, however,
+nothing tells them which functions exist, what arguments
+`center_of_mass`{.verbatim} expects, or what it returns.
 
-Without documentation, the only option is to read the source code. That
-works for you (the author), but it does not scale. New users, reviewers,
-and your future self all benefit from a browsable, searchable reference.
+Without documentation describing those arguments and return values,
+collaborators have to read the source code directly. Reading source
+works for the original author, yet becomes impractical as a project
+grows. New users, reviewers, and your future self all benefit from a
+browsable, searchable reference.
 
 ![Diagram showing source code with docstrings and conf.py feeding into Sphinx with autoapi, producing an HTML site with index and API reference pages](fig/docs-pipeline.png){alt="Diagram showing source code with docstrings and conf.py feeding into Sphinx with autoapi, producing an HTML site with index and API reference pages"}
 
-## Writing Good Docstrings
+## Writing good docstrings
 
 The foundation of automated documentation is the **docstring**: a string
 literal that appears as the first statement of a function, class, or
@@ -77,7 +79,7 @@ uv run python -c "from chemlib.geometry import center_of_mass; help(center_of_ma
 :::
 
 ::: challenge
-## Challenge: Document a Second Function
+## Challenge: document a second function
 
 Imagine you add a helper function `distance`{.verbatim} to
 `chemlib/geometry.py`{.verbatim} that computes the Euclidean distance
@@ -119,15 +121,15 @@ def distance(r_a, r_b):
 :::
 :::
 
-## Setting Up Sphinx
+## Sphinx configuration
 
 **Sphinx** is the standard documentation generator in the Python
 ecosystem. It reads source files (reStructuredText or Markdown), follows
 imports into your package, and produces HTML, PDF, or ePub output.
 
-We will use a **dependency group** (introduced in the
-`pyproject.toml`{.verbatim} episode) to keep documentation tools
-separate from runtime and dev dependencies:
+A **dependency group** (introduced in the `pyproject.toml`{.verbatim}
+episode) keeps Sphinx and its theme separate from runtime and dev
+dependencies:
 
 ``` bash
 uv add --group docs sphinx sphinx-autoapi shibuya
@@ -182,7 +184,7 @@ intersphinx_mapping = {
 html_theme = "shibuya"
 ```
 
-### What Each Extension Does
+### What each extension does
 
 `napoleon`{.verbatim}
 :   Parses NumPy-style (`Parameters`, `Returns`, `Examples`) and
@@ -190,8 +192,8 @@ html_theme = "shibuya"
 
 `autoapi`{.verbatim}
 :   Scans your `src/`{.verbatim} directory and builds API reference
-    pages for every module, class, and function. You do not need to
-    write `.rst`{.verbatim} files by hand.
+    pages for every module, class, and function, replacing hand-written
+    `.rst`{.verbatim} files.
 
 `viewcode`{.verbatim}
 :   Adds "\[source\]" links next to each documented object, letting
@@ -216,7 +218,7 @@ A small computational chemistry library used to learn Python packaging.
    autoapi/index
 ```
 
-## Building the Documentation
+## Building the documentation
 
 With everything in place, build the HTML output:
 
@@ -239,7 +241,7 @@ see a clean site with an "API Reference" section listing every function
 and its docstring.
 
 ::: challenge
-## Challenge: The Missing Docstring
+## Challenge: The missing docstring
 
 1.  Open the generated API reference page in your browser.
 2.  Find a function that has **no** docstring (or only a placeholder).
@@ -265,7 +267,7 @@ appear immediately without reinstalling the package.
 :::
 :::
 
-## Deploying to the Web
+## Deploying to the web
 
 Building locally is useful during development, but you ultimately want
 the documentation available online. The most common approach in the
@@ -328,16 +330,18 @@ jobs:
 ```
 
 ::: callout
-On pull requests the workflow builds the documentation and reports
-success or failure, but does **not** deploy. That gate keeps broken docs
-off the live site, while still catching build errors before merge.
+On pull requests, the workflow builds the HTML artifact and reports
+success or failure while skipping the GitHub Pages deployment. That
+guard keeps broken docs off the live site while catching build errors
+before merge.
 :::
 
-### PR Previews
+### PR previews
 
 Catching a broken build is useful, but what about **visual**
 regressions: a mangled table, a missing image, or a heading that renders
-wrong? You cannot tell from a green checkmark alone.
+wrong? A green checkmark confirms compilation, yet misses layout
+problems.
 
 A **PR preview** solves this: a second workflow waits for the docs build
 to finish, then posts a comment on the Pull Request with a link to a
@@ -384,7 +388,7 @@ write access to post on the PR. That split prevents a malicious PR from using
 elevated permissions during the build step.
 
 ::: challenge
-## Challenge: Intersphinx in Action
+## Challenge: Intersphinx in action
 
 Add the following docstring to a function in `chemlib`{.verbatim}:
 
@@ -422,12 +426,10 @@ resolve cross-references.
     style (`Parameters`{.verbatim}, `Returns`{.verbatim},
     `Examples`{.verbatim}) for scientific code.
 -   `Sphinx`{.verbatim} with `napoleon`{.verbatim} and
-    `autoapi`{.verbatim} generates a complete API reference by scanning
-    your source code, requiring no manual `.rst`{.verbatim} files per
-    module.
--   `intersphinx`{.verbatim} enables cross-project links (e.g., to
-    NumPy, Python) so your documentation connects with the wider
-    ecosystem.
+    `autoapi`{.verbatim} scans your source code to generate a complete
+    API reference, replacing manual `.rst`{.verbatim} files per module.
+-   `intersphinx`{.verbatim} links your documentation directly to
+    external projects such as NumPy and Python.
 -   Documentation builds can be automated with GitHub Actions and
     deployed to GitHub Pages on every push to `main`{.verbatim}.
 -   **PR Previews** let reviewers see documentation changes visually

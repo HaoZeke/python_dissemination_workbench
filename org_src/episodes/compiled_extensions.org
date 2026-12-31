@@ -16,7 +16,7 @@ exercises: 15
 #+end_export
 
 #+begin_questions
-- How does the Python ecosystem deliver high-performance binaries to users?
+- How does the Python ecosystem distribute high-performance binaries to users?
 - What distinguishes a "Source Distribution" from a "Binary Wheel"?
 - What role does =cibuildwheel= play in software distribution?
 #+end_questions
@@ -27,16 +27,16 @@ exercises: 15
 - Describe how =cibuildwheel= and the Manylinux standard produce portable binary wheels across platforms.
 #+end_objectives
 
-* The Shared Object Reality
+* The shared object reality
 
 In the domain of scientific Python, "packaging" often refers effectively to
-"binary distribution." When users install libraries such as =numpy=, =torch=, or
-=openblas=, they typically download compiled artifacts rather than pure Python
+"binary distribution." Users installing libraries such as =numpy=, =torch=, or
+=openblas= typically download compiled artifacts rather than pure Python
 scripts.
 
-Investigation of the ~site-packages~ directory reveals that the core logic
-resides in *Shared Object* files (~.so~ on Linux, ~.dylib~ on macOS, ~.dll~ on
-Windows). Python functions primarily as the interface.
+Inside the ~site-packages~ directory, those compiled artifacts reside in
+*shared object* files (~.so~ on Linux, ~.dylib~ on macOS, ~.dll~ on Windows).
+Python functions primarily as the interface.
 
 To distribute high-performance code effectively, one must master the pipeline that generates these artifacts consisting of
 - Translation :: Generating C wrappers for Fortran/C++ code.
@@ -88,7 +88,7 @@ digraph BuildFlow {
 
 @@markdown:![Flowchart showing f2py converting Fortran source into C wrappers, which are then compiled into a shared object](fig/compiled-extension-flow.png){alt="Flowchart showing f2py converting Fortran source into C wrappers, which are then compiled into a shared object"}@@
 
-* The Computational Kernel in Fortran
+* The computational kernel in Fortran
 
 We begin with a computational kernel. In physical chemistry, calculating the Euclidean distance between atomic coordinates is a core operation.
 
@@ -137,8 +137,9 @@ Type "help", "copyright", "credits" or "license" for more information.
 #+begin_challenge
 {{{mdheader(## Challenge: Validate the result)}}}
 
-Can you make sure the results are correct? Note that since we cannot really
-"install" the package yet, a simple =assert= will have to do.
+Can you make sure the results are correct? Since the package still lives in the
+working directory rather than an installed environment, a simple =assert=
+suffices.
 
 #+begin_solution
 #+begin_src python
@@ -308,13 +309,13 @@ A pattern commonly used in SciPy for instance. Here we will consider a less
 tool-heavy approach though build backends such as =meson-python=,
 =scikit-build-core=, and =setuptools= orchestrate complex builds.
 
-** The "Manual" Install
+** The "manual" install
 
 For now, let's consider falling back to what we learned about installation.
 
 #+begin_challenge
 
-{{{mdheader(## Challenge: The Site-Packages Hack)}}}
+{{{mdheader(## Challenge: The site-packages hack)}}}
 
 Your goal: Make the ~tmp~ module importable from any directory within
 the current environment.
@@ -323,12 +324,13 @@ Locate the active ~site-packages~ directory for your current environment.
 
 Copy the compiled ~.so~ (or ~.pyd~) file into that directory.
 
-Change your directory to ~$HOME~ (to ensure you do not import the local file).
+Change your directory to ~$HOME~ so Python loads the installed copy rather than
+the local file.
 
 Launch Python and attempt to ~import tmp~.
 
 #+begin_hint
-Hint: You can find the install location using:
+Find the install location with:
 #+begin_src bash
 uv run python -c "import site; print(site.getsitepackages()[0])"
 #+end_src
@@ -352,8 +354,9 @@ This manual exercise mimics exactly how libraries like =openblas=, =metatensor=,
 and =torch= operate. If you examine their installed folders, you will find large
 compiled shared objects.
 
-The Python files (=__init__.py=) serve mostly as wrappers to load these binary
-blobs. For example, a defensive package wrapper might look like this:
+Their Python files (=__init__.py=) act as thin wrappers that load those
+compiled shared objects. For example, a defensive package wrapper looks like
+this:
 
 #+begin_src python
 try:
@@ -366,7 +369,7 @@ def calc_distance(a, b):  # Pure Python type checking before passing to Fortran
     return _geometry_backend.calc_distance(a, b)
 #+end_src
 
-* The Wheelhouse
+* The wheelhouse
 
 We now possess a working shared object. However, a critical flaw remains:
 *Portability*.
@@ -377,23 +380,25 @@ The ~.so~ file you just generated links against:
 - The system C library (glibc) on your machine.
 - The CPU architecture (=x86_64=, =ARM64=) of your machine.
 
-If you email this file to a colleague running Windows, or even a different
-version of Linux, it will crash.
+Sending this file to a colleague on Windows or a different Linux distribution
+causes an import crash.
 
-To distribute this code, we cannot ask every user to install a Fortran compiler
-and run ~f2py~. Instead, we use ~cibuildwheel~ to distribute binaries to end users.
+To avoid crashes across Windows and Linux without asking users to install a
+Fortran compiler and run ~f2py~, maintainers use ~cibuildwheel~ to distribute
+prebuilt binaries.
 
 A "Wheel" (~.whl~) is a ZIP archive containing the artifacts we just
-manually moved. To support users across platforms, we must generate wheels for every
+manually moved. To support users across platforms, we generate wheels for every
 combination of:
 
-- Operating System (Windows, macOS, Linux)
-- Python Version (3.10, 3.11, 3.12, 3.13, 3.14)
-- Architecture (x86, ARM)
+- Operating systems for wheels (Windows, macOS, Linux)
+- Python versions (3.10, 3.11, 3.12, 3.13, 3.14)
+- CPU architectures (x86_64, arm64)
 
-Tools like ~cibuildwheel~ automate this matrix. They spin up isolated environments
-(often using Docker or virtual machines), compile the code, fix the library
-linkages (bundling dependencies), and produce the final artifacts.
+Tools such as ~cibuildwheel~ automate wheel builds across every operating
+system, Python version, and architecture combination. They spin up isolated
+environments (often using Docker or virtual machines), compile the code, fix
+the library linkages (bundling dependencies), and produce the final artifacts.
 
 #+BEGIN_SRC dot :file ../../episodes/fig/cibuildwheel-matrix.png :cmdline -Kdot -Tpng -Gdpi=150 :cache yes :exports none
 digraph WheelMatrix {
@@ -435,13 +440,14 @@ digraph WheelMatrix {
 
 #+RESULTS[1061dd6a825e3f5e97fb9e7207014d5007c76398]:
 
-@@markdown:![Diagram showing a single source repository being split by cibuildwheel into multiple OS-specific binary wheels uploaded to PyPI](fig/cibuildwheel-matrix.png){alt="Diagram showing a single source repository being split by cibuildwheel into multiple OS-specific binary wheels uploaded to PyPI"}@@
+@@markdown:![Diagram of cibuildwheel compiling code, bundling dependencies, and uploading binary wheel artifacts to PyPI](fig/cibuildwheel-matrix.png){alt="Diagram of cibuildwheel compiling code, bundling dependencies, and uploading binary wheel artifacts to PyPI"}@@
 
 #+begin_challenge
 
-{{{mdheader(## Challenge: Conceptualizing the Pipeline)}}}
+{{{mdheader(## Challenge: Conceptualizing the pipeline)}}}
 
-Imagine you publish ~chemlib~. A user reports:
+Suppose you upload binary wheel artifacts for ~chemlib~ to PyPI, and a Windows
+user hits a Dynamic Link Library (DLL) error:
 
 "ImportError: DLL load failed: The specified module could not be found."
 
@@ -455,13 +461,13 @@ Based on today's lesson, what likely went wrong?
 Answer: 3.
 
 The error "DLL load failed" implies the Python interpreter attempted to load the
-shared object but failed. This usually occurs when the binary wheel does not
-match the user's system, or the wheel failed to bundle a required system
-library. The user does not need a compiler (Option 2) if they are using a Wheel.
+shared object and failed. That failure occurs when the binary wheel targets a
+different system, or when the wheel omits a required system library. Installing
+a prebuilt wheel removes any need for a local compiler (Option 2).
 #+end_solution
 #+end_challenge
 
-** The Manylinux Standard
+** Manylinux binary compatibility
 On Linux, binary compatibility presents a challenge due to varying system
 libraries (glibc). ~cibuildwheel~ addresses this by executing the build inside a
 specialized Docker container (Manylinux). Building in Manylinux links the
@@ -469,20 +475,20 @@ compiled ~.so~ file against an older version of glibc so the wheel runs across
 common Linux distributions.
 
 #+begin_challenge
-{{{mdheader(## Challenge: Inspecting an Artifact)}}}
+{{{mdheader(## Challenge: Inspecting an artifact)}}}
 
 1. Go to the PyPI page for ~metatomic~.
 2. You will observe a file ending in ~.whl~.
 3. Treat this file as a ZIP archive (which it represents). Unzip it.
 4. Locate the ~.so~ (or ~.pyd~) file inside.
 
-*Reflection:* This binary file is the artifact users install and import.
- The Fortran source code effectively disappears, becoming baked into the machine
- code of this shared object.
+*Reflection:* That binary file inside the archive is the artifact users install
+and import. The Fortran source code effectively disappears, becoming baked into
+the machine code of this shared object.
 #+end_challenge
 
 #+begin_keypoints
-- Scientific Python packages often deliver compiled binaries (~.so~ files) wrapped by thin Python modules.
+- Scientific Python packages often distribute compiled binaries (~.so~ files) wrapped by thin Python modules.
 - Installing a compiled package copies those binaries into =site-packages=.
 - =cibuildwheel= automates binary wheel builds across platforms so end users need no compiler.
 #+end_keypoints

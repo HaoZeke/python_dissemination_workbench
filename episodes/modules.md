@@ -18,16 +18,17 @@ exercises: 5
 -   Create a minimal local package structure.
 :::
 
-## From Scripts to Reusable Code
+## From scripts to reusable code
 
 You have likely written Python scripts before: single files ending in
 `.py`{.verbatim} that perform a specific analysis or task. While scripts
-are excellent for **execution** (running a calculation once), they are
+work well for **execution** (running a calculation once), they are
 often poor at facilitating **reuse**.
 
-Imagine you wrote a useful function to calculate the center of mass of a
-molecule in `analysis.py`{.verbatim}. A month later, you start a new
-project and need that same function. You have two options:
+Reuse matters as soon as one of those scripts, `analysis.py`{.verbatim},
+defines a function to calculate the center of mass of a molecule. A month
+later, you start a new project and need that same function. You have two
+options:
 
 1.  Copy the function into your new script. If you later fix a bug in
     the original function, you have to update every copy by hand.
@@ -37,12 +38,11 @@ project and need that same function. You have two options:
 Option 2 is the foundation of Python packaging. To do this effectively,
 we must first understand how Python finds the code you ask for.
 
-## How Python Finds Code
+## Python import lookup
 
-When you type `import numpy`{.verbatim}, Python does not magically know
-where that code lives. It follows a deterministic search procedure. We
-can see this procedure in action using the built-in `sys`{.verbatim}
-module.
+When you type `import numpy`{.verbatim}, Python locates that code
+through a deterministic search procedure. We can inspect this procedure
+using the built-in `sys`{.verbatim} module.
 
 ``` python
 import sys
@@ -74,7 +74,7 @@ first match wins.
     `conda`{.verbatim}, or `pixi`{.verbatim}.
 
 ::: challenge
-## Challenge: Shadowing the Standard Library
+## Challenge: shadowing the standard library
 
 What happens if you create a file named `math.py`{.verbatim} in your
 current folder with the following content:
@@ -93,7 +93,7 @@ Python will import **your** local file instead of the standard library
 `math`{.verbatim} module.
 
 **Why?** Because the current working directory (represented by
-`''`{.verbatim} in `sys.path`{.verbatim}) is usually at the top of the
+`''`{.verbatim} in `sys.path`{.verbatim}) sits at the top of the
 list. It finds your `math.py`{.verbatim} before scanning the standard
 library paths. That behavior is called "Shadowing" and is a common
 source of bugs!
@@ -102,7 +102,7 @@ source of bugs!
 
 ![Search order for packages](fig/python-import-search-path.png){alt="Search order for packages"}
 
-## The Anatomy of a Package
+## The anatomy of a package
 
 A **Module**
 :   Is simply a single file ending in `.py`{.verbatim}.
@@ -138,7 +138,7 @@ project_folder/
     └── geometry.py
 ```
 
-## The Role of `__init__.py`{.verbatim}
+## The role of `__init__.py`{.verbatim}
 
 The `__init__.py`{.verbatim} file tells Python: "Treat this directory as
 a package." It is the first file executed when you import the package.
@@ -167,13 +167,13 @@ Calculating Center of Mass...
 [0.0, 0.0, 0.0]
 ```
 
-## The "It Works on My Machine" Problem
+## The "It works on my machine" problem
 
 We have created a package, but it is fragile. It relies entirely on the
 **Current Working Directory** being in `sys.path`{.verbatim}.
 
 ::: challenge
-## Challenge: Moving Directories
+## Challenge: Moving directories
 
 1.  Exit your python session.
 2.  Change your directory to go one level up (outside your project

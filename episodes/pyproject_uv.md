@@ -13,28 +13,28 @@ exercises: 10
 
 ::: objectives
 -   Use `uv init`{.verbatim} to generate a standard
-    `pyproject.toml`{.verbatim} (PEP 621).
+    `pyproject.toml`{.verbatim} (Python Enhancement Proposal (PEP) 621).
 -   Organize code using the `src`{.verbatim} layout to prevent import
     errors.
 -   Manage dependencies and lockfiles using `uv add`{.verbatim}.
 -   Run code in an isolated environment using `uv run`{.verbatim}.
 :::
 
-## The Installation Problem {#the-installation-problem id="7ea4dd6f-c2c2-4756-9202-f6f0c2f21bbe"}
+## The installation problem {#the-installation-problem id="7ea4dd6f-c2c2-4756-9202-f6f0c2f21bbe"}
 
-In the previous episode, we hit a wall: our `chemlib`{.verbatim} package
-only worked when the interpreter starts from the project folder. To fix
-this, we need to **Install** the package into our Python environment.
+In the previous episode, our `chemlib`{.verbatim} package worked only
+when Python started from the project folder. To fix this, we need to
+**install** the package into our Python environment.
 
-As far as Python is concerned, an "installation" involves placing the
-files somewhere the interpreter will find them. One of the simplest ways
-involves setting the `PYTHONPATH`{.verbatim} terminal variable.
+In Python, an environment installation places files where the
+interpreter can find them. One simple approach sets the
+`PYTHONPATH`{.verbatim} terminal variable.
 
-![The packaging gradient, from the [Hashemi PyBay'17](https://www.youtube.com/watch?v=iLVNWfPWAC8) and [Goswami PyCon 2020](https://rgoswami.me/posts/pycon-in-2020-meta) presentation](fig/The_Installation_Problem/2026-02-11_06-21-53_screenshot.png){alt="The packaging gradient from the Hashemi PyBay 2017 and Goswami PyCon 2020 presentations"}
+![The Python packaging gradient starting from PYTHONPATH environment settings, from [Hashemi PyBay'17](https://www.youtube.com/watch?v=iLVNWfPWAC8) and [Goswami PyCon 2020](https://rgoswami.me/posts/pycon-in-2020-meta)](fig/The_Installation_Problem/2026-02-11_06-21-53_screenshot.png){alt="The Python packaging gradient starting from PYTHONPATH environment settings, from Hashemi PyBay 2017 and Goswami PyCon 2020"}
 
 ::: callout
 ::: spoiler
-### The Packaging Timeline
+### The packaging timeline
 
 An annotated timeline of tooling:
 
@@ -91,8 +91,8 @@ An annotated timeline of tooling:
 
 2024
 :   [PEP 735](https://peps.python.org/pep-0735/) introduces dependency
-    groups (e.g., separating `test`{.verbatim} or `lint`{.verbatim}
-    dependencies) without requiring a package build.
+    groups so projects separate `test`{.verbatim} or `lint`{.verbatim}
+    requirements without a package build.
 
 2025
 :   [PEP 751](https://peps.python.org/pep-0751/) formalizes the
@@ -102,19 +102,17 @@ An annotated timeline of tooling:
 
 ## Enter `uv`{.verbatim}
 
-Sometime in the early 2020s Python projects began adopting a Rust core.
-Starting with `ruff`{.verbatim} and moving up to `uv`{.verbatim} and
-`pixi`{.verbatim} in the past few years, these tools cache aggressively
-and provide saner resolution of versions and other requirements for
-packaging.
+After 2020, Python packaging tools began adopting a Rust core. Tools
+such as `ruff`{.verbatim}, `uv`{.verbatim}, and `pixi`{.verbatim} cache
+aggressively and resolve versions cleanly.
 
-We will use **uv**, a convenient, modern Python package manager, which
-also doubles as [a
+In this lesson we use **uv**, one of those Rust-based Python package
+managers, which also doubles as [a
 frontend](https://packaging.python.org/en/latest/glossary/#term-Build-Frontend),
-replacing `pip`{.verbatim} with `uv pip`{.verbatim} and a backend for
-pure Python distributions.
+replacing `pip`{.verbatim} with `uv pip`{.verbatim} and acting as a
+backend for pure Python distributions.
 
-## Initializing a Project
+## Initializing a project
 
 Let's turn our `chemlib`{.verbatim} folder into a proper project. We
 will use `uv init`{.verbatim} to generate the configuration.
@@ -161,7 +159,7 @@ The Python Packaging User Guide [provides a complete
 description](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/)
 of the fields in the `pyproject.toml`{.verbatim}.
 
-## The `src`{.verbatim} Layout
+## The `src`{.verbatim} layout
 
 `uv init --lib`{.verbatim} automatically sets up the [**src
 layout**](https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/)
@@ -187,7 +185,7 @@ project_folder/
     separates project metadata from the package source code stored under
     `src`{.verbatim}.
 
-## Managing Dependencies
+## Managing dependencies
 
 In the first episode, we saw how `numpy`{.verbatim} caused crashes when
 not part of the environment. Let's add `numpy`{.verbatim} to our project
@@ -241,7 +239,7 @@ Notice the path! Python is loading `chemlib`{.verbatim} from
 -   But Python treats it as a properly installed library.
 
 ::: challenge
-## Challenge: Update the Geometry Module
+## Challenge: update the geometry module
 
 Now that `numpy`{.verbatim} is installed, modify
 `src/chemlib/geometry.py`{.verbatim} to use it. Remember to expose the
@@ -280,22 +278,21 @@ Calculating Center of Mass with NumPy...
 :::
 :::
 
-## Dependency Resolution and Conflicts
+## Dependency resolution and conflicts
 
 A modern package manager must handle **Constraint Satisfaction
 Problems**. You might require Library A, which relies on Library C
 (v1.0), while simultaneously requiring Library B, which relies on
 Library C (v2.0).
 
-If these version requirements do not overlap, a conflict arises.
-`uv`{.verbatim} detects these impossible states before modifying the
-environment.
+Disjoint version requirements trigger a conflict. `uv`{.verbatim}
+detects these impossible states before modifying the environment.
 
 Let us artificially construct a conflict using `pydantic`{.verbatim}, a
 data validation library often used alongside scientific tools.
 
 ::: challenge
-## Challenge: Inducing a Conflict
+## Challenge: Inducing a conflict
 
 We will attempt to install incompatible versions of
 `pydantic`{.verbatim} and `pydantic-settings`{.verbatim} [^7].
@@ -333,7 +330,7 @@ help: If you want to add the package regardless of the failed resolution, provid
 This failure protects the development environment. `uv`{.verbatim}
 refuses to install a broken state.
 
-## Abstract vs. Concrete Dependencies
+## Abstract vs. pinned dependencies
 
 We now resolve the conflict by allowing the solver to select the latest
 compatible versions (removing the manual version pins).
@@ -344,23 +341,23 @@ uv add pydantic pydantic-settings
 
 Python packaging separates two kinds of dependency specifications:
 
-1.  **Abstract Dependencies (`pyproject.toml`{.verbatim}):** These
-    define the **minimum requirements** for the project. For a library
-    like `chemlib`{.verbatim}, we prefer loose constraints (e.g.,
-    `metatrain>=0.1.0`{.verbatim}) to maximize compatibility with other
+1.  **Abstract dependencies:** `pyproject.toml`{.verbatim} declares the
+    **minimum requirements** for the project. Libraries such as
+    `chemlib`{.verbatim} keep loose constraints (e.g.,
+    `metatrain>=0.1.0`{.verbatim}) to stay compatible with other
     packages.
-2.  **Concrete Dependencies (`uv.lock`{.verbatim}):** This file records
-    the **exact resolution** (e.g., `metatrain==0.1.5`{.verbatim},
-    `torch==2.1.0`{.verbatim}) used in development. It ensures
-    reproducibility.
+2.  **Pinned dependencies:** `uv.lock`{.verbatim} records the **exact
+    resolution** (e.g., `metatrain==0.1.5`{.verbatim},
+    `torch==2.1.0`{.verbatim}) used in development for reproducible
+    builds.
 
-The lockfile guarantees that all developers operate on an identical
-atomic substrate, eliminating the "works on my machine" class of
-defects.
+Sharing that `uv.lock`{.verbatim} lockfile keeps every developer on
+identical pinned versions, eliminating the "works on my machine" class
+of defects.
 
 ::: keypoints
--   **pyproject.toml** is the standard recipe for Python projects (PEP
-    621).
+-   **pyproject.toml** is the standard manifest for Python projects (PEP
+    621), paired with **uv.lock** for pinned versions.
 -   **uv add** manages dependencies and ensures reproducibility via
     **uv.lock**.
 -   **uv run** executes code in an isolated, editable environment

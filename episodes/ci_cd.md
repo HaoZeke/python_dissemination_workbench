@@ -21,26 +21,26 @@ exercises: 10
     episode.
 :::
 
-## The Limits of Local Hooks
+## The limits of local hooks
 
 In the Quality Assurance episode, we installed `prek`{.verbatim} to run
 `ruff`{.verbatim} before every commit. That is a good first line of
-defense, but it has gaps:
+defense, but local hooks have gaps:
 
--   A collaborator can bypass hooks with
+-   A collaborator can bypass local hooks with
     `git commit --no-verify`{.verbatim}.
 -   Hooks only run on **your** machine, with **your** operating system
     and Python version.
 -   If it works on your MacBook but breaks on a colleague's Linux
     cluster, you will not find out until they complain.
 
-**Continuous Integration (CI)** closes these gaps by running your test
-suite on a neutral server every time code is pushed. It is the
-"gatekeeper" that protects the `main`{.verbatim} branch.
+**Continuous Integration (CI)** closes these local hook gaps by running
+your test suite on a neutral server every time code is pushed. It acts
+as the "gatekeeper" that protects the `main`{.verbatim} branch.
 
-![Flowchart showing a developer pushing code, GitHub Actions running checkout, install, lint, and test steps, then either allowing merge or blocking](fig/ci-gatekeeper-flow.png){alt="Flowchart showing a developer pushing code, GitHub Actions running checkout, install, lint, and test steps, then either allowing merge or blocking"}
+![CI flowchart from push through checkout, install, lint, and test to merge verdict](fig/ci-gatekeeper-flow.png){alt="CI flowchart from push through checkout, install, lint, and test to merge verdict"}
 
-## Anatomy of a Workflow File
+## Anatomy of a workflow file
 
 GitHub Actions reads YAML files from `.github/workflows/`{.verbatim}.
 Each file describes **when** to run (`on`{.verbatim}), **what machine**
@@ -95,14 +95,14 @@ jobs:
 ```
 
 ::: callout
-The `astral-sh/setup-uv`{.verbatim} action installs `uv`{.verbatim} and
-(with `enable-cache: true`{.verbatim}) caches the downloaded packages
-between runs. Caching makes subsequent CI runs faster than a fresh
-install each time.
+For each lint and test run, the `astral-sh/setup-uv`{.verbatim} action
+installs `uv`{.verbatim} and (with `enable-cache: true`{.verbatim})
+caches downloaded packages between runs. Caching makes subsequent CI
+runs faster than a fresh install each time.
 :::
 
 ::: challenge
-## Challenge: Reading the Workflow
+## Challenge: Reading the workflow
 
 Before we push anything, make sure you understand the structure. Answer
 the following:
@@ -124,29 +124,30 @@ the following:
 :::
 :::
 
-## The Test Matrix
+## The test matrix
 
 The workflow above runs on one OS with one Python version. That is
 better than nothing, but one of the biggest risks in scientific Python
 is **compatibility**.
 
--   A script written on Windows with hardcoded backslash separators
-    (`\`{.verbatim}) will fail on Linux and macOS, while string
-    operations assuming `/`{.verbatim} break when given Windows
+-   Platform compatibility breaks when a script written on Windows
+    hardcodes backslash separators (`\`{.verbatim}), or when string
+    operations split on `/`{.verbatim} against Windows
     `os.path`{.verbatim} strings.
 -   Code might work on Python 3.12 but fail on 3.11 because it uses a
     feature added in 3.12 (like `type`{.verbatim} statement syntax).
 -   A filename like `aux.py`{.verbatim} is perfectly legal on Linux but
     reserved on Windows.
 
-A **Matrix Strategy** tells GitHub to run the same job across every
-combination of parameters. We define the axes (Python versions,
-operating systems) and GitHub spins up one runner per combination.
+To catch these Linux, macOS, and Windows differences automatically, a
+**matrix strategy** runs the same job across every combination of
+parameters. We list the dimensions (Python versions and operating
+systems) and GitHub spins up one runner per combination.
 
 Replace the `on:`{.verbatim} and `jobs:`{.verbatim} blocks in your
-`ci.yml`{.verbatim} with the version below. Notice that `on.push` now
-also listens for `tags: ["v*"]`{.verbatim} so version tags trigger CI,
-and the `steps`{.verbatim} remain identical.
+`ci.yml`{.verbatim} with the matrix version below. Notice that `on.push`
+now also listens for `tags: ["v*"]`{.verbatim} so version tags trigger
+CI, while the `steps`{.verbatim} stay the same.
 
 ``` yaml
 name: CI
@@ -190,13 +191,14 @@ jobs:
         run: uv run pytest --cov=src
 ```
 
-Two Python versions times three operating systems gives **six parallel
-jobs**. If any single job fails, the Pull Request is blocked.
+In this `ci.yml`{.verbatim} matrix, two Python versions times three
+operating systems give **six parallel jobs**. If any single job fails,
+the pull request is blocked.
 
 ![Diagram showing a git push triggering six parallel CI jobs across two Python versions and three operating systems, all feeding into a merge decision](fig/ci-matrix.png){alt="Diagram showing a git push triggering six parallel CI jobs across two Python versions and three operating systems, all feeding into a merge decision"}
 
 ::: challenge
-## Challenge: The Cross-Platform Path Bug
+## Challenge: the cross-platform path bug
 
 Consider the following line written by a collaborator on Windows in
 `chemlib`{.verbatim}:
@@ -229,17 +231,18 @@ data_path = "src\\chemlib\\data\\file.txt"
 :::
 :::
 
-## Connecting CI to Releases
+## Connecting CI to releases
 
 In the Release Engineering episode, we manually uploaded artifacts to
 TestPyPI with `uvx twine`{.verbatim}. We also previewed an automated
 release job. Now that we understand how workflows are structured, let's
 see the complete picture.
 
-Add a second job to the same `ci.yml`{.verbatim} file (which already
-triggers on `tags: ["v*"]`{.verbatim}). This job only runs when you push
-a version tag (e.g., `v0.1.0`{.verbatim}) and only **after** the test
-matrix passes.
+To complete that release picture, add a second job to the same
+`ci.yml`{.verbatim} file (which already triggers on
+`tags: ["v*"]`{.verbatim}). This job only runs when you push a version
+tag (e.g., `v0.1.0`{.verbatim}) and only **after** the test matrix
+passes.
 
 ``` yaml
 release:
@@ -270,16 +273,17 @@ Key details:
     build is never published.
 
 `id-token: write`{.verbatim}
-:   Enables **OIDC Trusted Publishing**. GitHub proves its identity to
-    PyPI directly, so you never need to store an API token as a secret.
+:   Enables **OpenID Connect (OIDC) Trusted Publishing**. GitHub
+    authenticates its identity to PyPI directly, so you never need to
+    store an API token as a secret.
 
 The tag filter
 :   Only tags starting with `v`{.verbatim} (like `v0.1.0`{.verbatim})
-    trigger the release. Normal pushes to `main`{.verbatim} run tests
-    but do not publish.
+    trigger a PyPI release. Normal pushes to `main`{.verbatim} run tests
+    and stop before publishing.
 
 ::: challenge
-## Challenge: The Release Workflow
+## Challenge: The release workflow
 
 Trace the following scenario:
 
@@ -292,12 +296,11 @@ Trace the following scenario:
 
 ::: solution
 1.  **No.** The `if:`{.verbatim} condition requires the ref to start
-    with `refs/tags/v`{.verbatim}. A push to `main`{.verbatim} does not
-    match.
+    with `refs/tags/v`{.verbatim}. A push to `main`{.verbatim} fails
+    that check.
 2.  The tag push matches `tags: ["v*"]`{.verbatim} and triggers CI. All
     six matrix jobs run. If they pass, the `release`{.verbatim} job
-    runs: it builds the wheel and sdist, then publishes to TestPyPI via
-    OIDC.
+    packages the wheel and sdist, then publishes to TestPyPI via OIDC.
 3.  **No.** The `needs: check`{.verbatim} dependency means the
     `release`{.verbatim} job is skipped when any matrix job fails. The
     tag remains, and you can re-trigger after fixing the issue.
@@ -311,6 +314,6 @@ Trace the following scenario:
     `uv`{.verbatim} environment in GitHub Actions.
 -   A **Matrix Strategy** tests across multiple operating systems and
     Python versions in parallel.
--   CI can gate releases: the `release`{.verbatim} job uses
+-   CI guards releases: the `release`{.verbatim} job uses
     `needs:`{.verbatim} to ensure tests pass before publishing.
 :::

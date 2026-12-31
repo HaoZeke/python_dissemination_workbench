@@ -20,7 +20,7 @@ exercises: 10
 -   Automate checks using `prek`{.verbatim}.
 :::
 
-## The "Works on My Machine" Problem (Again)
+## The "Works on my machine" problem (again)
 
 We have a `pyproject.toml`{.verbatim} that defines what our package
 needs to **run** (e.g., `numpy`{.verbatim}).
@@ -31,10 +31,10 @@ As developers, however, we need more tools. We need tools to:
 2.  **Lint** code (to catch bugs before running).
 3.  **Test** code (to verify correctness).
 
-We don't want to force our users to install these tools just to **use**
-our library. We need **Development Dependencies**.
+End users need only the runtime requirements. Formatters, linters, and
+test runners belong in **development dependencies**.
 
-## Development Dependencies with `uv`
+## Development dependencies with `uv`
 
 We will use `uv`{.verbatim} to add tools to a special `dev`{.verbatim}
 group. This keeps them separate from the main `dependencies`{.verbatim}.
@@ -58,9 +58,9 @@ dev = [
 
 ![Diagram showing how end users only get runtime dependencies while developers get both runtime and dev tools](fig/dependency-groups.png){alt="Diagram showing how end users only get runtime dependencies while developers get both runtime and dev tools"}
 
-## Linting and Formatting with `ruff`
+## Linting and formatting with `ruff`
 
-[**Ruff** is an extremely fast static analysis
+[**Ruff** is a fast static analysis
 tool](https://astral.sh/ruff) that replaces older tools like
 `flake8`{.verbatim} (linting), `black`{.verbatim} (formatting), and
 `isort`{.verbatim} (sorting imports).
@@ -175,7 +175,7 @@ installs the package in editable mode. `pytest`{.verbatim} imports
 `chemlib`{.verbatim} as if it existed as a standard installed library.
 
 ::: challenge
-## Challenge: Break the Test
+## Challenge: Break the test
 
 Modify `src/chemlib/geometry.py`{.verbatim} to introduce a bug (e.g.,
 divide by `len(data) - 1`{.verbatim} instead of the true mean).
@@ -194,12 +194,12 @@ divide by `len(data) - 1`{.verbatim} instead of the true mean).
 
 ## Automating code checks
 
-![Flowchart showing git commit triggering ruff checks, which either pass to the repo or fail and require fixes](fig/pre-commit-flow.png){alt="Flowchart showing git commit triggering ruff checks, which either pass to the repo or fail and require fixes"}
+![Pre-commit flowchart from git commit through ruff checks to repo commit or rejection](fig/pre-commit-flow.png){alt="Pre-commit flowchart from git commit through ruff checks to repo commit or rejection"}
 
-We have tools, but we have to remember to run them. **pre-commit** hooks
-automate this by running checks **before** you can commit code. We will
-use `prek`{.verbatim}, [a Rust rewrite](https://prek.j178.dev/) of
-the venerable [pre-commit](https://pre-commit.com/).
+Developers often forget manual checks. Pre-commit hooks run lint and
+format checks automatically **before** each commit. We use
+`prek`{.verbatim}, [a Rust rewrite](https://prek.j178.dev/) of
+[pre-commit](https://pre-commit.com/).
 
 First, add it to our dev tools:
 
