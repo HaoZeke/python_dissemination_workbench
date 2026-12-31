@@ -5,8 +5,8 @@ exercises: 15
 ---
 
 ::: questions
--   How does the Python ecosystem deliver high-performance binaries to
-    users?
+-   How does the Python ecosystem distribute high-performance binaries
+    to users?
 -   What distinguishes a "Source Distribution" from a "Binary Wheel"?
 -   What role does `cibuildwheel`{.verbatim} play in software
     distribution?
@@ -23,16 +23,16 @@ exercises: 15
     produce portable binary wheels across platforms.
 :::
 
-## The Shared Object Reality
+## The shared object reality
 
 In the domain of scientific Python, "packaging" often refers effectively
-to "binary distribution." When users install libraries such as
-`numpy`{.verbatim}, `torch`{.verbatim}, or `openblas`{.verbatim}, they
+to "binary distribution." Users installing libraries such as
+`numpy`{.verbatim}, `torch`{.verbatim}, or `openblas`{.verbatim}
 typically download compiled artifacts rather than pure Python scripts.
 
-Investigation of the `site-packages` directory reveals that the core
-logic resides in **Shared Object** files (`.so` on Linux, `.dylib` on
-macOS, `.dll` on Windows). Python functions primarily as the interface.
+Inside the `site-packages` directory, those compiled artifacts reside in
+**shared object** files (`.so` on Linux, `.dylib` on macOS, `.dll` on
+Windows). Python functions primarily as the interface.
 
 To distribute high-performance code effectively, one must master the
 pipeline that generates these artifacts consisting of
@@ -48,11 +48,10 @@ Bundling
 
 ![Flowchart showing f2py converting Fortran source into C wrappers, which are then compiled into a shared object](fig/compiled-extension-flow.png){alt="Flowchart showing f2py converting Fortran source into C wrappers, which are then compiled into a shared object"}
 
-## The Computational Kernel in Fortran
+## The computational kernel in Fortran
 
 We begin with a computational kernel. In physical chemistry, calculating
-the Euclidean distance between atomic coordinates constitutes a
-fundamental operation.
+the Euclidean distance between atomic coordinates is a core operation.
 
 Create `src/chemlib/geometry.f90`{.verbatim}:
 
@@ -76,7 +75,7 @@ subroutine calc_distance(n, r_a, r_b, dist)
 end subroutine calc_distance
 ```
 
-This can be immediately compiled through `f2py`.
+Compile the Fortran file directly with `f2py`.
 
 ``` bash
 cd src/chemlib/
@@ -98,9 +97,9 @@ Type "help", "copyright", "credits" or "license" for more information.
 ::: challenge
 ## Challenge: Validate the result
 
-Can you make sure the results are correct? Note that since we cannot
-really "install" the package yet, a simple `assert`{.verbatim} will have
-to do.
+Can you make sure the results are correct? Since the package still lives
+in the working directory rather than an installed environment, a simple
+`assert`{.verbatim} suffices.
 
 ::: solution
 ``` python
@@ -269,29 +268,29 @@ less tool-heavy approach though build backends such as
 `meson-python`{.verbatim}, `scikit-build-core`{.verbatim}, and
 `setuptools`{.verbatim} orchestrate complex builds.
 
-### The "Manual" Install
+### The "manual" install
 
 For now, let's consider falling back to what we learned about
 installation.
 
 ::: challenge
-## Challenge: The Site-Packages Hack
+## Challenge: The site-packages hack
 
-Your goal: Make the `tmp` module importable from anywhere in your system
-(within the current environment), not just the source folder.
+Your goal: Make the `tmp` module importable from any directory within
+the current environment.
 
 Locate the active `site-packages` directory for your current
 environment.
 
 Copy the compiled `.so` (or `.pyd`) file into that directory.
 
-Change your directory to `$HOME` (to ensure you do not import the local
-file).
+Change your directory to `$HOME` so Python loads the installed copy
+rather than the local file.
 
 Launch Python and attempt to `import tmp`.
 
 ::: hint
-Hint: You can find the install location using:
+Find the install location with:
 
 ``` bash
 uv run python -c "import site; print(site.getsitepackages()[0])"
@@ -317,9 +316,9 @@ This manual exercise mimics exactly how libraries like
 operate. If you examine their installed folders, you will find large
 compiled shared objects.
 
-The Python files (`__init__.py`{.verbatim}) serve mostly as wrappers to
-load these binary blobs. For example, a robust package might look like
-this:
+Their Python files (`__init__.py`{.verbatim}) act as thin wrappers that
+load those compiled shared objects. For example, a defensive package
+wrapper looks like this:
 
 ``` python
 try:
@@ -332,7 +331,7 @@ def calc_distance(a, b):  # Pure Python type checking before passing to Fortran
     return _geometry_backend.calc_distance(a, b)
 ```
 
-## The Wheelhouse
+## The wheelhouse
 
 We now possess a working shared object. However, a critical flaw
 remains: **Portability**.
@@ -343,32 +342,34 @@ The `.so` file you just generated links against:
 -   The system C library (glibc) on your machine.
 -   The CPU architecture (`x86_64`, `ARM64`) of your machine.
 
-If you email this file to a colleague running Windows, or even a
-different version of Linux, it will crash.
+Sending this file to a colleague on Windows or a different Linux
+distribution causes an import crash.
 
-To distribute this code, we cannot ask every user to install a Fortran
-compiler and run `f2py`. Instead, we use `cibuildwheel` to distribute
-binaries to end users.
+To avoid crashes across Windows and Linux without asking users to
+install a Fortran compiler and run `f2py`, maintainers use
+`cibuildwheel` to distribute prebuilt binaries.
 
-A "Wheel" (`.whl`) functions as a ZIP archive containing the artifacts
-we just manually moved. To support the community, we must generate
-wheels for every combination of:
+A "Wheel" (`.whl`) is a ZIP archive containing the artifacts we just
+manually moved. To support users across platforms, we generate wheels
+for every combination of:
 
--   Operating System (Windows, macOS, Linux)
--   Python Version (3.10, 3.11, 3.12, 3.13, 3.14)
--   Architecture (x86, ARM)
+-   Operating systems for wheels (Windows, macOS, Linux)
+-   Python versions (3.10, 3.11, 3.12, 3.13, 3.14)
+-   CPU architectures (x86_64, arm64)
 
-Tools like `cibuildwheel` automate this matrix. They spin up isolated
-environments (often using Docker or virtual machines), compile the code,
-fix the library linkages (bundling dependencies), and produce the final
-artifacts.
+Tools such as `cibuildwheel` automate wheel builds across every
+operating system, Python version, and architecture combination. They
+spin up isolated environments (often using Docker or virtual machines),
+compile the code, fix the library linkages (bundling dependencies), and
+produce the final artifacts.
 
-![Diagram showing a single source repository being split by cibuildwheel into multiple OS-specific binary wheels uploaded to PyPI](fig/cibuildwheel-matrix.png){alt="Diagram showing a single source repository being split by cibuildwheel into multiple OS-specific binary wheels uploaded to PyPI"}
+![Diagram of cibuildwheel compiling code, bundling dependencies, and uploading binary wheel artifacts to PyPI](fig/cibuildwheel-matrix.png){alt="Diagram of cibuildwheel compiling code, bundling dependencies, and uploading binary wheel artifacts to PyPI"}
 
 ::: challenge
-## Challenge: Conceptualizing the Pipeline
+## Challenge: Conceptualizing the pipeline
 
-Imagine you publish `chemlib`. A user reports:
+Suppose you upload binary wheel artifacts for `chemlib` to PyPI, and a
+Windows user hits a Dynamic Link Library (DLL) error:
 
 "ImportError: DLL load failed: The specified module could not be found."
 
@@ -383,39 +384,39 @@ Based on today's lesson, what likely went wrong?
 Answer: 3.
 
 The error "DLL load failed" implies the Python interpreter attempted to
-load the shared object but failed. This usually occurs when the binary
-wheel does not match the user's system, or the wheel failed to bundle a
-required system library. The user does not need a compiler (Option 2) if
-they are using a Wheel.
+load the shared object and failed. That failure occurs when the binary
+wheel targets a different system, or when the wheel omits a required
+system library. Installing a prebuilt wheel removes any need for a local
+compiler (Option 2).
 :::
 :::
 
-### The Manylinux Standard
+### Manylinux binary compatibility
 
 On Linux, binary compatibility presents a challenge due to varying
 system libraries (glibc). `cibuildwheel` addresses this by executing the
-build inside a specialized Docker container (Manylinux). This ensures
-the compiled `.so` file links against an older version of glibc,
-guaranteeing functionality on the majority of Linux distributions.
+build inside a specialized Docker container (Manylinux). Building in
+Manylinux links the compiled `.so` file against an older version of
+glibc so the wheel runs across common Linux distributions.
 
 ::: challenge
-## Challenge: Inspecting an Artifact
+## Challenge: Inspecting an artifact
 
 1.  Go to the PyPI page for `metatomic`.
 2.  You will observe a file ending in `.whl`.
 3.  Treat this file as a ZIP archive (which it represents). Unzip it.
 4.  Locate the `.so` (or `.pyd`) file inside.
 
-**Reflection:** This binary file constitutes the actual product consumed
-by users. The Fortran source code effectively disappears, becoming baked
-into the machine code of this shared object.
+**Reflection:** That binary file inside the archive is the artifact
+users install and import. The Fortran source code effectively
+disappears, becoming baked into the machine code of this shared object.
 :::
 
 ::: keypoints
--   **Shared Objects:** Scientific Python packages function primarily as
-    delivery mechanisms for compiled binaries (`.so` files).
--   **Installation**: "Installing" a package physically amounts to
-    copying these binaries into site-packages.
--   **Cibuildwheel:** Automates the creation of binary wheels for all
-    platforms, removing the need for users to possess compilers.
+-   Scientific Python packages often distribute compiled binaries (`.so`
+    files) wrapped by thin Python modules.
+-   Installing a compiled package copies those binaries into
+    `site-packages`{.verbatim}.
+-   `cibuildwheel`{.verbatim} automates binary wheel builds across
+    platforms so end users need no compiler.
 :::
