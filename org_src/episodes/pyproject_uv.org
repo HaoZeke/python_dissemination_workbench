@@ -20,31 +20,30 @@ exercises: 10
 #+end_questions
 
 #+begin_objectives
-- Use =uv init= to generate a standard =pyproject.toml= (PEP 621).
+- Use =uv init= to generate a standard =pyproject.toml= (Python Enhancement Proposal (PEP) 621).
 - Organize code using the =src= layout to prevent import errors.
 - Manage dependencies and lockfiles using =uv add=.
 - Run code in an isolated environment using =uv run=.
 #+end_objectives
 
-* The Installation Problem
+* The installation problem
 :PROPERTIES:
 :ID:       7ea4dd6f-c2c2-4756-9202-f6f0c2f21bbe
 :END:
 
-In the previous episode, we hit a wall: our =chemlib= package only worked when
-the interpreter starts from the project folder. To fix this, we need to
-*Install* the package into our Python environment.
+In the previous episode, our =chemlib= package worked only when Python started
+from the project folder. To fix this, we need to *install* the package into our
+Python environment.
 
-As far as Python is concerned, an "installation" involves placing the files
-somewhere the interpreter will find them. One of the simplest ways involves
-setting the =PYTHONPATH= terminal variable.
+In Python, an environment installation places files where the interpreter can
+find them. One simple approach sets the =PYTHONPATH= terminal variable.
 
-@@markdown:![The packaging gradient, from the [Hashemi PyBay'17](https://www.youtube.com/watch?v=iLVNWfPWAC8) and [Goswami PyCon 2020](https://rgoswami.me/posts/pycon-in-2020-meta) presentation](fig/The_Installation_Problem/2026-02-11_06-21-53_screenshot.png){alt="The packaging gradient from the Hashemi PyBay 2017 and Goswami PyCon 2020 presentations"}@@
+@@markdown:![The Python packaging gradient starting from PYTHONPATH environment settings, from [Hashemi PyBay'17](https://www.youtube.com/watch?v=iLVNWfPWAC8) and [Goswami PyCon 2020](https://rgoswami.me/posts/pycon-in-2020-meta)](fig/The_Installation_Problem/2026-02-11_06-21-53_screenshot.png){alt="The Python packaging gradient starting from PYTHONPATH environment settings, from Hashemi PyBay 2017 and Goswami PyCon 2020"}@@
 
 #+begin_callout
 #+begin_spoiler
 
-{{{mdheader(### The Packaging Timeline)}}}
+{{{mdheader(### The packaging timeline)}}}
 
 An annotated timeline of tooling:
 - 2003 :: [[https://peps.python.org/pep-0301/][PEP 301]] defines PyPI
@@ -60,20 +59,20 @@ An annotated timeline of tooling:
 - 2021 :: [[https://peps.python.org/pep-0665/][PEP 665]] attempts (and fails) to standardize lockfiles. [fn:: A universal lockfile standard remains elusive; tools like =pdm= and =poetry= start providing specific implementations.]
 - 2022 :: [[https://peps.python.org/pep-0668/][PEP 668]] marks system Python environments as "externally managed" to prevent accidental breakage
 - 2024 :: [[https://peps.python.org/pep-0723/][PEP 723]] enables inline script metadata. [fn:: Allows single-file scripts to declare their own dependencies.]
-- 2024 :: [[https://peps.python.org/pep-0735/][PEP 735]] introduces dependency groups (e.g., separating =test= or =lint= dependencies) without requiring a package build.
+- 2024 :: [[https://peps.python.org/pep-0735/][PEP 735]] introduces dependency groups so projects separate =test= or =lint= requirements without a package build.
 - 2025 :: [[https://peps.python.org/pep-0751/][PEP 751]] formalizes the =pylock.toml= file.
 #+end_spoiler
 #+end_callout
 
 * Enter =uv=
 
-Sometime in the early 2020s Python projects began adopting a Rust core. Starting with =ruff= and moving up to =uv= and =pixi= in the past few years, these tools are often able cache aggressively, and provide saner resolution of versions and other requirements for packaging.
+After 2020, Python packaging tools began adopting a Rust core. Tools such as =ruff=, =uv=, and =pixi= cache aggressively and resolve versions cleanly.
 
-We will use *uv*, a convenient, modern Python package manager, which also
-doubles as [[https://packaging.python.org/en/latest/glossary/#term-Build-Frontend][a frontend]], replacing =pip= with =uv pip= and a backend for pure
-Python distributions.
+In this lesson we use *uv*, one of those Rust-based Python package managers,
+which also doubles as [[https://packaging.python.org/en/latest/glossary/#term-Build-Frontend][a frontend]], replacing =pip= with =uv pip= and acting as
+a backend for pure Python distributions.
 
-* Initializing a Project
+* Initializing a project
 
 Let's turn our =chemlib= folder into a proper project. We will use =uv init= to generate the configuration.
 
@@ -111,7 +110,7 @@ build-backend = "uv_build"
 The Python Packaging User Guide [[https://packaging.python.org/en/latest/guides/writing-pyproject-toml/][provides a complete description]] of the fields in
 the =pyproject.toml=.
 
-* The =src= Layout
+* The =src= layout
 
 =uv init --lib= automatically sets up the [[https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/][*src layout*]] for us [fn:: the flat
 layout has some drawbacks [[https://blog.ionelmc.ro/2014/05/25/python-packaging/#the-structure][related to testing]], though the [[https://docs.python-guide.org/writing/structure/][Hitchhiker's guide disagrees]]]. Your folder structure should now
@@ -169,10 +168,10 @@ digraph Layouts {
 @@markdown:![Comparison of Flat Layout vs Src Layout folder structures](fig/src-vs-flat-layout.png){alt="Comparison of Flat Layout vs Src Layout folder structures"}@@
 
 ** Why the =src= directory?
-1.  *Testing against the installed package:* With a flat layout (package in root), running =pytest= often imports the *local folder* instead of the *installed package*. This hides installation bugs (like missing data files).
-2.  *Cleaner root:* Your root directory defines the *project* (config, docs, scripts), while =src= holds the *product* (the source code).
+1.  With a flat layout (package in root), running =pytest= often imports the *local folder* instead of the *installed package*, masking installation bugs such as missing data files.
+2.  Keeping configuration, docs, and scripts at the project root separates project metadata from the package source code stored under =src=.
 
-* Managing Dependencies
+* Managing dependencies
 
 In the first episode, we saw how =numpy= caused crashes when not part of the
 environment. Let's add =numpy= to our project properly.
@@ -213,13 +212,13 @@ uv run python -c "import chemlib; print(chemlib.__file__)"
 #+end_example
 
 Notice the path! Python is loading =chemlib= from =.venv/lib/.../site-packages=.
-This means =uv= has performed an *Editable Install*.
+That path confirms =uv= has performed an *Editable Install*.
 - We can edit =src/chemlib/geometry.py=.
 - The changes appear immediately in the installed package.
 - But Python treats it as a properly installed library.
 
 #+begin_challenge
-{{{mdheader(## Challenge: Update the Geometry Module)}}}
+{{{mdheader(## Challenge: update the geometry module)}}}
 
 Now that =numpy= is installed, modify =src/chemlib/geometry.py= to use it.
 Remember to expose the functionality within =__init__.py= as in the previous
@@ -255,16 +254,16 @@ Calculating Center of Mass with NumPy...
 #+end_solution
 #+end_challenge
 
-* Dependency Resolution and Conflicts
+* Dependency resolution and conflicts
 
-A robust package manager must handle *Constraint Satisfaction Problems*. You might require Library A, which relies on Library C (v1.0), while simultaneously requiring Library B, which relies on Library C (v2.0).
+A modern package manager must handle *Constraint Satisfaction Problems*. You might require Library A, which relies on Library C (v1.0), while simultaneously requiring Library B, which relies on Library C (v2.0).
 
-If these version requirements do not overlap, a conflict arises. =uv= detects these impossible states before modifying the environment.
+Disjoint version requirements trigger a conflict. =uv= detects these impossible states before modifying the environment.
 
 Let us artificially construct a conflict using =pydantic=, a data validation library often used alongside scientific tools.
 
 #+begin_challenge
-{{{mdheader(## Challenge: Inducing a Conflict)}}}
+{{{mdheader(## Challenge: Inducing a conflict)}}}
 
 We will attempt to install incompatible versions of =pydantic= and =pydantic-settings= [fn:: adapted from the [[https://github.com/yngvem/pycon25-tutorial/blob/main/uv/tutorial/01-introduction/04-dependencies.md][=uv= PyCon 2025 tutorial]]].
 
@@ -336,7 +335,7 @@ digraph Conflict {
 
 This failure protects the development environment. =uv= refuses to install a broken state.
 
-* Abstract vs. Concrete Dependencies
+* Abstract vs. pinned dependencies
 
 We now resolve the conflict by allowing the solver to select the latest compatible versions (removing the manual version pins).
 
@@ -344,15 +343,15 @@ We now resolve the conflict by allowing the solver to select the latest compatib
 uv add pydantic pydantic-settings
 #+end_src
 
-This brings us to a critical distinction in Python packaging:
+Python packaging separates two kinds of dependency specifications:
 
-1.  *Abstract Dependencies (=pyproject.toml=):* These define the *minimum requirements* for the project. For a library like =chemlib=, we prefer loose constraints (e.g., =metatrain>=0.1.0=) to maximize compatibility with other packages.
-2.  *Concrete Dependencies (=uv.lock=):* This file records the *exact resolution* (e.g., =metatrain==0.1.5=, =torch==2.1.0=) used in development. It ensures reproducibility.
+1.  *Abstract dependencies:* =pyproject.toml= declares the *minimum requirements* for the project. Libraries such as =chemlib= keep loose constraints (e.g., =metatrain>=0.1.0=) to stay compatible with other packages.
+2.  *Pinned dependencies:* =uv.lock= records the *exact resolution* (e.g., =metatrain==0.1.5=, =torch==2.1.0=) used in development for reproducible builds.
 
-The lockfile guarantees that all developers operate on an identical atomic substrate, eliminating the "works on my machine" class of defects.
+Sharing that =uv.lock= lockfile keeps every developer on identical pinned versions, eliminating the "works on my machine" class of defects.
 
 #+begin_keypoints
-- *pyproject.toml* is the standard recipe for Python projects (PEP 621).
+- *pyproject.toml* is the standard manifest for Python projects (PEP 621), paired with *uv.lock* for pinned versions.
 - *uv add* manages dependencies and ensures reproducibility via *uv.lock*.
 - *uv run* executes code in an isolated, editable environment without manual activation.
 - *Isolation:* =uv= enforces a clean environment, preventing accidental usage of unlisted packages.

@@ -23,28 +23,27 @@ exercises: 5
 - Create a minimal local package structure.
 #+end_objectives
 
-* From Scripts to Reusable Code
+* From scripts to reusable code
 
 You have likely written Python scripts before: single files ending in =.py= that
-perform a specific analysis or task. While scripts are excellent for *execution*
+perform a specific analysis or task. While scripts work well for *execution*
 (running a calculation once), they are often poor at facilitating *reuse*.
 
-Imagine you wrote a useful function to calculate the center of mass of a
-molecule in =analysis.py=. A month later, you start a new project and need that
-same function. You have two options:
+Reuse matters as soon as one of those scripts, =analysis.py=, defines a function
+to calculate the center of mass of a molecule. A month later, you start a new
+project and need that same function. You have two options:
 
-1.  *Copy and Paste:* You copy the function into your new script.
-    - *Problem:* If you find a bug in the original function, you have to
-      remember to fix it in every copy you made.
-2.  *Importing:* You tell Python to load the code from the original file.
+1.  Copy the function into your new script. If you later fix a bug in the
+    original function, you have to update every copy by hand.
+2.  Import the function so Python loads the code directly from the original
+    file.
 
 Option 2 is the foundation of Python packaging. To do this effectively, we must
 first understand how Python finds the code you ask for.
 
-* How Python Finds Code
-When you type =import numpy=, Python does not magically know where that code
-lives. It follows a deterministic search procedure. We can see this procedure in
-action using the built-in =sys= module.
+* Python import lookup
+When you type =import numpy=, Python locates that code through a deterministic
+search procedure. We can inspect this procedure using the built-in =sys= module.
 
 #+begin_src python
 import sys
@@ -66,16 +65,15 @@ pprint(sys.path)
 The variable =sys.path= is a list of directory strings. When you import a
 module, Python scans these directories *in order*. The first match wins.
 
-1. *The Empty String ('')*: This represents the *current working directory*.
-   This is why you can always import a =helper.py= file if it is sitting right
-   next to your script.
-2. *Standard Library*: Locations like =/usr/lib/python3.*= contain built-ins
+1. The empty string (= '' =) represents the *current working directory*, so
+   Python finds a =helper.py= file sitting next to your script first.
+2. Standard-library locations such as =/usr/lib/python3.*= contain built-ins
    like =os=, =math=, and =pathlib=.
-3. *Site Packages*: Directories like =site-packages= or =dist-packages= are
-   where tools like =pip=, =conda=, or =pixi= place third-party libraries.
+3. =site-packages= or =dist-packages= directories hold third-party libraries
+   installed by =pip=, =conda=, or =pixi=.
 
 #+begin_challenge
-{{{markdown(## Challenge: Shadowing the Standard Library)}}}
+{{{markdown(## Challenge: shadowing the standard library)}}}
 
 What happens if you create a file named =math.py= in your current folder with
 the following content:
@@ -94,9 +92,9 @@ Python will import *your* local file instead of the standard library =math=
 module.
 
 *Why?*
-Because the current working directory (represented by =''= in =sys.path=) is
-usually at the top of the list. It finds your =math.py= before scanning the
-standard library paths. This is called "Shadowing" and is a common source of
+Because the current working directory (represented by =''= in =sys.path=) sits
+at the top of the list. It finds your =math.py= before scanning the
+standard library paths. That behavior is called "Shadowing" and is a common source of
 bugs!
 #+end_solution
 #+end_challenge
@@ -138,12 +136,12 @@ digraph ImportLogic {
 
 @@markdown:![Search order for packages](fig/python-import-search-path.png){alt="Search order for packages"}@@
 
-* The Anatomy of a Package
+* The anatomy of a package
 
 - A *Module* :: Is simply a single file ending in =.py=.
 - A *Package* :: Is a directory containing modules and a special file: =__init__.py=.
 
-Let's create a very simple local package to handle some basic chemistry
+Let's create a simple local package to handle some basic chemistry
 geometry. We will call it =chemlib=.
 
 #+begin_src bash
@@ -169,7 +167,7 @@ project_folder/
     └── geometry.py
 #+end_src
 
-* The Role of =__init__.py=
+* The role of =__init__.py=
 
 The =__init__.py= file tells Python: "Treat this directory as a package."
 It is the first file executed when you import the package. It can be empty, but
@@ -196,12 +194,12 @@ Calculating Center of Mass...
 [0.0, 0.0, 0.0]
 #+end_example
 
-* The "It Works on My Machine" Problem
+* The "It works on my machine" problem
 
 We have created a package, but it is fragile. It relies entirely on the *Current Working Directory* being in =sys.path=.
 
 #+begin_challenge
-{{{markdown(## Challenge: Moving Directories)}}}
+{{{markdown(## Challenge: Moving directories)}}}
 
 1. Exit your python session.
 2. Change your directory to go one level up (outside your project folder): =cd ..=
