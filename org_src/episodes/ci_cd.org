@@ -26,7 +26,7 @@ exercises: 10
 * The Limits of Local Hooks
 
 In the Quality Assurance episode, we installed =prek= to run =ruff= before
-every commit. That is a good first line of defence, but it has gaps:
+every commit. That is a good first line of defense, but it has gaps:
 
 - A collaborator can bypass hooks with =git commit --no-verify=.
 - Hooks only run on *your* machine, with *your* operating system and Python version.
@@ -128,8 +128,8 @@ jobs:
 
 #+begin_callout
 The =astral-sh/setup-uv= action installs =uv= and (with =enable-cache: true=)
-caches the downloaded packages between runs. This makes subsequent CI runs
-significantly faster than a fresh install each time.
+caches the downloaded packages between runs. Caching makes subsequent CI runs
+faster than a fresh install each time.
 #+end_callout
 
 #+begin_challenge
@@ -147,8 +147,8 @@ following:
    updated against any branch.
 2. =ubuntu-latest= (a Linux virtual machine hosted by GitHub).
 3. =--check= exits with an error if files *would* be reformatted, without
-   actually modifying them. In CI we want to *detect* problems, not silently
-   fix them. The developer should run =ruff format= locally and commit the
+   actually modifying them. In CI we *detect* problems rather than fixing
+   them automatically. The developer should run =ruff format= locally and commit the
    result.
 #+end_solution
 #+end_challenge
@@ -286,7 +286,7 @@ data_path = "src\\chemlib\\data\\file.txt"
    from pathlib import Path
    data_path = Path("src") / "chemlib" / "data" / "file.txt"
    #+end_src
-3. The very first episode (Writing Reproducible Python), where we introduced
+3. The first episode (Writing Reproducible Python), where we introduced
    =pathlib= for cross-platform file handling.
 #+end_solution
 #+end_challenge
@@ -335,7 +335,7 @@ Key details:
 #+begin_challenge
 {{{mdheader(## Challenge: The Release Workflow)}}}
 
-Walk through the following scenario:
+Trace the following scenario:
 
 1. You merge a pull request to =main=. Does the =release= job run?
 2. You tag the merge commit with =git tag v0.2.0= and =git push --tags=.

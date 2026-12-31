@@ -25,7 +25,7 @@ exercises: 10
 
 In the Quality Assurance episode, we installed `prek`{.verbatim} to run
 `ruff`{.verbatim} before every commit. That is a good first line of
-defence, but it has gaps:
+defense, but it has gaps:
 
 -   A collaborator can bypass hooks with
     `git commit --no-verify`{.verbatim}.
@@ -97,8 +97,8 @@ jobs:
 ::: callout
 The `astral-sh/setup-uv`{.verbatim} action installs `uv`{.verbatim} and
 (with `enable-cache: true`{.verbatim}) caches the downloaded packages
-between runs. This makes subsequent CI runs significantly faster than a
-fresh install each time.
+between runs. Caching makes subsequent CI runs faster than a fresh
+install each time.
 :::
 
 ::: challenge
@@ -118,9 +118,9 @@ the following:
 2.  `ubuntu-latest`{.verbatim} (a Linux virtual machine hosted by
     GitHub).
 3.  `--check`{.verbatim} exits with an error if files **would** be
-    reformatted, without actually modifying them. In CI we want to
-    **detect** problems, not silently fix them. The developer should run
-    `ruff format`{.verbatim} locally and commit the result.
+    reformatted, without actually modifying them. In CI we **detect**
+    problems rather than fixing them automatically. The developer should
+    run `ruff format`{.verbatim} locally and commit the result.
 :::
 :::
 
@@ -224,7 +224,7 @@ data_path = "src\\chemlib\\data\\file.txt"
     data_path = Path("src") / "chemlib" / "data" / "file.txt"
     ```
 
-3.  The very first episode (Writing Reproducible Python), where we
+3.  The first episode (Writing Reproducible Python), where we
     introduced `pathlib`{.verbatim} for cross-platform file handling.
 :::
 :::
@@ -281,7 +281,7 @@ The tag filter
 ::: challenge
 ## Challenge: The Release Workflow
 
-Walk through the following scenario:
+Trace the following scenario:
 
 1.  You merge a pull request to `main`{.verbatim}. Does the
     `release`{.verbatim} job run?

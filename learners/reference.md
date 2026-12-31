@@ -6,8 +6,8 @@ title: "Reference"
 
 Abstract Dependency
 :   A dependency declaration with loose version constraints (e.g.,
-    `numpy>=1.20`{.verbatim}) as found in `pyproject.toml`{.verbatim},
-    maximizing compatibility with other packages.
+    `numpy>=1.20`{.verbatim}) as found in `pyproject.toml`{.verbatim}
+    to maximize compatibility with other packages.
 
 Artifact
 :   A file produced by the build process, typically a source
@@ -29,7 +29,7 @@ cibuildwheel
 
 Concrete Dependency
 :   An exact, pinned version of a package (e.g.,
-    `numpy==2.1.0`{.verbatim}) as recorded in a lockfile, ensuring
+    `numpy==2.1.0`{.verbatim}) recorded in a lockfile for
     reproducibility.
 
 `conda-forge`{.verbatim}
@@ -74,7 +74,7 @@ Lockfile
 
 Manylinux
 :   A standard that defines a minimal set of Linux system libraries a
-    binary wheel may depend on, ensuring broad compatibility across
+    binary wheel may depend on for broad compatibility across
     distributions.
 
 Matrix Strategy
@@ -88,7 +88,7 @@ Meson
 
 `meson-python`{.verbatim}
 :   A PEP 517 build backend that integrates the Meson build system with
-    Python packaging, enabling compiled extensions in wheels.
+    Python packaging to build compiled extensions in wheels.
 
 Module
 :   A single `.py`{.verbatim} file that can be imported.
@@ -105,7 +105,7 @@ OIDC (Trusted Publishing)
 
 Package
 :   A directory containing an `__init__.py`{.verbatim} file (and usually
-    other modules), making it importable as a unit.
+    other modules) so Python can import it as a unit.
 
 PEP
 :   Python Enhancement Proposal. A design document that describes a new
@@ -141,7 +141,7 @@ PyPI
 
 `pytest`{.verbatim}
 :   A testing framework for Python that discovers and runs test
-    functions, providing detailed failure reports.
+    functions and reports detailed failures.
 
 `ruff`{.verbatim}
 :   An extremely fast Python linter and formatter written in Rust,

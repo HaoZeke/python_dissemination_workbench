@@ -15,7 +15,7 @@ exercises: 10
 #+begin_questions
 - How do I keep development tools separate from my library dependencies?
 - How can I automatically fix style errors?
-- How do I ensure my code works as expected?
+- How do I verify my code produces the right results?
 - What are pre-commit hooks?
 #+end_questions
 
@@ -30,7 +30,7 @@ exercises: 10
 
 We have a =pyproject.toml= that defines what our package needs to *run* (e.g., =numpy=).
 
-But as developers, we need more tools. We need tools to:
+As developers, however, we need more tools. We need tools to:
 1.  *Format* code (so it looks professional).
 2.  *Lint* code (to catch bugs before running).
 3.  *Test* code (to verify correctness).
@@ -213,11 +213,11 @@ Modify =src/chemlib/geometry.py= to introduce a bug (e.g., divide by =len(data) 
 
 #+begin_solution
 1. *Pytest Fails:* It will show exactly where the numbers mismatch (=AssertionError=).
-2. *Ruff Passes:* Linters check *syntax* and *style*, not *logic*. This is why we need both!
+2. *Ruff Passes:* Linters check *syntax* and *style*, not *logic*. That split is why we need both.
 #+end_solution
 #+end_challenge
 
-* Automating best practices
+* Automating code checks
 
 #+BEGIN_SRC dot :file ../../episodes/fig/pre-commit-flow.png :cmdline -Kdot -Tpng -Gdpi=150 :cache yes :exports none
 digraph PreCommit {

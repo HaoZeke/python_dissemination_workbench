@@ -33,10 +33,10 @@ Imagine you wrote a useful function to calculate the center of mass of a
 molecule in =analysis.py=. A month later, you start a new project and need that
 same function. You have two options:
 
-1.  *Copy and Paste:* You copy the function into your new script.
-    - *Problem:* If you find a bug in the original function, you have to
-      remember to fix it in every copy you made.
-2.  *Importing:* You tell Python to load the code from the original file.
+1.  Copy the function into your new script. If you later fix a bug in the
+    original function, you have to update every copy by hand.
+2.  Import the function so Python loads the code directly from the original
+    file.
 
 Option 2 is the foundation of Python packaging. To do this effectively, we must
 first understand how Python finds the code you ask for.
@@ -66,13 +66,12 @@ pprint(sys.path)
 The variable =sys.path= is a list of directory strings. When you import a
 module, Python scans these directories *in order*. The first match wins.
 
-1. *The Empty String ('')*: This represents the *current working directory*.
-   This is why you can always import a =helper.py= file if it is sitting right
-   next to your script.
-2. *Standard Library*: Locations like =/usr/lib/python3.*= contain built-ins
+1. The empty string (= '' =) represents the *current working directory*, so
+   Python finds a =helper.py= file sitting next to your script first.
+2. Standard-library locations such as =/usr/lib/python3.*= contain built-ins
    like =os=, =math=, and =pathlib=.
-3. *Site Packages*: Directories like =site-packages= or =dist-packages= are
-   where tools like =pip=, =conda=, or =pixi= place third-party libraries.
+3. =site-packages= or =dist-packages= directories hold third-party libraries
+   installed by =pip=, =conda=, or =pixi=.
 
 #+begin_challenge
 {{{markdown(## Challenge: Shadowing the Standard Library)}}}
@@ -96,7 +95,7 @@ module.
 *Why?*
 Because the current working directory (represented by =''= in =sys.path=) is
 usually at the top of the list. It finds your =math.py= before scanning the
-standard library paths. This is called "Shadowing" and is a common source of
+standard library paths. That behavior is called "Shadowing" and is a common source of
 bugs!
 #+end_solution
 #+end_challenge
@@ -143,7 +142,7 @@ digraph ImportLogic {
 - A *Module* :: Is simply a single file ending in =.py=.
 - A *Package* :: Is a directory containing modules and a special file: =__init__.py=.
 
-Let's create a very simple local package to handle some basic chemistry
+Let's create a simple local package to handle some basic chemistry
 geometry. We will call it =chemlib=.
 
 #+begin_src bash

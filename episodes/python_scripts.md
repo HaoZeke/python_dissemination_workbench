@@ -170,20 +170,19 @@ script immediately, without messing up their own python environments.
 PEP 723 is fantastic for installable Python packages [^1].
 
 However, for scientific software, we often rely on compiled binaries and
-libraries that are not Python packages—things like `LAMMPS`{.verbatim},
+libraries that are not Python packages: things like `LAMMPS`{.verbatim},
 `GROMACS`{.verbatim}, or **eOn** [a server-client
 tool](https://eondocs.org) for exploring the potential energy surfaces
 of atomistic systems.
 
 If your script needs to run a C++ binary, `pip`{.verbatim} and
-`uv`{.verbatim} cannot help you easily. This is where **pixi** comes in.
+`uv`{.verbatim} cannot help you easily. **pixi** solves that gap.
 
 [`pixi` is a package manager](https://pixi.sh/) built on the
 `conda`{.verbatim} ecosystem. It can install Python packages **and**
 compiled binaries. We can use a ["pixibang"
 script](https://rgoswami.me/snippets/pixi-shebang-ghcoauth/) to
-effectively replicate the PEP 723 experience, but for the entire system
-stack.
+replicate the PEP 723 experience for the entire system stack.
 
 ### Example: Running minimizations with eOn and PET-MAD
 
@@ -294,23 +293,22 @@ chmod +x eon_min.py
 ./eon_min.py
 ```
 
-### Unpacking the Shebang
+### Reading the Shebang
 
-The magic happens in this line:
+This line chains the tools:
 `#!/usr/bin/env -S pixi exec --spec eon --spec uv -- uv run`{.verbatim}
 
-This is a chain of tools:
+Each part handles one layer:
 
-1.  **`pixi exec`{.verbatim}**: Create an ephemeral environment with `pixi`{.verbatim}.
-2.  **`--spec eon`{.verbatim}**: Explicitly request the `eon`{.verbatim} package
+1.  `pixi exec`{.verbatim} creates an ephemeral environment with `pixi`{.verbatim}.
+2.  `--spec eon`{.verbatim} requests the `eon`{.verbatim} package
     (which contains the binary `eonclient`{.verbatim}).
-3.  **`--spec uv`{.verbatim}**: Explicitly request `uv`{.verbatim}.
-4.  **`-- uv run`{.verbatim}**: Once the outer environment exists with
-    `eOn`{.verbatim} and `uv`{.verbatim}, it hands control over to
-    `uv run`{.verbatim}.
-5.  **PEP 723**: `uv run`{.verbatim} reads the script comments and
-    installs the Python libraries (`ase`{.verbatim},
-    `rgpycrumbs`{.verbatim}).
+3.  `--spec uv`{.verbatim} requests `uv`{.verbatim}.
+4.  `-- uv run`{.verbatim} hands control to `uv run`{.verbatim} once
+    the outer environment with `eOn`{.verbatim} and `uv`{.verbatim}
+    exists.
+5.  `uv run`{.verbatim} reads the PEP 723 script comments and installs
+    the Python libraries (`ase`{.verbatim}, `rgpycrumbs`{.verbatim}).
 
 This gives us the best of both worlds: `pixi` provides the compiled
 binaries, and `uv` handles the fast Python resolution.
@@ -403,26 +401,25 @@ LBFGS:   65 20:42:09      -54.042610        0.009133
 Final Energy:   -54.04261 eV
 ```
 
-So we get the same result, but with more steps…
+So we get the same result, but with more steps...
 :::
 :::
 
 ### Key Features of the Pixibang
 
-1.  **The Shebang:** `#!/usr/bin/env -S pixi exec --spec eon --spec uv -- uv run`{.verbatim}
+1.  The shebang `#!/usr/bin/env -S pixi exec --spec eon --spec uv -- uv run`{.verbatim}
     tells the shell to use `pixi`{.verbatim} to create the outer
     environment and hand execution to `uv run`{.verbatim}.
-2.  **Channels:** By default `pixi`{.verbatim} resolves packages from
+2.  By default `pixi`{.verbatim} resolves packages from
     `conda-forge`{.verbatim} (which hosts `eon`{.verbatim}), and extra
     channels can be added with `--channel`{.verbatim} when needed.
-3.  **Binary Access:** Because we listed `eon`{.verbatim} in the
-    dependencies, the `eonclient`{.verbatim} binary is automatically
-    downloaded and added to the path when the script runs.
+3.  Listing `eon`{.verbatim} in the dependencies causes `pixi`{.verbatim}
+    to download the `eonclient`{.verbatim} binary and add it to the path
+    when the script runs.
 
-This file is now a completely portable scientific workflow. You can
-email it to a collaborator, and if they have `pixi`{.verbatim}
-installed, they can run your simulation without compiling a single line
-of C++.
+This file is now a portable scientific workflow. You can email it to a
+collaborator, and if they have `pixi`{.verbatim} installed, they can
+run your simulation without compiling a single line of C++.
 
 ::: challenge
 ## Challenge: When to use what?
@@ -438,13 +435,13 @@ or `pixi`{.verbatim}) fits best?
     install Conda, but you can use a virtual environment.
 
 ::: solution
-1.  **uv (PEP 723):** Perfect for pure Python dependencies like
-    `matplotlib`{.verbatim}. It's fast and standard.
-2.  **pixi:** Perfect here. `openmm`{.verbatim} and `ffmpeg`{.verbatim}
-    are complex binary dependencies that are often painful to install
-    via `pip`{.verbatim} alone.
-3.  **pip/uv:** If you cannot use Conda/Pixi, standard Python tools are
-    your fallback, though you might have to install system libraries
+1.  Use `uv`{.verbatim} (PEP 723) for pure Python dependencies like
+    `matplotlib`{.verbatim}. It is fast and standard.
+2.  Use `pixi`{.verbatim} here. `openmm`{.verbatim} and
+    `ffmpeg`{.verbatim} are complex binary dependencies that are often
+    painful to install via `pip`{.verbatim} alone.
+3.  Fall back to `pip`{.verbatim} or `uv`{.verbatim} when you cannot use
+    Conda or Pixi, though you might have to install system libraries
     manually.
 :::
 :::
@@ -458,7 +455,7 @@ or `pixi`{.verbatim}) fits best?
   ------------------ -------------------------------------- ----------------------------------
 
 While the Python version seems easier to set up, the eOn C++ client is
-often more performant, and equally trivial to run with a pixibang.
+often more performant, and equally simple to run with a pixibang.
 
 ::: keypoints
 -   **PEP 723** allows inline metadata for Python dependencies.

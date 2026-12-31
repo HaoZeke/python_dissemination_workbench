@@ -104,9 +104,9 @@ An annotated timeline of tooling:
 
 Sometime in the early 2020s Python projects began adopting a Rust core.
 Starting with `ruff`{.verbatim} and moving up to `uv`{.verbatim} and
-`pixi`{.verbatim} in the past few years, these tools are often able
-cache aggressively, and provide saner resolution of versions and other
-requirements for packaging.
+`pixi`{.verbatim} in the past few years, these tools cache aggressively
+and provide saner resolution of versions and other requirements for
+packaging.
 
 We will use **uv**, a convenient, modern Python package manager, which
 also doubles as [a
@@ -180,13 +180,12 @@ project_folder/
 
 ### Why the `src`{.verbatim} directory?
 
-1.  **Testing against the installed package:** With a flat layout
-    (package in root), running `pytest`{.verbatim} often imports the
-    **local folder** instead of the **installed package**. This hides
-    installation bugs (like missing data files).
-2.  **Cleaner root:** Your root directory defines the **project**
-    (config, docs, scripts), while `src`{.verbatim} holds the
-    **product** (the source code).
+1.  With a flat layout (package in root), running `pytest`{.verbatim}
+    often imports the **local folder** instead of the **installed
+    package**, masking installation bugs such as missing data files.
+2.  Keeping configuration, docs, and scripts at the project root
+    separates project metadata from the package source code stored under
+    `src`{.verbatim}.
 
 ## Managing Dependencies
 
@@ -234,8 +233,8 @@ uv run python -c "import chemlib; print(chemlib.__file__)"
 ```
 
 Notice the path! Python is loading `chemlib`{.verbatim} from
-`.venv/lib/.../site-packages`{.verbatim}. This means `uv`{.verbatim} has
-performed an **Editable Install**.
+`.venv/lib/.../site-packages`{.verbatim}. That path confirms
+`uv`{.verbatim} has performed an **Editable Install**.
 
 -   We can edit `src/chemlib/geometry.py`{.verbatim}.
 -   The changes appear immediately in the installed package.
@@ -283,7 +282,7 @@ Calculating Center of Mass with NumPy...
 
 ## Dependency Resolution and Conflicts
 
-A robust package manager must handle **Constraint Satisfaction
+A modern package manager must handle **Constraint Satisfaction
 Problems**. You might require Library A, which relies on Library C
 (v1.0), while simultaneously requiring Library B, which relies on
 Library C (v2.0).
@@ -343,7 +342,7 @@ compatible versions (removing the manual version pins).
 uv add pydantic pydantic-settings
 ```
 
-This brings us to a critical distinction in Python packaging:
+Python packaging separates two kinds of dependency specifications:
 
 1.  **Abstract Dependencies (`pyproject.toml`{.verbatim}):** These
     define the **minimum requirements** for the project. For a library

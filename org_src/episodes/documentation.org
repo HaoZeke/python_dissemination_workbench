@@ -172,7 +172,7 @@ dev = ["ruff>=0.1.0", "pytest>=8.0.0"]
 docs = ["sphinx>=8.0", "sphinx-autoapi>=3.0", "shibuya>=2024.0"]
 #+end_src
 
-Now initialise the documentation skeleton:
+Now initialize the documentation skeleton:
 
 #+begin_src bash
 mkdir -p docs/source
@@ -295,9 +295,9 @@ The next episode covers Continuous Integration in detail. For now, the key idea
 is that GitHub Actions can run commands automatically when you push code. The
 pattern for documentation deployment is:
 
-1. *Build:* Check out the code, install the =docs= group, run =sphinx-build=.
-2. *Upload:* Save the built HTML as a workflow artifact.
-3. *Deploy:* On pushes to =main=, publish the artifact to GitHub Pages.
+1. Check out the code, install the =docs= group, and run =sphinx-build=.
+2. Save the built HTML as a workflow artifact.
+3. On pushes to =main=, publish the artifact to GitHub Pages.
 
 #+begin_src yaml filename=".github/workflows/docs.yml"
 name: Documentation
@@ -346,13 +346,13 @@ jobs:
 
 #+begin_callout
 On pull requests the workflow builds the documentation and reports
-success or failure, but does *not* deploy. This ensures broken docs never reach
+success or failure, but does *not* deploy. That gate keeps broken docs off
 the live site, while still catching build errors before merge.
 #+end_callout
 
 ** PR Previews
 
-Catching a broken build is useful, but what about *visual* regressions---a
+Catching a broken build is useful, but what about *visual* regressions: a
 mangled table, a missing image, or a heading that renders wrong? You cannot tell
 from a green checkmark alone.
 
@@ -416,7 +416,7 @@ jobs:
 This uses a =workflow_run= trigger, which means it only fires *after*
 =docs.yml= completes. The two-workflow pattern is a deliberate security measure:
 the build workflow runs with the PR author's (limited) permissions, while the
-comment workflow runs with write access to post on the PR. This prevents a
+comment workflow runs with write access to post on the PR. That split prevents a
 malicious PR from using elevated permissions during the build step.
 
 #+begin_challenge
@@ -444,7 +444,7 @@ Rebuild the docs and inspect the output.
 2. The link points to
    =https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html=.
 
-This works because we configured =intersphinx_mapping= with the NumPy docs URL
+Cross-referencing works because we configured =intersphinx_mapping= with the NumPy docs URL
 in =conf.py=. Sphinx fetches a small inventory file (=objects.inv=) from that
 URL at build time and uses it to resolve cross-references.
 #+end_solution
@@ -453,7 +453,7 @@ URL at build time and uses it to resolve cross-references.
 #+begin_keypoints
 - *Docstrings* are the raw material for documentation. Use the NumPy style (=Parameters=, =Returns=, =Examples=) for scientific code.
 - =Sphinx= with =autoapi= generates a complete API reference by scanning your source code, requiring no manual =.rst= files per module.
-- =intersphinx= enables cross-project links (e.g., to NumPy, Python), making your documentation part of the broader ecosystem.
+- =intersphinx= enables cross-project links (e.g., to NumPy, Python) so your documentation connects with the wider ecosystem.
 - Documentation builds can be automated with GitHub Actions and deployed to GitHub Pages on every push to =main=.
 - *PR Previews* let reviewers see documentation changes visually before merging, catching formatting issues that a green checkmark cannot.
 #+end_keypoints

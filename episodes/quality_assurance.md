@@ -8,7 +8,7 @@ exercises: 10
 -   How do I keep development tools separate from my library
     dependencies?
 -   How can I automatically fix style errors?
--   How do I ensure my code works as expected?
+-   How do I verify my code produces the right results?
 -   What are pre-commit hooks?
 :::
 
@@ -25,7 +25,7 @@ exercises: 10
 We have a `pyproject.toml`{.verbatim} that defines what our package
 needs to **run** (e.g., `numpy`{.verbatim}).
 
-But as developers, we need more tools. We need tools to:
+As developers, however, we need more tools. We need tools to:
 
 1.  **Format** code (so it looks professional).
 2.  **Lint** code (to catch bugs before running).
@@ -188,11 +188,11 @@ divide by `len(data) - 1`{.verbatim} instead of the true mean).
 1.  **Pytest Fails:** It will show exactly where the numbers mismatch
     (`AssertionError`{.verbatim}).
 2.  **Ruff Passes:** Linters check **syntax** and **style**, not
-    **logic**. This is why we need both!
+    **logic**. That split is why we need both.
 :::
 :::
 
-## Automating best practices
+## Automating code checks
 
 ![Flowchart showing git commit triggering ruff checks, which either pass to the repo or fail and require fixes](fig/pre-commit-flow.png){alt="Flowchart showing git commit triggering ruff checks, which either pass to the repo or fail and require fixes"}
 

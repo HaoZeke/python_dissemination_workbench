@@ -215,16 +215,16 @@ PEP 723 is fantastic for installable Python packages [fn:: Most often this means
 packages you can find on [[https://pypi.org/][PyPI]].].
 
 However, for scientific software, we often rely on compiled binaries and
-libraries that are not Python packages—things like =LAMMPS=, =GROMACS=, or *eOn*
+libraries that are not Python packages: things like =LAMMPS=, =GROMACS=, or *eOn*
 [[https://eondocs.org][a server-client tool]] for exploring the potential energy surfaces of atomistic
 systems.
 
 If your script needs to run a C++ binary, =pip= and =uv= cannot help you easily.
-This is where *pixi* comes in.
+*pixi* solves that gap.
 
 [[https://pixi.sh/][~pixi~ is a package manager]] built on the =conda= ecosystem. It can install
 Python packages *and* compiled binaries. We can use a [[https://rgoswami.me/snippets/pixi-shebang-ghcoauth/]["pixibang" script]] to
-effectively replicate the PEP 723 experience, but for the entire system stack.
+replicate the PEP 723 experience for the entire system stack.
 
 ** Example: Running minimizations with eOn and PET-MAD
 
@@ -326,17 +326,17 @@ chmod +x eon_min.py
 ./eon_min.py
 #+end_src
 
-** Unpacking the Shebang
+** Reading the Shebang
 
-The magic happens in this line:
+This line chains the tools:
 =#!/usr/bin/env -S pixi exec --spec eon --spec uv -- uv run=
 
-This is a chain of tools:
-1.  *pixi exec*: Create an environment with =pixi=.
-2.  *--spec eon*: Explicitly request the =eon= package (which contains the binary =eonclient=).
-3.  *--spec uv*: Explicitly request =uv=.
-4.  *-- uv run*: Once the outer environment exists with =eOn= and =uv=, it hands control over to =uv run=.
-5.  *PEP 723*: =uv run= reads the script comments and installs the Python libraries (=ase=, =rgpycrumbs=).
+Each part handles one layer:
+1.  =pixi exec= creates an ephemeral environment with =pixi=.
+2.  =--spec eon= requests the =eon= package (which contains the binary =eonclient=).
+3.  =--spec uv= requests =uv=.
+4.  =-- uv run= hands control to =uv run= once the outer environment with =eOn= and =uv= exists.
+5.  =uv run= reads the PEP 723 script comments and installs the Python libraries (=ase=, =rgpycrumbs=).
 
 This gives us the best of both worlds: ~pixi~ provides the compiled binaries, and ~uv~ handles the fast Python resolution.
 
@@ -467,16 +467,15 @@ So we get the same result, but with more steps...
 
 ** Key Features of the Pixibang
 
-1.  *The Shebang:* =#!/usr/bin/env -S pixi exec --spec eon --spec uv -- uv run=
+1.  The shebang =#!/usr/bin/env -S pixi exec --spec eon --spec uv -- uv run=
     tells the shell to use =pixi= to create the outer environment and hand
     execution to =uv run=.
-2.  *Channels:* By default =pixi= resolves packages from =conda-forge= (which
+2.  By default =pixi= resolves packages from =conda-forge= (which
     hosts =eon=), and extra channels can be added with =--channel= when needed.
-3.  *Binary Access:* Because we listed =eon= in the dependencies, the
-    =eonclient= binary is automatically downloaded and added to the path when
-    the script runs.
+3.  Listing =eon= in the dependencies causes =pixi= to download the
+    =eonclient= binary and add it to the path when the script runs.
 
-This file is now a completely portable scientific workflow. You can email it to a
+This file is now a portable scientific workflow. You can email it to a
 collaborator, and if they have =pixi= installed, they can run your simulation
 without compiling a single line of C++.
 
@@ -490,9 +489,9 @@ You have three scenarios. Which tool (=pip=, =uv=, or =pixi=) fits best?
 3. You are working on a machine where you don't have permission to install Conda, but you can use a virtual environment.
 
 #+begin_solution
-1. *uv (PEP 723):* Perfect for pure Python dependencies like =matplotlib=. It's fast and standard.
-2. *pixi:* Perfect here. =openmm= and =ffmpeg= are complex binary dependencies that are often painful to install via =pip= alone.
-3. *pip/uv:* If you cannot use Conda/Pixi, standard Python tools are your fallback, though you might have to install system libraries manually.
+1. Use =uv= (PEP 723) for pure Python dependencies like =matplotlib=. It is fast and standard.
+2. Use =pixi= here. =openmm= and =ffmpeg= are complex binary dependencies that are often painful to install via =pip= alone.
+3. Fall back to =pip= or =uv= when you cannot use Conda or Pixi, though you might have to install system libraries manually.
 #+end_solution
 #+end_challenge
 
@@ -502,7 +501,7 @@ You have three scenarios. Which tool (=pip=, =uv=, or =pixi=) fits best?
 | *Dependencies* | System + Python           | Pure Python            |
 | *Use Case*     | HPC / Heavy Simulations   | Analysis / Prototyping |
 
-While the Python version seems easier to set up, the eOn C++ client is often more performant, and equally trivial to run with a pixibang.
+While the Python version seems easier to set up, the eOn C++ client is often more performant, and equally simple to run with a pixibang.
 
 #+begin_keypoints
 - *PEP 723* allows inline metadata for Python dependencies.

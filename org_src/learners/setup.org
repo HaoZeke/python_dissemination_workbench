@@ -74,7 +74,7 @@ You should see version numbers printed for both tools. If either command is not
 found, check that the installation directories are on your =PATH= and restart
 your terminal.
 
-Additionally, verify that =git= is available:
+Also verify that =git= is available:
 
 #+begin_src bash
 git --version

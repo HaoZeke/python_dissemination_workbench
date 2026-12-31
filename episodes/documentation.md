@@ -141,7 +141,7 @@ dev = ["ruff>=0.1.0", "pytest>=8.0.0"]
 docs = ["sphinx>=8.0", "sphinx-autoapi>=3.0", "shibuya>=2024.0"]
 ```
 
-Now initialise the documentation skeleton:
+Now initialize the documentation skeleton:
 
 ``` bash
 mkdir -p docs/source
@@ -276,11 +276,11 @@ The next episode covers Continuous Integration in detail. For now, the
 key idea is that GitHub Actions can run commands automatically when you
 push code. The pattern for documentation deployment is:
 
-1.  **Build:** Check out the code, install the `docs`{.verbatim} group,
-    run `sphinx-build`{.verbatim}.
-2.  **Upload:** Save the built HTML as a workflow artifact.
-3.  **Deploy:** On pushes to `main`{.verbatim}, publish the artifact to
-    GitHub Pages.
+1.  Check out the code, install the `docs`{.verbatim} group, and run
+    `sphinx-build`{.verbatim}.
+2.  Save the built HTML as a workflow artifact.
+3.  On pushes to `main`{.verbatim}, publish the artifact to GitHub
+    Pages.
 
 ``` yaml
 name: Documentation
@@ -329,15 +329,14 @@ jobs:
 
 ::: callout
 On pull requests the workflow builds the documentation and reports
-success or failure, but does **not** deploy. This ensures broken docs
-never reach the live site, while still catching build errors before
-merge.
+success or failure, but does **not** deploy. That gate keeps broken docs
+off the live site, while still catching build errors before merge.
 :::
 
 ### PR Previews
 
 Catching a broken build is useful, but what about **visual**
-regressions—a mangled table, a missing image, or a heading that renders
+regressions: a mangled table, a missing image, or a heading that renders
 wrong? You cannot tell from a green checkmark alone.
 
 A **PR preview** solves this: a second workflow waits for the docs build
@@ -381,7 +380,7 @@ This uses a `workflow_run`{.verbatim} trigger, which means it only fires
 **after** `docs.yml`{.verbatim} completes. The two-workflow pattern is a
 deliberate security measure: the build workflow runs with the PR
 author's (limited) permissions, while the comment workflow runs with
-write access to post on the PR. This prevents a malicious PR from using
+write access to post on the PR. That split prevents a malicious PR from using
 elevated permissions during the build step.
 
 ::: challenge
@@ -410,10 +409,11 @@ Rebuild the docs and inspect the output.
 2.  The link points to
     `https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html`{.verbatim}.
 
-This works because we configured `intersphinx_mapping`{.verbatim} with
-the NumPy docs URL in `conf.py`{.verbatim}. Sphinx fetches a small
-inventory file (`objects.inv`{.verbatim}) from that URL at build time
-and uses it to resolve cross-references.
+Cross-referencing works because we configured
+`intersphinx_mapping`{.verbatim} with the NumPy docs URL in
+`conf.py`{.verbatim}. Sphinx fetches a small inventory file
+(`objects.inv`{.verbatim}) from that URL at build time and uses it to
+resolve cross-references.
 :::
 :::
 
@@ -426,7 +426,7 @@ and uses it to resolve cross-references.
     your source code, requiring no manual `.rst`{.verbatim} files per
     module.
 -   `intersphinx`{.verbatim} enables cross-project links (e.g., to
-    NumPy, Python), making your documentation part of the broader
+    NumPy, Python) so your documentation connects with the wider
     ecosystem.
 -   Documentation builds can be automated with GitHub Actions and
     deployed to GitHub Pages on every push to `main`{.verbatim}.

@@ -51,8 +51,7 @@ Bundling
 ## The Computational Kernel in Fortran
 
 We begin with a computational kernel. In physical chemistry, calculating
-the Euclidean distance between atomic coordinates constitutes a
-fundamental operation.
+the Euclidean distance between atomic coordinates is a core operation.
 
 Create `src/chemlib/geometry.f90`{.verbatim}:
 
@@ -76,7 +75,7 @@ subroutine calc_distance(n, r_a, r_b, dist)
 end subroutine calc_distance
 ```
 
-This can be immediately compiled through `f2py`.
+Compile the Fortran file directly with `f2py`.
 
 ``` bash
 cd src/chemlib/
@@ -277,8 +276,8 @@ installation.
 ::: challenge
 ## Challenge: The Site-Packages Hack
 
-Your goal: Make the `tmp` module importable from anywhere in your system
-(within the current environment), not just the source folder.
+Your goal: Make the `tmp` module importable from any directory within
+the current environment.
 
 Locate the active `site-packages` directory for your current
 environment.
@@ -318,8 +317,8 @@ operate. If you examine their installed folders, you will find large
 compiled shared objects.
 
 The Python files (`__init__.py`{.verbatim}) serve mostly as wrappers to
-load these binary blobs. For example, a robust package might look like
-this:
+load these binary blobs. For example, a defensive package wrapper might
+look like this:
 
 ``` python
 try:
@@ -350,8 +349,8 @@ To distribute this code, we cannot ask every user to install a Fortran
 compiler and run `f2py`. Instead, we use `cibuildwheel` to distribute
 binaries to end users.
 
-A "Wheel" (`.whl`) functions as a ZIP archive containing the artifacts
-we just manually moved. To support the community, we must generate
+A "Wheel" (`.whl`) is a ZIP archive containing the artifacts we just
+manually moved. To support users across platforms, we must generate
 wheels for every combination of:
 
 -   Operating System (Windows, macOS, Linux)
@@ -394,9 +393,9 @@ they are using a Wheel.
 
 On Linux, binary compatibility presents a challenge due to varying
 system libraries (glibc). `cibuildwheel` addresses this by executing the
-build inside a specialized Docker container (Manylinux). This ensures
-the compiled `.so` file links against an older version of glibc,
-guaranteeing functionality on the majority of Linux distributions.
+build inside a specialized Docker container (Manylinux). Building in
+Manylinux links the compiled `.so` file against an older version of
+glibc so the wheel runs across common Linux distributions.
 
 ::: challenge
 ## Challenge: Inspecting an Artifact
@@ -406,16 +405,16 @@ guaranteeing functionality on the majority of Linux distributions.
 3.  Treat this file as a ZIP archive (which it represents). Unzip it.
 4.  Locate the `.so` (or `.pyd`) file inside.
 
-**Reflection:** This binary file constitutes the actual product consumed
-by users. The Fortran source code effectively disappears, becoming baked
+**Reflection:** This binary file is the artifact users install and
+import. The Fortran source code effectively disappears, becoming baked
 into the machine code of this shared object.
 :::
 
 ::: keypoints
--   **Shared Objects:** Scientific Python packages function primarily as
-    delivery mechanisms for compiled binaries (`.so` files).
--   **Installation**: "Installing" a package physically amounts to
-    copying these binaries into site-packages.
--   **Cibuildwheel:** Automates the creation of binary wheels for all
-    platforms, removing the need for users to possess compilers.
+-   Scientific Python packages often deliver compiled binaries (`.so`
+    files) wrapped by thin Python modules.
+-   Installing a compiled package copies those binaries into
+    `site-packages`{.verbatim}.
+-   `cibuildwheel`{.verbatim} automates binary wheel builds across
+    platforms so end users need no compiler.
 :::

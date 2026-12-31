@@ -10,12 +10,12 @@ title: "Reference"
 
 * Glossary
 
-- Abstract Dependency :: A dependency declaration with loose version constraints (e.g., =numpy>=1.20=) as found in =pyproject.toml=, maximizing compatibility with other packages.
+- Abstract Dependency :: A dependency declaration with loose version constraints (e.g., =numpy>=1.20=) as found in =pyproject.toml= to maximize compatibility with other packages.
 - Artifact :: A file produced by the build process, typically a source distribution (=.tar.gz=) or a wheel (=.whl=).
 - Build Backend :: The tool that converts source code into installable artifacts (e.g., =hatchling=, =meson-python=, =setuptools=, =uv_build=).
 - Build Frontend :: The tool that invokes the build backend (e.g., =uv build=, =pip wheel=, =python -m build=).
 - cibuildwheel :: A tool that builds binary wheels for multiple platforms using CI services such as GitHub Actions.
-- Concrete Dependency :: An exact, pinned version of a package (e.g., =numpy==2.1.0=) as recorded in a lockfile, ensuring reproducibility.
+- Concrete Dependency :: An exact, pinned version of a package (e.g., =numpy==2.1.0=) recorded in a lockfile for reproducibility.
 - =conda-forge= :: A community-maintained channel of =conda= packages providing both Python libraries and system-level binaries.
 - Constraint Satisfaction :: The process a package manager uses to find a set of dependency versions that simultaneously satisfy all requirements without conflicts.
 - Continuous Integration (CI) :: The practice of automatically running tests and checks on every code push, typically using a service like GitHub Actions.
@@ -25,14 +25,14 @@ title: "Reference"
 - GitHub Actions :: A CI/CD platform integrated into GitHub that runs workflows defined in YAML files on push, pull request, or other events.
 - Inline Script Metadata :: A PEP 723 feature that embeds dependency declarations directly in a Python script using a special comment block (=# /// script=).
 - Lockfile :: A file (e.g., =uv.lock=) that pins the exact versions of all direct and transitive dependencies for reproducibility.
-- Manylinux :: A standard that defines a minimal set of Linux system libraries a binary wheel may depend on, ensuring broad compatibility across distributions.
+- Manylinux :: A standard that defines a minimal set of Linux system libraries a binary wheel may depend on for broad compatibility across distributions.
 - Matrix Strategy :: A CI configuration that runs the same job across multiple combinations of parameters (e.g., Python versions and operating systems).
 - Meson :: A build system used for compiling C, C++, and Fortran code into shared libraries. Used by NumPy and SciPy.
-- =meson-python= :: A PEP 517 build backend that integrates the Meson build system with Python packaging, enabling compiled extensions in wheels.
+- =meson-python= :: A PEP 517 build backend that integrates the Meson build system with Python packaging to build compiled extensions in wheels.
 - Module :: A single =.py= file that can be imported.
 - News Fragment :: A small text file (e.g., =news/42.feature=) used by =towncrier= to record a single changelog entry, avoiding merge conflicts.
 - OIDC (Trusted Publishing) :: An authentication method allowing GitHub Actions to publish to PyPI without storing API tokens, using OpenID Connect identity verification.
-- Package :: A directory containing an =__init__.py= file (and usually other modules), making it importable as a unit.
+- Package :: A directory containing an =__init__.py= file (and usually other modules) so Python can import it as a unit.
 - PEP :: Python Enhancement Proposal. A design document that describes a new feature or standard for Python. Key PEPs in this lesson: 518, 517, 621, 668, 723, 735, 751.
 - =pixi= :: A cross-platform package manager for managing system dependencies and task automation via =conda-forge=.
 - Pixibang :: A shebang line (=#!/usr/bin/env -S pixi exec ... -- uv run=) that chains =pixi= and =uv= to provide both system binaries and Python packages for a single script.
@@ -40,7 +40,7 @@ title: "Reference"
 - Pre-commit Hook :: A git hook that runs automated checks (linting, formatting) before a commit is finalized, preventing bad code from entering the repository.
 - =pyproject.toml= :: The standard configuration file for Python projects (PEP 621), replacing =setup.py= and =setup.cfg=.
 - PyPI :: The Python Package Index, the default repository for Python packages.
-- =pytest= :: A testing framework for Python that discovers and runs test functions, providing detailed failure reports.
+- =pytest= :: A testing framework for Python that discovers and runs test functions and reports detailed failures.
 - =ruff= :: An extremely fast Python linter and formatter written in Rust, replacing =flake8=, =black=, and =isort=.
 - Shadowing :: When a local file has the same name as a standard library module (e.g., =math.py=), causing Python to import the local file instead.
 - Shared Object :: A compiled binary (=.so= on Linux, =.dylib= on macOS, =.dll= on Windows) that Python can load as an extension module.
