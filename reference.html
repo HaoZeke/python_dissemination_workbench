@@ -19,15 +19,7 @@
             load: ['a11y/assistive-mml', '[tex]/noerrors']
         }
     };
-    </script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><!-- Responsive Favicon for The Carpentries --><link rel="apple-touch-icon" sizes="180x180" href="favicons/incubator/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicons/incubator/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicons/incubator/favicon-16x16.png"><link rel="manifest" href="favicons/incubator/site.webmanifest"><link rel="mask-icon" href="favicons/incubator/safari-pinned-tab.svg" color="#5bbad5"><meta name="msapplication-TileColor" content="#da532c"><meta name="theme-color" media="(prefers-color-scheme: light)" content="white"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="black"><!-- lesson preview --><link rel="canonical" href="https://pydissem.rgoswami.me/reference.html">
-<meta name="description" content="Turn a Python script into a package, test it, build the documentation and publish a release in eight practical lessons.">
-<meta property="og:title" content="Python Dissemination: Reference">
-<meta property="og:description" content="Turn a Python script into a package, test it, build the documentation and publish a release in eight practical lessons.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://pydissem.rgoswami.me/reference.html">
-<meta property="og:image" content="https://pydissem.rgoswami.me/assets/preview.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://pydissem.rgoswami.me/assets/preview.png"><!-- end lesson preview --></head><body>
+    </script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><!-- Responsive Favicon for The Carpentries --><link rel="apple-touch-icon" sizes="180x180" href="favicons/incubator/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicons/incubator/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicons/incubator/favicon-16x16.png"><link rel="manifest" href="favicons/incubator/site.webmanifest"><link rel="mask-icon" href="favicons/incubator/safari-pinned-tab.svg" color="#5bbad5"><meta name="msapplication-TileColor" content="#da532c"><meta name="theme-color" media="(prefers-color-scheme: light)" content="white"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="black"></head><body>
     <header id="top" class="navbar navbar-expand-md top-nav incubator"><svg xmlns="http://www.w3.org/2000/svg" class="d-none"><symbol id="check2" viewbox="0 0 16 16"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"></path></symbol><symbol id="circle-half" viewbox="0 0 16 16"><path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"></path></symbol><symbol id="moon-stars-fill" viewbox="0 0 16 16"><path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"></path><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"></path></symbol><symbol id="sun-fill" viewbox="0 0 16 16"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"></path></symbol></svg><a class="visually-hidden-focusable skip-link" href="#main-content">Skip to main content</a>
   <div class="container-fluid top-nav-container">
     <div class="col-md-8">
@@ -349,7 +341,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Reference</h1>
-        <p>Last updated on 2026-12-21 |
+        <p>Last updated on 2026-12-31 |
 
         <a href="https://github.com/HaoZeke/python_dissemination_workbench/edit/main/learners/reference.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -362,357 +354,276 @@
         
 
 <section><h2 class="section-heading" id="glossary">Glossary<a class="anchor" aria-label="anchor" href="#glossary"></a></h2>
-<hr class="half-width"><dl><dt>Abstract Dependency</dt>
-<dd>
-A dependency declaration with loose version constraints (e.g., <code class="verbatim">numpy&gt;=1.20</code>) as found in <code class="verbatim">pyproject.toml</code>, maximizing compatibility with
-other packages.
-</dd>
-<dt>Artifact</dt>
-<dd>
-A file produced by the build process, typically a source distribution
-(<code class="verbatim">.tar.gz</code>) or a wheel (<code class="verbatim">.whl</code>).
-</dd>
-<dt>Build Backend</dt>
-<dd>
-The tool that converts source code into installable artifacts (e.g.,
-<code class="verbatim">hatchling</code>, <code class="verbatim">meson-python</code>, <code class="verbatim">setuptools</code>, <code class="verbatim">uv_build</code>).
-</dd>
-<dt>Build Frontend</dt>
-<dd>
-The tool that invokes the build backend (e.g., <code class="verbatim">uv build</code>, <code class="verbatim">pip wheel</code>, <code class="verbatim">python -m build</code>).
-</dd>
-<dt>cibuildwheel</dt>
-<dd>
-A tool that builds binary wheels for multiple platforms using CI
-services such as GitHub Actions.
-</dd>
-<dt>Concrete Dependency</dt>
-<dd>
-An exact, pinned version of a package (e.g., <code class="verbatim">numpy==2.1.0</code>) as recorded in a lockfile,
-ensuring reproducibility.
-</dd>
-<dt><code class="verbatim">conda-forge</code></dt>
-<dd>
-A community-maintained channel of <code class="verbatim">conda</code>
-packages providing both Python libraries and system-level binaries.
-</dd>
-<dt>Constraint Satisfaction</dt>
-<dd>
-The process a package manager uses to find a set of dependency versions
-that simultaneously satisfy all requirements without conflicts.
-</dd>
-<dt>Continuous Integration (CI)</dt>
-<dd>
-The practice of automatically running tests and checks on every code
-push, typically using a service like GitHub Actions.
-</dd>
-<dt>Dependency Group</dt>
-<dd>
-A named set of dependencies in <code class="verbatim">pyproject.toml</code> (e.g., <code class="verbatim">dev</code>, <code class="verbatim">docs</code>) that
-can be installed selectively. Defined by PEP 735.
-</dd>
-<dt>Editable Install</dt>
-<dd>
-An installation mode (<code class="verbatim">uv pip install -e .</code>)
-where changes to source code are immediately reflected without
-reinstalling.
-</dd>
-<dt>F2PY</dt>
-<dd>
-A tool (part of NumPy) that generates Python bindings for Fortran
-subroutines, producing C wrapper code and shared objects.
-</dd>
-<dt>GitHub Actions</dt>
-<dd>
-A CI/CD platform integrated into GitHub that runs workflows defined in
-YAML files on push, pull request, or other events.
-</dd>
-<dt>Inline Script Metadata</dt>
-<dd>
-A PEP 723 feature that embeds dependency declarations directly in a
-Python script using a special comment block (<code class="verbatim"># /// script</code>).
-</dd>
-<dt>Lockfile</dt>
-<dd>
-A file (e.g., <code class="verbatim">uv.lock</code>) that pins the exact
-versions of all direct and transitive dependencies for reproducibility.
-</dd>
-<dt>Manylinux</dt>
-<dd>
-A standard that defines a minimal set of Linux system libraries a binary
-wheel may depend on, ensuring broad compatibility across distributions.
-</dd>
-<dt>Matrix Strategy</dt>
-<dd>
-A CI configuration that runs the same job across multiple combinations
-of parameters (e.g., Python versions and operating systems).
-</dd>
-<dt>Meson</dt>
-<dd>
-A build system used for compiling C, C++, and Fortran code into shared
-libraries. Used by NumPy and SciPy.
-</dd>
-<dt><code class="verbatim">meson-python</code></dt>
-<dd>
-A PEP 517 build backend that integrates the Meson build system with
-Python packaging, enabling compiled extensions in wheels.
-</dd>
-<dt>Module</dt>
-<dd>
-A single <code class="verbatim">.py</code> file that can be imported.
-</dd>
-<dt>News Fragment</dt>
-<dd>
-A small text file (e.g., <code class="verbatim">news/42.feature</code>)
-used by <code class="verbatim">towncrier</code> to record a single
-changelog entry, avoiding merge conflicts.
-</dd>
-<dt>OIDC (Trusted Publishing)</dt>
-<dd>
-An authentication method allowing GitHub Actions to publish to PyPI
-without storing API tokens, using OpenID Connect identity verification.
-</dd>
-<dt>Package</dt>
-<dd>
-A directory containing an <code class="verbatim">__init__.py</code> file
-(and usually other modules), making it importable as a unit.
-</dd>
-<dt>PEP</dt>
-<dd>
-Python Enhancement Proposal. A design document that describes a new
-feature or standard for Python. Key PEPs in this lesson: 518, 517, 621,
-668, 723, 735, 751.
-</dd>
-<dt><code class="verbatim">pixi</code></dt>
-<dd>
-A cross-platform package manager for managing system dependencies and
-task automation via <code class="verbatim">conda-forge</code>.
-</dd>
-<dt>Pixibang</dt>
-<dd>
-A shebang line (<code class="verbatim">#!/usr/bin/env -S pixi exec ... -- uv run</code>) that
+<hr class="half-width"><table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>Term</th>
+<th>Definition</th>
+</tr></thead><tbody><tr><td>Abstract Dependency</td>
+<td>A dependency declaration with loose version constraints (e.g., <code class="verbatim">numpy&gt;=1.20</code>) as found in <code class="verbatim">pyproject.toml</code> to maximize compatibility with
+other packages.</td>
+</tr><tr><td>Artifact</td>
+<td>A file produced by the build process, typically a source
+distribution (<code class="verbatim">.tar.gz</code>) or a wheel (<code class="verbatim">.whl</code>).</td>
+</tr><tr><td>Build Backend</td>
+<td>The tool that converts source code into installable artifacts (e.g.,
+<code class="verbatim">hatchling</code>, <code class="verbatim">meson-python</code>, <code class="verbatim">setuptools</code>, <code class="verbatim">uv_build</code>).</td>
+</tr><tr><td>Build Frontend</td>
+<td>The tool that invokes the build backend (e.g., <code class="verbatim">uv build</code>, <code class="verbatim">pip wheel</code>, <code class="verbatim">python -m build</code>).</td>
+</tr><tr><td>cibuildwheel</td>
+<td>A tool that builds binary wheels for multiple platforms using CI
+services such as GitHub Actions.</td>
+</tr><tr><td><code class="verbatim">conda-forge</code></td>
+<td>A community-maintained channel of <code class="verbatim">conda</code> packages providing both Python libraries
+and system-level binaries.</td>
+</tr><tr><td>Constraint Satisfaction</td>
+<td>The process a package manager uses to find a set of dependency
+versions that simultaneously satisfy all requirements without
+conflicts.</td>
+</tr><tr><td>Continuous Integration (CI)</td>
+<td>The practice of automatically running tests and checks on every code
+push, typically using a service like GitHub Actions.</td>
+</tr><tr><td>Dependency Group</td>
+<td>A named set of dependencies in <code class="verbatim">pyproject.toml</code> (e.g., <code class="verbatim">dev</code>, <code class="verbatim">docs</code>) that
+can be installed selectively. Defined by Python Enhancement Proposal
+(PEP) 735.</td>
+</tr><tr><td>Editable Install</td>
+<td>An installation mode (<code class="verbatim">uv pip install -e .</code>) where changes to source
+code are immediately reflected without reinstalling.</td>
+</tr><tr><td>Exact (Pinned) Dependency</td>
+<td>An exact, pinned version of a package (e.g., <code class="verbatim">numpy==2.1.0</code>) recorded in a lockfile for
+reproducibility.</td>
+</tr><tr><td>F2PY</td>
+<td>A tool (part of NumPy) that generates Python bindings for Fortran
+subroutines, producing C wrapper code and shared objects.</td>
+</tr><tr><td>GitHub Actions</td>
+<td>A CI/CD platform integrated into GitHub that runs workflows defined
+in YAML files on push, pull request, or other events.</td>
+</tr><tr><td>Inline Script Metadata</td>
+<td>A PEP 723 feature that embeds dependency declarations directly in a
+Python script using a special comment block (<code class="verbatim"># /// script</code>).</td>
+</tr><tr><td>Lockfile</td>
+<td>A file (e.g., <code class="verbatim">uv.lock</code>) that pins the
+exact versions of all direct and transitive dependencies for
+reproducibility.</td>
+</tr><tr><td>Manylinux</td>
+<td>A standard that defines a minimal set of Linux system libraries a
+binary wheel may depend on for broad compatibility across
+distributions.</td>
+</tr><tr><td>Matrix Strategy</td>
+<td>A CI configuration that runs the same job across multiple
+combinations of parameters (e.g., Python versions and operating
+systems).</td>
+</tr><tr><td>Meson</td>
+<td>A build system used for compiling C, C++, and Fortran code into
+shared libraries. Used by NumPy and SciPy.</td>
+</tr><tr><td><code class="verbatim">meson-python</code></td>
+<td>A PEP 517 build backend that integrates the Meson build system with
+Python packaging to build compiled extensions in wheels.</td>
+</tr><tr><td>Module</td>
+<td>A single <code class="verbatim">.py</code> file that can be
+imported.</td>
+</tr><tr><td>News Fragment</td>
+<td>A small text file (e.g., <code class="verbatim">news/42.feature</code>) used by <code class="verbatim">towncrier</code> to record a single changelog entry,
+avoiding merge conflicts.</td>
+</tr><tr><td>OpenID Connect (OIDC) Trusted Publishing</td>
+<td>An authentication method allowing GitHub Actions to publish to PyPI
+without storing API tokens, using OpenID Connect identity
+verification.</td>
+</tr><tr><td>Package</td>
+<td>A directory containing an <code class="verbatim">__init__.py</code>
+file (and additional modules) so Python can import it as a unit.</td>
+</tr><tr><td>PEP</td>
+<td>Python Enhancement Proposal. A design document that describes a new
+feature or standard for Python. Key proposals in this lesson: PEP 518,
+517, 621, 668, 723, 735, and 751.</td>
+</tr><tr><td><code class="verbatim">pixi</code></td>
+<td>A cross-platform package manager for managing system dependencies
+and task automation via <code class="verbatim">conda-forge</code>.</td>
+</tr><tr><td>Pixibang</td>
+<td>A shebang line (<code class="verbatim">#!/usr/bin/env -S pixi exec ... -- uv run</code>) that
 chains <code class="verbatim">pixi</code> and <code class="verbatim">uv</code> to provide both system binaries and Python
-packages for a single script.
-</dd>
-<dt><code class="verbatim">prek</code></dt>
-<dd>
-A Rust rewrite of the <code class="verbatim">pre-commit</code> tool for
-running git hooks that enforce code quality checks before commits.
-</dd>
-<dt>Pre-commit Hook</dt>
-<dd>
-A git hook that runs automated checks (linting, formatting) before a
-commit is finalized, preventing bad code from entering the repository.
-</dd>
-<dt><code class="verbatim">pyproject.toml</code></dt>
-<dd>
-The standard configuration file for Python projects (PEP 621), replacing
-<code class="verbatim">setup.py</code> and <code class="verbatim">setup.cfg</code>.
-</dd>
-<dt>PyPI</dt>
-<dd>
-The Python Package Index, the default repository for Python packages.
-</dd>
-<dt><code class="verbatim">pytest</code></dt>
-<dd>
-A testing framework for Python that discovers and runs test functions,
-providing detailed failure reports.
-</dd>
-<dt><code class="verbatim">ruff</code></dt>
-<dd>
-An extremely fast Python linter and formatter written in Rust, replacing
-<code class="verbatim">flake8</code>, <code class="verbatim">black</code>, and <code class="verbatim">isort</code>.
-</dd>
-<dt>Shadowing</dt>
-<dd>
-When a local file has the same name as a standard library module (e.g.,
-<code class="verbatim">math.py</code>), causing Python to import the
-local file instead.
-</dd>
-<dt>Shared Object</dt>
-<dd>
-A compiled binary (<code class="verbatim">.so</code> on Linux, <code class="verbatim">.dylib</code> on macOS, <code class="verbatim">.dll</code> on Windows) that Python can load as an
-extension module.
-</dd>
-<dt>Shebang</dt>
-<dd>
-The first line of a script (starting with <code class="verbatim">#!</code>) that tells the operating system which
-interpreter to use to execute the file.
-</dd>
-<dt>Source Distribution (sdist)</dt>
-<dd>
-A compressed archive of the source code (<code class="verbatim">.tar.gz</code>) that requires a build step before
-installation.
-</dd>
-<dt>Sphinx</dt>
-<dd>
-The standard documentation generator for Python projects, converting
-reStructuredText or Markdown into HTML, PDF, or other formats.
-</dd>
-<dt>
-<code class="verbatim">src</code> Layout</dt>
-<dd>
-A project structure where the package source lives under a <code class="verbatim">src/</code> directory, preventing accidental imports
-from the project root.
-</dd>
-<dt><code class="verbatim">sys.path</code></dt>
-<dd>
-The list of directories Python searches when resolving <code class="verbatim">import</code> statements.
-</dd>
-<dt>Test PyPI</dt>
-<dd>
-A separate instance of PyPI (<code class="verbatim">test.pypi.org</code>) used for testing package uploads
-without affecting the production index.
-</dd>
-<dt><code class="verbatim">towncrier</code></dt>
-<dd>
-A tool for managing changelogs using per-change fragment files to avoid
-merge conflicts.
-</dd>
-<dt>Transitive Dependency</dt>
-<dd>
-A package that is not directly required by your project but is pulled in
-as a dependency of one of your direct dependencies.
-</dd>
-<dt><code class="verbatim">uv</code></dt>
-<dd>
-A fast Python package installer and project manager from Astral, written
-in Rust.
-</dd>
-<dt><code class="verbatim">uvx</code></dt>
-<dd>
-A tool runner from <code class="verbatim">uv</code> that fetches and
+packages for a single script.</td>
+</tr><tr><td><code class="verbatim">prek</code></td>
+<td>A Rust rewrite of the <code class="verbatim">pre-commit</code> tool
+for running git hooks that enforce code quality checks before
+commits.</td>
+</tr><tr><td>Pre-commit Hook</td>
+<td>A git hook that runs automated checks (linting, formatting) before a
+commit is finalized, preventing bad code from entering the
+repository.</td>
+</tr><tr><td><code class="verbatim">pyproject.toml</code></td>
+<td>The standard configuration file for Python projects (PEP 621),
+replacing <code class="verbatim">setup.py</code> and <code class="verbatim">setup.cfg</code>.</td>
+</tr><tr><td>PyPI</td>
+<td>The Python Package Index, the default repository for Python
+packages.</td>
+</tr><tr><td><code class="verbatim">pytest</code></td>
+<td>A testing framework for Python that discovers and runs test
+functions and reports detailed failures.</td>
+</tr><tr><td><code class="verbatim">ruff</code></td>
+<td>A fast Python linter and formatter written in Rust, replacing <code class="verbatim">flake8</code>, <code class="verbatim">black</code>, and
+<code class="verbatim">isort</code>.</td>
+</tr><tr><td>Shadowing</td>
+<td>When a local file has the same name as a standard library module
+(e.g., <code class="verbatim">math.py</code>), causing Python to import
+the local file instead.</td>
+</tr><tr><td>Shared Object</td>
+<td>A compiled binary (<code class="verbatim">.so</code> on Linux, <code class="verbatim">.dylib</code> on macOS, <code class="verbatim">.dll</code> on Windows) that Python can load as an
+extension module.</td>
+</tr><tr><td>Shebang</td>
+<td>The first line of a script (starting with <code class="verbatim">#!</code>) that tells the operating system which
+interpreter to use to execute the file.</td>
+</tr><tr><td>Source Distribution (sdist)</td>
+<td>A compressed archive of the source code (<code class="verbatim">.tar.gz</code>) that requires a build step before
+installation.</td>
+</tr><tr><td>Sphinx</td>
+<td>The standard documentation generator for Python projects, converting
+reStructuredText or Markdown into HTML, PDF, or other formats.</td>
+</tr><tr><td>
+<code class="verbatim">src</code> Layout</td>
+<td>A project structure where the package source lives under a <code class="verbatim">src/</code> directory, preventing accidental imports
+from the project root.</td>
+</tr><tr><td><code class="verbatim">sys.path</code></td>
+<td>The list of directories Python searches when resolving <code class="verbatim">import</code> statements.</td>
+</tr><tr><td>Test PyPI</td>
+<td>A separate instance of PyPI (<code class="verbatim">test.pypi.org</code>) used for testing package uploads
+without affecting the production index.</td>
+</tr><tr><td><code class="verbatim">towncrier</code></td>
+<td>A tool for managing changelogs using per-change fragment files to
+avoid merge conflicts.</td>
+</tr><tr><td>Transitive Dependency</td>
+<td>A package that is not directly required by your project but is
+pulled in as a dependency of one of your direct dependencies.</td>
+</tr><tr><td><code class="verbatim">uv</code></td>
+<td>A fast Python package installer and project manager from Astral,
+written in Rust.</td>
+</tr><tr><td><code class="verbatim">uvx</code></td>
+<td>A tool runner from <code class="verbatim">uv</code> that fetches and
 executes a command-line tool in an ephemeral environment without
-permanent installation.
-</dd>
-<dt>Virtual Environment</dt>
-<dd>
-An isolated Python environment with its own <code class="verbatim">site-packages</code> directory, preventing dependency
-conflicts between projects.
-</dd>
-<dt>Wheel</dt>
-<dd>
-A binary distribution format (<code class="verbatim">.whl</code>) that
-can be installed without a build step. It is essentially a ZIP archive
-with a standardized layout.
-</dd>
-</dl></section><section><h2 class="section-heading" id="key-commands">Key Commands<a class="anchor" aria-label="anchor" href="#key-commands"></a></h2>
+permanent installation.</td>
+</tr><tr><td>Virtual Environment</td>
+<td>An isolated Python environment with its own <code class="verbatim">site-packages</code> directory, preventing dependency
+conflicts between projects.</td>
+</tr><tr><td>Wheel</td>
+<td>A binary distribution format (<code class="verbatim">.whl</code>)
+that can be installed without a build step. It is essentially a ZIP
+archive with a standardized layout.</td>
+</tr></tbody></table></section><section><h2 class="section-heading" id="key-commands">Key commands<a class="anchor" aria-label="anchor" href="#key-commands"></a></h2>
 <hr class="half-width"><div class="section level3">
-<h3 id="uv-commands">
-<code class="verbatim">uv</code> Commands<a class="anchor" aria-label="anchor" href="#uv-commands"></a></h3>
-<table class="table"><thead><tr><th align="left">Command</th>
-<th align="left">Description</th>
-</tr></thead><tbody><tr><td align="left"><code class="verbatim">uv init --lib</code></td>
-<td align="left">Create a new library project with <code class="verbatim">src</code> layout</td>
-</tr><tr><td align="left"><code class="verbatim">uv add &lt;package&gt;</code></td>
-<td align="left">Add a runtime dependency</td>
-</tr><tr><td align="left"><code class="verbatim">uv add --dev &lt;package&gt;</code></td>
-<td align="left">Add a development dependency</td>
-</tr><tr><td align="left"><code class="verbatim">uv add --group docs &lt;pkg&gt;</code></td>
-<td align="left">Add a dependency to a named group</td>
-</tr><tr><td align="left"><code class="verbatim">uv sync --dev</code></td>
-<td align="left">Install all dependencies including dev</td>
-</tr><tr><td align="left"><code class="verbatim">uv run &lt;command&gt;</code></td>
-<td align="left">Run a command in the project environment</td>
-</tr><tr><td align="left"><code class="verbatim">uv build</code></td>
-<td align="left">Build sdist and wheel into <code class="verbatim">dist/</code>
+<h3 id="commands-for-uv">Commands for <code class="verbatim">uv</code>
+<a class="anchor" aria-label="anchor" href="#commands-for-uv"></a></h3>
+<table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>Command</th>
+<th>Description</th>
+</tr></thead><tbody><tr><td><code class="verbatim">uv init --lib</code></td>
+<td>Create a new library project with <code class="verbatim">src</code>
+layout</td>
+</tr><tr><td><code class="verbatim">uv add &lt;package&gt;</code></td>
+<td>Add a runtime dependency</td>
+</tr><tr><td><code class="verbatim">uv add --dev &lt;package&gt;</code></td>
+<td>Add a development dependency</td>
+</tr><tr><td><code class="verbatim">uv add --group docs &lt;pkg&gt;</code></td>
+<td>Add a dependency to a named group</td>
+</tr><tr><td><code class="verbatim">uv sync --dev</code></td>
+<td>Install all dependencies including dev</td>
+</tr><tr><td><code class="verbatim">uv run &lt;command&gt;</code></td>
+<td>Run a command in the project environment</td>
+</tr><tr><td><code class="verbatim">uv build</code></td>
+<td>Build sdist and wheel into <code class="verbatim">dist/</code>
 </td>
-</tr><tr><td align="left"><code class="verbatim">uv pip install -e .</code></td>
-<td align="left">Install the project in editable mode</td>
-</tr><tr><td align="left"><code class="verbatim">uv python install 3.12</code></td>
-<td align="left">Install a specific Python version</td>
-</tr><tr><td align="left"><code class="verbatim">uvx twine upload dist/*</code></td>
-<td align="left">Upload artifacts to PyPI</td>
-</tr><tr><td align="left"><code class="verbatim">uvx &lt;tool&gt;</code></td>
-<td align="left">Run a tool in an ephemeral environment</td>
+</tr><tr><td><code class="verbatim">uv pip install -e .</code></td>
+<td>Install the project in editable mode</td>
+</tr><tr><td><code class="verbatim">uv python install 3.12</code></td>
+<td>Install a specific Python version</td>
+</tr><tr><td><code class="verbatim">uvx twine upload dist/*</code></td>
+<td>Upload artifacts to PyPI</td>
+</tr><tr><td><code class="verbatim">uvx &lt;tool&gt;</code></td>
+<td>Run a tool in an ephemeral environment</td>
 </tr></tbody></table></div>
 <div class="section level3">
-<h3 id="pixi-commands">
-<code class="verbatim">pixi</code> Commands<a class="anchor" aria-label="anchor" href="#pixi-commands"></a></h3>
-<table class="table"><thead><tr><th align="left">Command</th>
-<th align="left">Description</th>
-</tr></thead><tbody><tr><td align="left"><code class="verbatim">pixi init</code></td>
-<td align="left">Initialize a new pixi project</td>
-</tr><tr><td align="left"><code class="verbatim">pixi add &lt;package&gt;</code></td>
-<td align="left">Add a conda dependency</td>
-</tr><tr><td align="left"><code class="verbatim">pixi run &lt;task&gt;</code></td>
-<td align="left">Run a defined task</td>
-</tr><tr><td align="left"><code class="verbatim">pixi exec --spec &lt;pkg&gt; -- &lt;cmd&gt;</code></td>
-<td align="left">Run a command with a package available</td>
+<h3 id="commands-for-pixi">Commands for <code class="verbatim">pixi</code>
+<a class="anchor" aria-label="anchor" href="#commands-for-pixi"></a></h3>
+<table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>Command</th>
+<th>Description</th>
+</tr></thead><tbody><tr><td><code class="verbatim">pixi init</code></td>
+<td>Initialize a new pixi project</td>
+</tr><tr><td><code class="verbatim">pixi add &lt;package&gt;</code></td>
+<td>Add a conda dependency</td>
+</tr><tr><td><code class="verbatim">pixi run &lt;task&gt;</code></td>
+<td>Run a defined task</td>
+</tr><tr><td><code class="verbatim">pixi exec --spec &lt;pkg&gt; -- &lt;cmd&gt;</code></td>
+<td>Run a command with a package available</td>
 </tr></tbody></table></div>
 <div class="section level3">
-<h3 id="ruff-commands">
-<code class="verbatim">ruff</code> Commands<a class="anchor" aria-label="anchor" href="#ruff-commands"></a></h3>
-<table class="table"><thead><tr><th align="left">Command</th>
-<th align="left">Description</th>
-</tr></thead><tbody><tr><td align="left"><code class="verbatim">ruff check .</code></td>
-<td align="left">Lint the current directory</td>
-</tr><tr><td align="left"><code class="verbatim">ruff check --fix .</code></td>
-<td align="left">Lint and auto-fix issues</td>
-</tr><tr><td align="left"><code class="verbatim">ruff format .</code></td>
-<td align="left">Format code according to style rules</td>
-</tr><tr><td align="left"><code class="verbatim">ruff format --check .</code></td>
-<td align="left">Check formatting without modifying files</td>
+<h3 id="commands-for-ruff">Commands for <code class="verbatim">ruff</code>
+<a class="anchor" aria-label="anchor" href="#commands-for-ruff"></a></h3>
+<table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>Command</th>
+<th>Description</th>
+</tr></thead><tbody><tr><td><code class="verbatim">ruff check .</code></td>
+<td>Lint the current directory</td>
+</tr><tr><td><code class="verbatim">ruff check --fix .</code></td>
+<td>Lint and auto-fix issues</td>
+</tr><tr><td><code class="verbatim">ruff format .</code></td>
+<td>Format code according to style rules</td>
+</tr><tr><td><code class="verbatim">ruff format --check .</code></td>
+<td>Check formatting without modifying files</td>
 </tr></tbody></table></div>
 <div class="section level3">
-<h3 id="pytest-commands">
-<code class="verbatim">pytest</code> Commands<a class="anchor" aria-label="anchor" href="#pytest-commands"></a></h3>
-<table class="table"><thead><tr><th align="left">Command</th>
-<th align="left">Description</th>
-</tr></thead><tbody><tr><td align="left"><code class="verbatim">pytest</code></td>
-<td align="left">Run all tests in the <code class="verbatim">tests/</code> directory</td>
-</tr><tr><td align="left"><code class="verbatim">pytest --cov=src</code></td>
-<td align="left">Run tests with code coverage reporting</td>
-</tr><tr><td align="left"><code class="verbatim">pytest -v</code></td>
-<td align="left">Run tests with verbose output</td>
-</tr><tr><td align="left"><code class="verbatim">pytest tests/test_file.py</code></td>
-<td align="left">Run tests from a specific file</td>
+<h3 id="commands-for-pytest">Commands for <code class="verbatim">pytest</code>
+<a class="anchor" aria-label="anchor" href="#commands-for-pytest"></a></h3>
+<table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>Command</th>
+<th>Description</th>
+</tr></thead><tbody><tr><td><code class="verbatim">pytest</code></td>
+<td>Run all tests in the <code class="verbatim">tests/</code>
+directory</td>
+</tr><tr><td><code class="verbatim">pytest --cov=src</code></td>
+<td>Run tests with code coverage reporting</td>
+</tr><tr><td><code class="verbatim">pytest -v</code></td>
+<td>Run tests with verbose output</td>
+</tr><tr><td><code class="verbatim">pytest tests/test_file.py</code></td>
+<td>Run tests from a specific file</td>
 </tr></tbody></table></div>
 <div class="section level3">
-<h3 id="towncrier-commands">
-<code class="verbatim">towncrier</code> Commands<a class="anchor" aria-label="anchor" href="#towncrier-commands"></a></h3>
-<table class="table"><thead><tr><th align="left">Command</th>
-<th align="left">Description</th>
-</tr></thead><tbody><tr><td align="left"><code class="verbatim">towncrier create &lt;num&gt;.&lt;type&gt;</code></td>
-<td align="left">Create a changelog fragment (e.g., <code class="verbatim">1.feature</code>, <code class="verbatim">2.bugfix</code>)</td>
-</tr><tr><td align="left"><code class="verbatim">towncrier build --version X.Y.Z</code></td>
-<td align="left">Compile fragments into the changelog</td>
-</tr><tr><td align="left"><code class="verbatim">towncrier build --yes</code></td>
-<td align="left">Compile fragments without confirmation</td>
+<h3 id="commands-for-towncrier">Commands for <code class="verbatim">towncrier</code>
+<a class="anchor" aria-label="anchor" href="#commands-for-towncrier"></a></h3>
+<table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>Command</th>
+<th>Description</th>
+</tr></thead><tbody><tr><td><code class="verbatim">towncrier create &lt;num&gt;.&lt;type&gt;</code></td>
+<td>Create a changelog fragment (e.g., <code class="verbatim">1.feature</code>, <code class="verbatim">2.bugfix</code>)</td>
+</tr><tr><td><code class="verbatim">towncrier build --version X.Y.Z</code></td>
+<td>Compile fragments into the changelog</td>
+</tr><tr><td><code class="verbatim">towncrier build --yes</code></td>
+<td>Compile fragments without confirmation</td>
 </tr></tbody></table></div>
 <div class="section level3">
-<h3 id="prek-commands">
-<code class="verbatim">prek</code> Commands<a class="anchor" aria-label="anchor" href="#prek-commands"></a></h3>
-<table class="table"><thead><tr><th align="left">Command</th>
-<th align="left">Description</th>
-</tr></thead><tbody><tr><td align="left"><code class="verbatim">prek</code></td>
-<td align="left">Run all configured pre-commit hooks</td>
-</tr><tr><td align="left"><code class="verbatim">prek install</code></td>
-<td align="left">Install hooks into <code class="verbatim">.git/hooks/</code>
+<h3 id="commands-for-prek">Commands for <code class="verbatim">prek</code>
+<a class="anchor" aria-label="anchor" href="#commands-for-prek"></a></h3>
+<table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>Command</th>
+<th>Description</th>
+</tr></thead><tbody><tr><td><code class="verbatim">prek</code></td>
+<td>Run all configured pre-commit hooks</td>
+</tr><tr><td><code class="verbatim">prek install</code></td>
+<td>Install hooks into <code class="verbatim">.git/hooks/</code>
 </td>
 </tr></tbody></table></div>
 <div class="section level3">
-<h3 id="f2py-meson-commands">
-<code class="verbatim">f2py</code> / Meson Commands<a class="anchor" aria-label="anchor" href="#f2py-meson-commands"></a></h3>
-<table class="table"><thead><tr><th align="left">Command</th>
-<th align="left">Description</th>
-</tr></thead><tbody><tr><td align="left"><code class="verbatim">f2py -c file.f90 -m modname</code></td>
-<td align="left">Compile Fortran into a Python extension</td>
-</tr><tr><td align="left"><code class="verbatim">f2py -c file.f90 -m modname --build-dir out</code></td>
-<td align="left">Compile with intermediate files visible</td>
+<h3 id="meson-and-f2py-commands">Meson and <code class="verbatim">f2py</code> commands<a class="anchor" aria-label="anchor" href="#meson-and-f2py-commands"></a></h3>
+<table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>Command</th>
+<th>Description</th>
+</tr></thead><tbody><tr><td><code class="verbatim">f2py -c file.f90 -m modname</code></td>
+<td>Compile Fortran into a Python extension</td>
+</tr><tr><td><code class="verbatim">f2py -c file.f90 -m modname --build-dir out</code></td>
+<td>Compile with intermediate files visible</td>
 </tr></tbody></table></div>
 <div class="section level3">
-<h3 id="sphinx-commands">Sphinx Commands<a class="anchor" aria-label="anchor" href="#sphinx-commands"></a></h3>
-<table class="table"><thead><tr><th align="left">Command</th>
-<th align="left">Description</th>
-</tr></thead><tbody><tr><td align="left"><code class="verbatim">sphinx-quickstart</code></td>
-<td align="left">Initialize a docs directory</td>
-</tr><tr><td align="left"><code class="verbatim">sphinx-build -b html docs/source docs/build/html</code></td>
-<td align="left">Build HTML documentation</td>
+<h3 id="sphinx-commands">Sphinx commands<a class="anchor" aria-label="anchor" href="#sphinx-commands"></a></h3>
+<table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>Command</th>
+<th>Description</th>
+</tr></thead><tbody><tr><td><code class="verbatim">sphinx-quickstart</code></td>
+<td>Initialize a docs directory</td>
+</tr><tr><td><code class="verbatim">sphinx-build -b html docs/source docs/build/html</code></td>
+<td>Build HTML documentation</td>
 </tr></tbody></table></div>
-</section><section><h2 class="section-heading" id="useful-links">Useful Links<a class="anchor" aria-label="anchor" href="#useful-links"></a></h2>
+</section><section><h2 class="section-heading" id="useful-links">Useful links<a class="anchor" aria-label="anchor" href="#useful-links"></a></h2>
 <hr class="half-width"><div class="section level3">
-<h3 id="core-standards">Core Standards<a class="anchor" aria-label="anchor" href="#core-standards"></a></h3>
+<h3 id="core-standards">Core standards<a class="anchor" aria-label="anchor" href="#core-standards"></a></h3>
 <ul><li><a href="https://packaging.python.org/" class="external-link">Python Packaging User
 Guide</a></li>
 <li><a href="https://packaging.python.org/en/latest/guides/writing-pyproject-toml/" class="external-link">Writing
@@ -744,7 +655,7 @@ Documentation</a></li>
 Documentation</a></li>
 </ul></div>
 <div class="section level3">
-<h3 id="build-systems">Build Systems<a class="anchor" aria-label="anchor" href="#build-systems"></a></h3>
+<h3 id="build-systems">Build systems<a class="anchor" aria-label="anchor" href="#build-systems"></a></h3>
 <ul><li><a href="https://mesonbuild.com/" class="external-link">Meson Build System</a></li>
 <li><a href="https://meson-python.readthedocs.io/" class="external-link">meson-python
 Documentation</a></li>
@@ -807,24 +718,24 @@ any links that you are not going to use.
 		</a>
 	</div>
   <script type="application/ld+json">
-{
+    {
   "@context": "https://schema.org",
   "@type": "LearningResource",
   "@id": "https://pydissem.rgoswami.me/reference.html",
   "inLanguage": "en",
   "dct:conformsTo": "https://bioschemas.org/profiles/LearningResource/1.0-RELEASE",
-  "description": "Turn a Python script into a package, test it, build the documentation and publish a release in eight practical lessons.",
+  "description": "A Carpentries Lesson teaching foundational data and coding skills to researchers worldwide",
   "keywords": "software, lesson, python, packaging, scripts",
   "name": "Reference",
   "creativeWorkStatus": "active",
   "url": "https://pydissem.rgoswami.me/reference.html",
   "identifier": "https://pydissem.rgoswami.me/reference.html",
   "dateCreated": "2026-02-10",
-  "dateModified": "2026-12-21",
-  "datePublished": "2026-12-29",
-  "image": "https://pydissem.rgoswami.me/assets/preview.png"
+  "dateModified": "2026-12-31",
+  "datePublished": "2026-12-31"
 }
-</script><script>
+
+  </script><script>
 		feather.replace();
 	</script><script defer src="https://antics-api.turtletech.us/antics.js"></script></body></html><!-- END:   inst/pkgdown/templates/layout.html-->
 

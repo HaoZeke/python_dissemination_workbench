@@ -19,15 +19,7 @@
             load: ['a11y/assistive-mml', '[tex]/noerrors']
         }
     };
-    </script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><!-- Responsive Favicon for The Carpentries --><link rel="apple-touch-icon" sizes="180x180" href="../favicons/incubator/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="../favicons/incubator/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="../favicons/incubator/favicon-16x16.png"><link rel="manifest" href="../favicons/incubator/site.webmanifest"><link rel="mask-icon" href="../favicons/incubator/safari-pinned-tab.svg" color="#5bbad5"><meta name="msapplication-TileColor" content="#da532c"><meta name="theme-color" media="(prefers-color-scheme: light)" content="white"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="black"><!-- lesson preview --><link rel="canonical" href="https://pydissem.rgoswami.me/instructor/quality_assurance.html">
-<meta name="description" content="Instructor notes. Write tests for the example package and use a linter to check the code.">
-<meta property="og:title" content="Python Dissemination: Quality Assurance: Testing and Linting">
-<meta property="og:description" content="Instructor notes. Write tests for the example package and use a linter to check the code.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://pydissem.rgoswami.me/instructor/quality_assurance.html">
-<meta property="og:image" content="https://pydissem.rgoswami.me/assets/preview.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://pydissem.rgoswami.me/assets/preview.png"><!-- end lesson preview --></head><body>
+    </script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><!-- Responsive Favicon for The Carpentries --><link rel="apple-touch-icon" sizes="180x180" href="../favicons/incubator/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="../favicons/incubator/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="../favicons/incubator/favicon-16x16.png"><link rel="manifest" href="../favicons/incubator/site.webmanifest"><link rel="mask-icon" href="../favicons/incubator/safari-pinned-tab.svg" color="#5bbad5"><meta name="msapplication-TileColor" content="#da532c"><meta name="theme-color" media="(prefers-color-scheme: light)" content="white"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="black"></head><body>
     <header id="top" class="navbar navbar-expand-md top-nav incubator"><svg xmlns="http://www.w3.org/2000/svg" class="d-none"><symbol id="check2" viewbox="0 0 16 16"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"></path></symbol><symbol id="circle-half" viewbox="0 0 16 16"><path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"></path></symbol><symbol id="moon-stars-fill" viewbox="0 0 16 16"><path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"></path><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"></path></symbol><symbol id="sun-fill" viewbox="0 0 16 16"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"></path></symbol></svg><a class="visually-hidden-focusable skip-link" href="#main-content">Skip to main content</a>
   <div class="container-fluid top-nav-container">
     <div class="col-md-8">
@@ -253,11 +245,11 @@
 
     <div id="flush-collapsecurrent" class="accordion-collapse collapse show" data-bs-parent="#accordionFlushcurrent">
       <div class="accordion-body">
-        <ul><li><a href="#the-works-on-my-machine-problem-again">The “Works on My Machine” Problem (Again)</a></li>
-<li><a href="#development-dependencies-with-uv">Development Dependencies with <code>uv</code></a></li>
-<li><a href="#linting-and-formatting-with-ruff">Linting and Formatting with <code>ruff</code></a></li>
+        <ul><li><a href="#the-works-on-my-machine-problem-again">The “Works on my machine” problem (again)</a></li>
+<li><a href="#development-dependencies-with-uv">Development dependencies with <code>uv</code></a></li>
+<li><a href="#linting-and-formatting-with-ruff">Linting and formatting with <code>ruff</code></a></li>
 <li><a href="#testing-with-pytest">Testing with <code class="verbatim">pytest</code></a></li>
-<li><a href="#automating-best-practices">Automating best practices</a></li>
+<li><a href="#automating-code-checks">Automating code checks</a></li>
         </ul></div><!--/div.accordion-body-->
     </div><!--/div.accordion-collapse-->
 
@@ -372,7 +364,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Quality Assurance: Testing and Linting</h1>
-        <p>Last updated on 2026-12-21 |
+        <p>Last updated on 2026-12-31 |
 
         <a href="https://github.com/HaoZeke/python_dissemination_workbench/edit/main/episodes/quality_assurance.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -396,7 +388,7 @@
 <ul><li>How do I keep development tools separate from my library
 dependencies?</li>
 <li>How can I automatically fix style errors?</li>
-<li>How do I ensure my code works as expected?</li>
+<li>How do I verify my code produces the right results?</li>
 <li>What are pre-commit hooks?</li>
 </ul></div>
 </div>
@@ -416,20 +408,20 @@ catch bugs.</li>
 </div>
 </div>
 </div>
-<section><h2 class="section-heading" id="the-works-on-my-machine-problem-again">The “Works on My Machine” Problem (Again)<a class="anchor" aria-label="anchor" href="#the-works-on-my-machine-problem-again"></a></h2>
+<section><h2 class="section-heading" id="the-works-on-my-machine-problem-again">The “Works on my machine” problem (again)<a class="anchor" aria-label="anchor" href="#the-works-on-my-machine-problem-again"></a></h2>
 <hr class="half-width"><p>We have a <code class="verbatim">pyproject.toml</code> that defines
 what our package needs to <strong>run</strong> (e.g., <code class="verbatim">numpy</code>).</p>
-<p>But as developers, we need more tools. We need tools to:</p>
+<p>As developers, however, we need more tools. We need tools to:</p>
 <ol style="list-style-type: decimal"><li>
 <strong>Format</strong> code (so it looks professional).</li>
 <li>
 <strong>Lint</strong> code (to catch bugs before running).</li>
 <li>
 <strong>Test</strong> code (to verify correctness).</li>
-</ol><p>We don’t want to force our users to install these tools just to
-<strong>use</strong> our library. We need <strong>Development
-Dependencies</strong>.</p>
-</section><section><h2 class="section-heading" id="development-dependencies-with-uv">Development Dependencies with <code>uv</code>
+</ol><p>End users need only the runtime requirements. Formatters, linters,
+and test runners belong in <strong>development
+dependencies</strong>.</p>
+</section><section><h2 class="section-heading" id="development-dependencies-with-uv">Development dependencies with <code>uv</code>
 <a class="anchor" aria-label="anchor" href="#development-dependencies-with-uv"></a></h2>
 <hr class="half-width"><p>We will use <code class="verbatim">uv</code> to add tools to a
 special <code class="verbatim">dev</code> group. This keeps them
@@ -454,11 +446,10 @@ separate from the main <code class="verbatim">dependencies</code>.</p>
 </div>
 <figure><img src="../fig/dependency-groups.png" alt="Diagram showing how end users only get runtime dependencies while developers get both runtime and dev tools" class="figure mx-auto d-block"><div class="figcaption">Diagram showing how end users only get runtime
 dependencies while developers get both runtime and dev tools</div>
-</figure></section><section><h2 class="section-heading" id="linting-and-formatting-with-ruff">Linting and Formatting with <code>ruff</code>
+</figure></section><section><h2 class="section-heading" id="linting-and-formatting-with-ruff">Linting and formatting with <code>ruff</code>
 <a class="anchor" aria-label="anchor" href="#linting-and-formatting-with-ruff"></a></h2>
-<hr class="half-width"><p><a href="https://astral.sh/ruff" class="external-link"><strong>Ruff</strong> is an
-extremely fast static analysis tool</a> that replaces older tools like
-<code class="verbatim">flake8</code> (linting), <code class="verbatim">black</code> (formatting), and <code class="verbatim">isort</code> (sorting imports).</p>
+<hr class="half-width"><p><a href="https://astral.sh/ruff" class="external-link"><strong>Ruff</strong> is a fast
+static analysis tool</a> that replaces older tools like <code class="verbatim">flake8</code> (linting), <code class="verbatim">black</code> (formatting), and <code class="verbatim">isort</code> (sorting imports).</p>
 <p>Let’s see how messy our code is. Open <code class="verbatim">src/chemlib/geometry.py</code> and make it “ugly”: add
 some unused imports or bad spacing.</p>
 <div class="codewrapper sourceCode" id="cb3">
@@ -565,7 +556,7 @@ library.</p>
 </div>
 <span class="callout-header">Challenge</span>
 <div id="challenge-break-the-test" class="callout-inner">
-<h3 class="callout-title">Challenge: Break the Test</h3>
+<h3 class="callout-title">Challenge: Break the test</h3>
 <div class="callout-content">
 <p>Modify <code class="verbatim">src/chemlib/geometry.py</code> to
 introduce a bug (e.g., divide by <code class="verbatim">len(data) - 1</code> instead of the true mean).</p>
@@ -580,27 +571,27 @@ catch this logic error?</li>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <ol style="list-style-type: decimal"><li>
 <strong>Pytest Fails:</strong> It will show exactly where the
 numbers mismatch (<code class="verbatim">AssertionError</code>).</li>
 <li>
 <strong>Ruff Passes:</strong> Linters check <strong>syntax</strong>
-and <strong>style</strong>, not <strong>logic</strong>. This is why we
-need both!</li>
+and <strong>style</strong>, not <strong>logic</strong>. That split is
+why we need both.</li>
 </ol></div>
 </div>
 </div>
 </div>
 </div>
-</section><section><h2 class="section-heading" id="automating-best-practices">Automating best practices<a class="anchor" aria-label="anchor" href="#automating-best-practices"></a></h2>
-<hr class="half-width"><figure><img src="../fig/pre-commit-flow.png" alt="Flowchart showing git commit triggering ruff checks, which either pass to the repo or fail and require fixes" class="figure mx-auto d-block"><div class="figcaption">Flowchart showing git commit triggering ruff
-checks, which either pass to the repo or fail and require fixes</div>
-</figure><p>We have tools, but we have to remember to run them.
-<strong>pre-commit</strong> hooks automate this by running checks
-<strong>before</strong> you can commit code. We will use <code class="verbatim">prek</code>, <a href="https://prek.j178.dev/" class="external-link">a Rust
-rewrite</a> of the venerable <a href="https://pre-commit.com/" class="external-link">pre-commit</a>.</p>
+</section><section><h2 class="section-heading" id="automating-code-checks">Automating code checks<a class="anchor" aria-label="anchor" href="#automating-code-checks"></a></h2>
+<hr class="half-width"><figure><img src="../fig/pre-commit-flow.png" alt="Pre-commit flowchart from git commit through ruff checks to repo commit or rejection" class="figure mx-auto d-block"><div class="figcaption">Pre-commit flowchart from git commit through
+ruff checks to repo commit or rejection</div>
+</figure><p>Developers often forget manual checks. Pre-commit hooks run lint and
+format checks automatically <strong>before</strong> each commit. We use
+<code class="verbatim">prek</code>, <a href="https://prek.j178.dev/" class="external-link">a
+Rust rewrite</a> of <a href="https://pre-commit.com/" class="external-link">pre-commit</a>.</p>
 <p>First, add it to our dev tools:</p>
 <div class="codewrapper sourceCode" id="cb11">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -710,24 +701,24 @@ any links that you are not going to use.
 		</a>
 	</div>
   <script type="application/ld+json">
-{
+    {
   "@context": "https://schema.org",
   "@type": "LearningResource",
   "@id": "https://pydissem.rgoswami.me/instructor/quality_assurance.html",
   "inLanguage": "en",
   "dct:conformsTo": "https://bioschemas.org/profiles/LearningResource/1.0-RELEASE",
-  "description": "Instructor notes. Write tests for the example package and use a linter to check the code.",
+  "description": "A Carpentries Lesson teaching foundational data and coding skills to researchers worldwide",
   "keywords": "software, lesson, python, packaging, scripts",
   "name": "Quality Assurance: Testing and Linting",
   "creativeWorkStatus": "active",
   "url": "https://pydissem.rgoswami.me/instructor/quality_assurance.html",
   "identifier": "https://pydissem.rgoswami.me/instructor/quality_assurance.html",
   "dateCreated": "2026-02-10",
-  "dateModified": "2026-12-21",
-  "datePublished": "2026-12-29",
-  "image": "https://pydissem.rgoswami.me/assets/preview.png"
+  "dateModified": "2026-12-31",
+  "datePublished": "2026-12-31"
 }
-</script><script>
+
+  </script><script>
 		feather.replace();
 	</script><script defer src="https://antics-api.turtletech.us/antics.js"></script></body></html><!-- END:   inst/pkgdown/templates/layout.html-->
 

@@ -19,15 +19,7 @@
             load: ['a11y/assistive-mml', '[tex]/noerrors']
         }
     };
-    </script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><!-- Responsive Favicon for The Carpentries --><link rel="apple-touch-icon" sizes="180x180" href="../favicons/incubator/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="../favicons/incubator/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="../favicons/incubator/favicon-16x16.png"><link rel="manifest" href="../favicons/incubator/site.webmanifest"><link rel="mask-icon" href="../favicons/incubator/safari-pinned-tab.svg" color="#5bbad5"><meta name="msapplication-TileColor" content="#da532c"><meta name="theme-color" media="(prefers-color-scheme: light)" content="white"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="black"><!-- lesson preview --><link rel="canonical" href="https://pydissem.rgoswami.me/instructor/compiled_extensions.html">
-<meta name="description" content="Instructor notes. Call a Fortran routine from Python and build an installable extension with Meson.">
-<meta property="og:title" content="Python Dissemination: Compiled Extensions: The Shared Object Pipeline">
-<meta property="og:description" content="Instructor notes. Call a Fortran routine from Python and build an installable extension with Meson.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://pydissem.rgoswami.me/instructor/compiled_extensions.html">
-<meta property="og:image" content="https://pydissem.rgoswami.me/assets/preview.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://pydissem.rgoswami.me/assets/preview.png"><!-- end lesson preview --></head><body>
+    </script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><!-- Responsive Favicon for The Carpentries --><link rel="apple-touch-icon" sizes="180x180" href="../favicons/incubator/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="../favicons/incubator/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="../favicons/incubator/favicon-16x16.png"><link rel="manifest" href="../favicons/incubator/site.webmanifest"><link rel="mask-icon" href="../favicons/incubator/safari-pinned-tab.svg" color="#5bbad5"><meta name="msapplication-TileColor" content="#da532c"><meta name="theme-color" media="(prefers-color-scheme: light)" content="white"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="black"></head><body>
     <header id="top" class="navbar navbar-expand-md top-nav incubator"><svg xmlns="http://www.w3.org/2000/svg" class="d-none"><symbol id="check2" viewbox="0 0 16 16"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"></path></symbol><symbol id="circle-half" viewbox="0 0 16 16"><path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"></path></symbol><symbol id="moon-stars-fill" viewbox="0 0 16 16"><path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"></path><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"></path></symbol><symbol id="sun-fill" viewbox="0 0 16 16"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"></path></symbol></svg><a class="visually-hidden-focusable skip-link" href="#main-content">Skip to main content</a>
   <div class="container-fluid top-nav-container">
     <div class="col-md-8">
@@ -289,10 +281,10 @@
 
     <div id="flush-collapsecurrent" class="accordion-collapse collapse show" data-bs-parent="#accordionFlushcurrent">
       <div class="accordion-body">
-        <ul><li><a href="#the-shared-object-reality">The Shared Object Reality</a></li>
-<li><a href="#the-computational-kernel-in-fortran">The Computational Kernel in Fortran</a></li>
+        <ul><li><a href="#the-shared-object-reality">The shared object reality</a></li>
+<li><a href="#the-computational-kernel-in-fortran">The computational kernel in Fortran</a></li>
 <li><a href="#considering-installable-variants-with-meson">Considering “installable” variants with <code>meson</code></a></li>
-<li><a href="#the-wheelhouse">The Wheelhouse</a></li>
+<li><a href="#the-wheelhouse">The wheelhouse</a></li>
         </ul></div><!--/div.accordion-body-->
     </div><!--/div.accordion-collapse-->
 
@@ -371,7 +363,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Compiled Extensions: The Shared Object Pipeline</h1>
-        <p>Last updated on 2026-12-21 |
+        <p>Last updated on 2026-12-31 |
 
         <a href="https://github.com/HaoZeke/python_dissemination_workbench/edit/main/episodes/compiled_extensions.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -392,8 +384,8 @@
 <div class="card-body">
 <div class="inner">
 <h3 class="card-title">Questions</h3>
-<ul><li>How does the Python ecosystem deliver high-performance binaries to
-users?</li>
+<ul><li>How does the Python ecosystem distribute high-performance binaries
+to users?</li>
 <li>What distinguishes a “Source Distribution” from a “Binary
 Wheel”?</li>
 <li>What role does <code class="verbatim">cibuildwheel</code> play in
@@ -417,13 +409,14 @@ Manylinux standard produce portable binary wheels across platforms.</li>
 </div>
 </div>
 </div>
-<section><h2 class="section-heading" id="the-shared-object-reality">The Shared Object Reality<a class="anchor" aria-label="anchor" href="#the-shared-object-reality"></a></h2>
+<section><h2 class="section-heading" id="the-shared-object-reality">The shared object reality<a class="anchor" aria-label="anchor" href="#the-shared-object-reality"></a></h2>
 <hr class="half-width"><p>In the domain of scientific Python, “packaging” often refers
-effectively to “binary distribution.” When users install libraries such
-as <code class="verbatim">numpy</code>, <code class="verbatim">torch</code>, or <code class="verbatim">openblas</code>, they typically download compiled
-artifacts rather than pure Python scripts.</p>
-<p>Investigation of the <code>site-packages</code> directory reveals
-that the core logic resides in <strong>Shared Object</strong> files
+effectively to “binary distribution.” Users installing libraries such as
+<code class="verbatim">numpy</code>, <code class="verbatim">torch</code>, or <code class="verbatim">openblas</code>
+typically download compiled artifacts rather than pure Python
+scripts.</p>
+<p>Inside the <code>site-packages</code> directory, those compiled
+artifacts reside in <strong>shared object</strong> files
 (<code>.so</code> on Linux, <code>.dylib</code> on macOS,
 <code>.dll</code> on Windows). Python functions primarily as the
 interface.</p>
@@ -443,10 +436,10 @@ Packaging shared objects into Wheels (<code>.whl</code>).
 </dd>
 </dl><figure><img src="../fig/compiled-extension-flow.png" alt="Flowchart showing f2py converting Fortran source into C wrappers, which are then compiled into a shared object" class="figure mx-auto d-block"><div class="figcaption">Flowchart showing f2py converting Fortran source
 into C wrappers, which are then compiled into a shared object</div>
-</figure></section><section><h2 class="section-heading" id="the-computational-kernel-in-fortran">The Computational Kernel in Fortran<a class="anchor" aria-label="anchor" href="#the-computational-kernel-in-fortran"></a></h2>
+</figure></section><section><h2 class="section-heading" id="the-computational-kernel-in-fortran">The computational kernel in Fortran<a class="anchor" aria-label="anchor" href="#the-computational-kernel-in-fortran"></a></h2>
 <hr class="half-width"><p>We begin with a computational kernel. In physical chemistry,
-calculating the Euclidean distance between atomic coordinates
-constitutes a fundamental operation.</p>
+calculating the Euclidean distance between atomic coordinates is a core
+operation.</p>
 <p>Create <code class="verbatim">src/chemlib/geometry.f90</code>:</p>
 <div class="codewrapper sourceCode" id="cb1" tangle="data/chemlib/src/chemlib/geometry.f90">
 <h3 class="code-label">F90<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -469,7 +462,7 @@ constitutes a fundamental operation.</p>
 <span id="cb1-16"><a href="#cb1-16" tabindex="-1" aria-label="code-block-1-16"></a>    dist <span class="kw">=</span> <span class="bu">sqrt</span>(dist)</span>
 <span id="cb1-17"><a href="#cb1-17" tabindex="-1" aria-label="code-block-1-17"></a><span class="kw">end subroutine</span> calc_distance</span></code></pre>
 </div>
-<p>This can be immediately compiled through <code>f2py</code>.</p>
+<p>Compile the Fortran file directly with <code>f2py</code>.</p>
 <div class="codewrapper sourceCode" id="cb2">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -496,8 +489,9 @@ Windows). We can try this out.</p>
 <div id="challenge-validate-the-result" class="callout-inner">
 <h3 class="callout-title">Challenge: Validate the result</h3>
 <div class="callout-content">
-<p>Can you make sure the results are correct? Note that since we cannot
-really “install” the package yet, a simple <code class="verbatim">assert</code> will have to do.</p>
+<p>Can you make sure the results are correct? Since the package still
+lives in the working directory rather than an installed environment, a
+simple <code class="verbatim">assert</code> suffices.</p>
 </div>
 </div>
 </div>
@@ -506,7 +500,7 @@ really “install” the package yet, a simple <code class="verbatim">assert</co
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <div class="codewrapper sourceCode" id="cb4">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -540,7 +534,7 @@ files.</p>
 <button class="accordion-button spoiler-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSpoiler1" aria-expanded="false" aria-controls="collapseSpoiler1">
   <h3 class="accordion-header" id="headingSpoiler1">  <div class="note-square"><i aria-hidden="true" class="callout-icon" data-feather="eye"></i></div> Build output </h3>
 </button>
-<div id="collapseSpoiler1" class="accordion-collapse collapse" data-bs-parent="#accordionSpoiler1" aria-labelledby="headingSpoiler1">
+<div id="collapseSpoiler1" class="accordion-collapse collapse" aria-labelledby="headingSpoiler1" data-bs-parent="#accordionSpoiler1">
 <div class="accordion-body">
 <div class="codewrapper sourceCode" id="cb6">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -616,7 +610,7 @@ files.</p>
 <button class="accordion-button spoiler-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSpoiler2" aria-expanded="false" aria-controls="collapseSpoiler2">
   <h3 class="accordion-header" id="headingSpoiler2">  <div class="note-square"><i aria-hidden="true" class="callout-icon" data-feather="eye"></i></div> Generated meson.build </h3>
 </button>
-<div id="collapseSpoiler2" class="accordion-collapse collapse" data-bs-parent="#accordionSpoiler2" aria-labelledby="headingSpoiler2">
+<div id="collapseSpoiler2" class="accordion-collapse collapse" aria-labelledby="headingSpoiler2" data-bs-parent="#accordionSpoiler2">
 <div class="accordion-body">
 <div class="codewrapper sourceCode" id="cb10">
 <h3 class="code-label">MESON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -693,7 +687,7 @@ together:</p>
 <p>A pattern commonly used in SciPy for instance. Here we will consider
 a less tool-heavy approach though build backends such as <code class="verbatim">meson-python</code>, <code class="verbatim">scikit-build-core</code>, and <code class="verbatim">setuptools</code> orchestrate complex builds.</p>
 <div class="section level3">
-<h3 id="the-manual-install">The “Manual” Install<a class="anchor" aria-label="anchor" href="#the-manual-install"></a></h3>
+<h3 id="the-manual-install">The “manual” install<a class="anchor" aria-label="anchor" href="#the-manual-install"></a></h3>
 <p>For now, let’s consider falling back to what we learned about
 installation.</p>
 <div id="challenge-the-site-packages-hack" class="callout challenge">
@@ -702,17 +696,16 @@ installation.</p>
 </div>
 <span class="callout-header">Challenge</span>
 <div id="challenge-the-site-packages-hack" class="callout-inner">
-<h3 class="callout-title">Challenge: The Site-Packages Hack</h3>
+<h3 class="callout-title">Challenge: The site-packages hack</h3>
 <div class="callout-content">
-<p>Your goal: Make the <code>tmp</code> module importable from anywhere
-in your system (within the current environment), not just the source
-folder.</p>
+<p>Your goal: Make the <code>tmp</code> module importable from any
+directory within the current environment.</p>
 <p>Locate the active <code>site-packages</code> directory for your
 current environment.</p>
 <p>Copy the compiled <code>.so</code> (or <code>.pyd</code>) file into
 that directory.</p>
-<p>Change your directory to <code>$HOME</code> (to ensure you do not
-import the local file).</p>
+<p>Change your directory to <code>$HOME</code> so Python loads the
+installed copy rather than the local file.</p>
 <p>Launch Python and attempt to <code>import tmp</code>.</p>
 </div>
 </div>
@@ -722,9 +715,9 @@ import the local file).</p>
 <button class="accordion-button hint-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHint1" aria-expanded="false" aria-controls="collapseHint1">
   <h4 class="accordion-header" id="headingHint1"> Give me a hint </h4>
 </button>
-<div id="collapseHint1" class="accordion-collapse collapse" data-bs-parent="#accordionHint1" aria-labelledby="headingHint1">
+<div id="collapseHint1" class="accordion-collapse collapse" aria-labelledby="headingHint1" data-bs-parent="#accordionHint1">
 <div class="accordion-body">
-<p>Hint: You can find the install location using:</p>
+<p>Find the install location with:</p>
 <div class="codewrapper sourceCode" id="cb12">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -739,7 +732,7 @@ import the local file).</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
 <div class="accordion-body">
 <div class="codewrapper sourceCode" id="cb13">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -759,9 +752,9 @@ import the local file).</p>
 </div>
 <p>This manual exercise mimics exactly how libraries like <code class="verbatim">openblas</code>, <code class="verbatim">metatensor</code>, and <code class="verbatim">torch</code> operate. If you examine their installed
 folders, you will find large compiled shared objects.</p>
-<p>The Python files (<code class="verbatim">__init__.py</code>) serve
-mostly as wrappers to load these binary blobs. For example, a robust
-package might look like this:</p>
+<p>Their Python files (<code class="verbatim">__init__.py</code>) act as
+thin wrappers that load those compiled shared objects. For example, a
+defensive package wrapper looks like this:</p>
 <div class="codewrapper sourceCode" id="cb14">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -775,7 +768,7 @@ package might look like this:</p>
 <span id="cb14-8"><a href="#cb14-8" tabindex="-1" aria-label="code-block-14-8"></a>    <span class="cf">return</span> _geometry_backend.calc_distance(a, b)</span></code></pre>
 </div>
 </div>
-</section><section><h2 class="section-heading" id="the-wheelhouse">The Wheelhouse<a class="anchor" aria-label="anchor" href="#the-wheelhouse"></a></h2>
+</section><section><h2 class="section-heading" id="the-wheelhouse">The wheelhouse<a class="anchor" aria-label="anchor" href="#the-wheelhouse"></a></h2>
 <hr class="half-width"><p>We now possess a working shared object. However, a critical flaw
 remains: <strong>Portability</strong>.</p>
 <p>The <code>.so</code> file you just generated links against:</p>
@@ -783,33 +776,34 @@ remains: <strong>Portability</strong>.</p>
 <li>The system C library (glibc) on your machine.</li>
 <li>The CPU architecture (<code>x86_64</code>, <code>ARM64</code>) of
 your machine.</li>
-</ul><p>If you email this file to a colleague running Windows, or even a
-different version of Linux, it will crash.</p>
-<p>To distribute this code, we cannot ask every user to install a
-Fortran compiler and run <code>f2py</code>. Instead, we use
-<code>cibuildwheel</code> to distribute binaries to end users.</p>
-<p>A “Wheel” (<code>.whl</code>) functions as a ZIP archive containing
-the artifacts we just manually moved. To support the community, we must
+</ul><p>Sending this file to a colleague on Windows or a different Linux
+distribution causes an import crash.</p>
+<p>To avoid crashes across Windows and Linux without asking users to
+install a Fortran compiler and run <code>f2py</code>, maintainers use
+<code>cibuildwheel</code> to distribute prebuilt binaries.</p>
+<p>A “Wheel” (<code>.whl</code>) is a ZIP archive containing the
+artifacts we just manually moved. To support users across platforms, we
 generate wheels for every combination of:</p>
-<ul><li>Operating System (Windows, macOS, Linux)</li>
-<li>Python Version (3.10, 3.11, 3.12, 3.13, 3.14)</li>
-<li>Architecture (x86, ARM)</li>
-</ul><p>Tools like <code>cibuildwheel</code> automate this matrix. They spin
-up isolated environments (often using Docker or virtual machines),
-compile the code, fix the library linkages (bundling dependencies), and
-produce the final artifacts.</p>
-<figure><img src="../fig/cibuildwheel-matrix.png" alt="Diagram showing a single source repository being split by cibuildwheel into multiple OS-specific binary wheels uploaded to PyPI" class="figure mx-auto d-block"><div class="figcaption">Diagram showing a single source repository being
-split by cibuildwheel into multiple OS-specific binary wheels uploaded
-to PyPI</div>
+<ul><li>Operating systems for wheels (Windows, macOS, Linux)</li>
+<li>Python versions (3.10, 3.11, 3.12, 3.13, 3.14)</li>
+<li>CPU architectures (x86_64, arm64)</li>
+</ul><p>Tools such as <code>cibuildwheel</code> automate wheel builds across
+every operating system, Python version, and architecture combination.
+They spin up isolated environments (often using Docker or virtual
+machines), compile the code, fix the library linkages (bundling
+dependencies), and produce the final artifacts.</p>
+<figure><img src="../fig/cibuildwheel-matrix.png" alt="Diagram of cibuildwheel compiling code, bundling dependencies, and uploading binary wheel artifacts to PyPI" class="figure mx-auto d-block"><div class="figcaption">Diagram of cibuildwheel compiling code, bundling
+dependencies, and uploading binary wheel artifacts to PyPI</div>
 </figure><div id="challenge-conceptualizing-the-pipeline" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
 </div>
 <span class="callout-header">Challenge</span>
 <div id="challenge-conceptualizing-the-pipeline" class="callout-inner">
-<h3 class="callout-title">Challenge: Conceptualizing the Pipeline</h3>
+<h3 class="callout-title">Challenge: Conceptualizing the pipeline</h3>
 <div class="callout-content">
-<p>Imagine you publish <code>chemlib</code>. A user reports:</p>
+<p>Suppose you upload binary wheel artifacts for <code>chemlib</code> to
+PyPI, and a Windows user hits a Dynamic Link Library (DLL) error:</p>
 <p>“ImportError: DLL load failed: The specified module could not be
 found.”</p>
 <p>Based on today’s lesson, what likely went wrong?</p>
@@ -825,25 +819,25 @@ or incompatible.</li>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
   <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
 </button>
-<div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
+<div id="collapseSolution3" class="accordion-collapse collapse" aria-labelledby="headingSolution3" data-bs-parent="#accordionSolution3">
 <div class="accordion-body">
 <p>Answer: 3.</p>
 <p>The error “DLL load failed” implies the Python interpreter attempted
-to load the shared object but failed. This usually occurs when the
-binary wheel does not match the user’s system, or the wheel failed to
-bundle a required system library. The user does not need a compiler
-(Option 2) if they are using a Wheel.</p>
+to load the shared object and failed. That failure occurs when the
+binary wheel targets a different system, or when the wheel omits a
+required system library. Installing a prebuilt wheel removes any need
+for a local compiler (Option 2).</p>
 </div>
 </div>
 </div>
 </div>
 <div class="section level3">
-<h3 id="the-manylinux-standard">The Manylinux Standard<a class="anchor" aria-label="anchor" href="#the-manylinux-standard"></a></h3>
+<h3 id="manylinux-binary-compatibility">Manylinux binary compatibility<a class="anchor" aria-label="anchor" href="#manylinux-binary-compatibility"></a></h3>
 <p>On Linux, binary compatibility presents a challenge due to varying
 system libraries (glibc). <code>cibuildwheel</code> addresses this by
 executing the build inside a specialized Docker container (Manylinux).
-This ensures the compiled <code>.so</code> file links against an older
-version of glibc, guaranteeing functionality on the majority of Linux
+Building in Manylinux links the compiled <code>.so</code> file against
+an older version of glibc so the wheel runs across common Linux
 distributions.</p>
 <div id="challenge-inspecting-an-artifact" class="callout challenge">
 <div class="callout-square">
@@ -851,17 +845,17 @@ distributions.</p>
 </div>
 <span class="callout-header">Challenge</span>
 <div id="challenge-inspecting-an-artifact" class="callout-inner">
-<h3 class="callout-title">Challenge: Inspecting an Artifact</h3>
+<h3 class="callout-title">Challenge: Inspecting an artifact</h3>
 <div class="callout-content">
 <ol style="list-style-type: decimal"><li>Go to the PyPI page for <code>metatomic</code>.</li>
 <li>You will observe a file ending in <code>.whl</code>.</li>
 <li>Treat this file as a ZIP archive (which it represents). Unzip
 it.</li>
 <li>Locate the <code>.so</code> (or <code>.pyd</code>) file inside.</li>
-</ol><p><strong>Reflection:</strong> This binary file constitutes the actual
-product consumed by users. The Fortran source code effectively
-disappears, becoming baked into the machine code of this shared
-object.</p>
+</ol><p><strong>Reflection:</strong> That binary file inside the archive is
+the artifact users install and import. The Fortran source code
+effectively disappears, becoming baked into the machine code of this
+shared object.</p>
 </div>
 </div>
 </div>
@@ -872,17 +866,12 @@ object.</p>
 <h2 class="callout-header">Key Points</h2>
 <div class="callout-inner">
 <div class="callout-content">
-<ul><li>
-<strong>Shared Objects:</strong> Scientific Python packages function
-primarily as delivery mechanisms for compiled binaries (<code>.so</code>
-files).</li>
+<ul><li>Scientific Python packages often distribute compiled binaries
+(<code>.so</code> files) wrapped by thin Python modules.</li>
+<li>Installing a compiled package copies those binaries into <code class="verbatim">site-packages</code>.</li>
 <li>
-<strong>Installation</strong>: “Installing” a package physically
-amounts to copying these binaries into site-packages.</li>
-<li>
-<strong>Cibuildwheel:</strong> Automates the creation of binary
-wheels for all platforms, removing the need for users to possess
-compilers.</li>
+<code class="verbatim">cibuildwheel</code> automates binary wheel
+builds across platforms so end users need no compiler.</li>
 </ul></div>
 </div>
 </div>
@@ -938,24 +927,24 @@ any links that you are not going to use.
 		</a>
 	</div>
   <script type="application/ld+json">
-{
+    {
   "@context": "https://schema.org",
   "@type": "LearningResource",
   "@id": "https://pydissem.rgoswami.me/instructor/compiled_extensions.html",
   "inLanguage": "en",
   "dct:conformsTo": "https://bioschemas.org/profiles/LearningResource/1.0-RELEASE",
-  "description": "Instructor notes. Call a Fortran routine from Python and build an installable extension with Meson.",
+  "description": "A Carpentries Lesson teaching foundational data and coding skills to researchers worldwide",
   "keywords": "software, lesson, python, packaging, scripts",
   "name": "Compiled Extensions: The Shared Object Pipeline",
   "creativeWorkStatus": "active",
   "url": "https://pydissem.rgoswami.me/instructor/compiled_extensions.html",
   "identifier": "https://pydissem.rgoswami.me/instructor/compiled_extensions.html",
   "dateCreated": "2026-02-10",
-  "dateModified": "2026-12-21",
-  "datePublished": "2026-12-29",
-  "image": "https://pydissem.rgoswami.me/assets/preview.png"
+  "dateModified": "2026-12-31",
+  "datePublished": "2026-12-31"
 }
-</script><script>
+
+  </script><script>
 		feather.replace();
 	</script><script defer src="https://antics-api.turtletech.us/antics.js"></script></body></html><!-- END:   inst/pkgdown/templates/layout.html-->
 

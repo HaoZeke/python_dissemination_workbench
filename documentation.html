@@ -19,15 +19,7 @@
             load: ['a11y/assistive-mml', '[tex]/noerrors']
         }
     };
-    </script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><!-- Responsive Favicon for The Carpentries --><link rel="apple-touch-icon" sizes="180x180" href="favicons/incubator/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicons/incubator/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicons/incubator/favicon-16x16.png"><link rel="manifest" href="favicons/incubator/site.webmanifest"><link rel="mask-icon" href="favicons/incubator/safari-pinned-tab.svg" color="#5bbad5"><meta name="msapplication-TileColor" content="#da532c"><meta name="theme-color" media="(prefers-color-scheme: light)" content="white"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="black"><!-- lesson preview --><link rel="canonical" href="https://pydissem.rgoswami.me/documentation.html">
-<meta name="description" content="Write docstrings for the example functions and build a Sphinx manual.">
-<meta property="og:title" content="Python Dissemination: If It Isn&#x27;t Documented, It Doesn&#x27;t Exist">
-<meta property="og:description" content="Write docstrings for the example functions and build a Sphinx manual.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://pydissem.rgoswami.me/documentation.html">
-<meta property="og:image" content="https://pydissem.rgoswami.me/assets/preview.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://pydissem.rgoswami.me/assets/preview.png"><!-- end lesson preview --></head><body>
+    </script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><!-- Responsive Favicon for The Carpentries --><link rel="apple-touch-icon" sizes="180x180" href="favicons/incubator/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicons/incubator/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicons/incubator/favicon-16x16.png"><link rel="manifest" href="favicons/incubator/site.webmanifest"><link rel="mask-icon" href="favicons/incubator/safari-pinned-tab.svg" color="#5bbad5"><meta name="msapplication-TileColor" content="#da532c"><meta name="theme-color" media="(prefers-color-scheme: light)" content="white"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="black"></head><body>
     <header id="top" class="navbar navbar-expand-md top-nav incubator"><svg xmlns="http://www.w3.org/2000/svg" class="d-none"><symbol id="check2" viewbox="0 0 16 16"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"></path></symbol><symbol id="circle-half" viewbox="0 0 16 16"><path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"></path></symbol><symbol id="moon-stars-fill" viewbox="0 0 16 16"><path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"></path><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"></path></symbol><symbol id="sun-fill" viewbox="0 0 16 16"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"></path></symbol></svg><a class="visually-hidden-focusable skip-link" href="#main-content">Skip to main content</a>
   <div class="container-fluid top-nav-container">
     <div class="col-md-8">
@@ -271,11 +263,11 @@
 
     <div id="flush-collapsecurrent" class="accordion-collapse collapse show" data-bs-parent="#accordionFlushcurrent">
       <div class="accordion-body">
-        <ul><li><a href="#the-documentation-gap">The Documentation Gap</a></li>
-<li><a href="#writing-good-docstrings">Writing Good Docstrings</a></li>
-<li><a href="#setting-up-sphinx">Setting Up Sphinx</a></li>
-<li><a href="#building-the-documentation">Building the Documentation</a></li>
-<li><a href="#deploying-to-the-web">Deploying to the Web</a></li>
+        <ul><li><a href="#the-documentation-gap">The documentation gap</a></li>
+<li><a href="#writing-good-docstrings">Writing good docstrings</a></li>
+<li><a href="#sphinx-configuration">Sphinx configuration</a></li>
+<li><a href="#building-the-documentation">Building the documentation</a></li>
+<li><a href="#deploying-to-the-web">Deploying to the web</a></li>
         </ul></div><!--/div.accordion-body-->
     </div><!--/div.accordion-collapse-->
 
@@ -372,7 +364,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>If It Isn't Documented, It Doesn't Exist</h1>
-        <p>Last updated on 2026-12-21 |
+        <p>Last updated on 2026-12-31 |
 
         <a href="https://github.com/HaoZeke/python_dissemination_workbench/edit/main/episodes/documentation.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -412,19 +404,20 @@ automatically.</li>
 </div>
 </div>
 </div>
-<section><h2 class="section-heading" id="the-documentation-gap">The Documentation Gap<a class="anchor" aria-label="anchor" href="#the-documentation-gap"></a></h2>
+<section><h2 class="section-heading" id="the-documentation-gap">The documentation gap<a class="anchor" aria-label="anchor" href="#the-documentation-gap"></a></h2>
 <hr class="half-width"><p>Our <code class="verbatim">chemlib</code> package now has tests, a
 changelog, and a release pipeline. A collaborator can install it from
-TestPyPI with a single command. But when they type <code class="verbatim">import chemlib</code>, how do they know what functions
-are available? What arguments does <code class="verbatim">center_of_mass</code> expect? What does it return?</p>
-<p>Without documentation, the only option is to read the source code.
-That works for you (the author), but it does not scale. New users,
-reviewers, and your future self all benefit from a browsable, searchable
-reference.</p>
+TestPyPI with a single command. Once they type <code class="verbatim">import chemlib</code>, however, nothing tells them
+which functions exist, what arguments <code class="verbatim">center_of_mass</code> expects, or what it returns.</p>
+<p>Without documentation describing those arguments and return values,
+collaborators have to read the source code directly. Reading source
+works for the original author, yet becomes impractical as a project
+grows. New users, reviewers, and your future self all benefit from a
+browsable, searchable reference.</p>
 <figure><img src="fig/docs-pipeline.png" alt="Diagram showing source code with docstrings and conf.py feeding into Sphinx with autoapi, producing an HTML site with index and API reference pages" class="figure mx-auto d-block"><div class="figcaption">Diagram showing source code with docstrings and
 conf.py feeding into Sphinx with autoapi, producing an HTML site with
 index and API reference pages</div>
-</figure></section><section><h2 class="section-heading" id="writing-good-docstrings">Writing Good Docstrings<a class="anchor" aria-label="anchor" href="#writing-good-docstrings"></a></h2>
+</figure></section><section><h2 class="section-heading" id="writing-good-docstrings">Writing good docstrings<a class="anchor" aria-label="anchor" href="#writing-good-docstrings"></a></h2>
 <hr class="half-width"><p>The foundation of automated documentation is the
 <strong>docstring</strong>: a string literal that appears as the first
 statement of a function, class, or module. Python stores it in the <code class="verbatim">__doc__</code> attribute, and tools like Sphinx extract
@@ -481,7 +474,7 @@ proper docstrings:</p>
 </div>
 <span class="callout-header">Challenge</span>
 <div id="challenge-document-a-second-function" class="callout-inner">
-<h3 class="callout-title">Challenge: Document a Second Function</h3>
+<h3 class="callout-title">Challenge: document a second function</h3>
 <div class="callout-content">
 <p>Imagine you add a helper function <code class="verbatim">distance</code> to <code class="verbatim">chemlib/geometry.py</code> that computes the Euclidean
 distance between two points. Write a complete NumPy-style docstring for
@@ -532,14 +525,13 @@ it.</p>
 </div>
 </div>
 </div>
-</section><section><h2 class="section-heading" id="setting-up-sphinx">Setting Up Sphinx<a class="anchor" aria-label="anchor" href="#setting-up-sphinx"></a></h2>
+</section><section><h2 class="section-heading" id="sphinx-configuration">Sphinx configuration<a class="anchor" aria-label="anchor" href="#sphinx-configuration"></a></h2>
 <hr class="half-width"><p><strong>Sphinx</strong> is the standard documentation generator in
 the Python ecosystem. It reads source files (reStructuredText or
 Markdown), follows imports into your package, and produces HTML, PDF, or
 ePub output.</p>
-<p>We will use a <strong>dependency group</strong> (introduced in the
-<code class="verbatim">pyproject.toml</code> episode) to keep
-documentation tools separate from runtime and dev dependencies:</p>
+<p>A <strong>dependency group</strong> (introduced in the <code class="verbatim">pyproject.toml</code> episode) keeps Sphinx and its
+theme separate from runtime and dev dependencies:</p>
 <div class="codewrapper sourceCode" id="cb4">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -553,7 +545,7 @@ documentation tools separate from runtime and dev dependencies:</p>
 <span id="cb5-2"><a href="#cb5-2" tabindex="-1" aria-label="code-block-5-2"></a><span class="dt">dev</span> <span class="op">=</span> <span class="op">[</span><span class="st">"ruff&gt;=0.1.0"</span><span class="op">,</span> <span class="st">"pytest&gt;=8.0.0"</span><span class="op">]</span></span>
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1" aria-label="code-block-5-3"></a><span class="dt">docs</span> <span class="op">=</span> <span class="op">[</span><span class="st">"sphinx&gt;=8.0"</span><span class="op">,</span> <span class="st">"sphinx-autoapi&gt;=3.0"</span><span class="op">,</span> <span class="st">"shibuya&gt;=2024.0"</span><span class="op">]</span></span></code></pre>
 </div>
-<p>Now initialise the documentation skeleton:</p>
+<p>Now initialize the documentation skeleton:</p>
 <div class="codewrapper sourceCode" id="cb6">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -595,7 +587,7 @@ documentation tools separate from runtime and dev dependencies:</p>
 <span id="cb7-30"><a href="#cb7-30" tabindex="-1" aria-label="code-block-7-30"></a>html_theme <span class="op">=</span> <span class="st">"shibuya"</span></span></code></pre>
 </div>
 <div class="section level3">
-<h3 id="what-each-extension-does">What Each Extension Does<a class="anchor" aria-label="anchor" href="#what-each-extension-does"></a></h3>
+<h3 id="what-each-extension-does">What each extension does<a class="anchor" aria-label="anchor" href="#what-each-extension-does"></a></h3>
 <dl><dt><code class="verbatim">napoleon</code></dt>
 <dd>
 Parses NumPy-style (<code>Parameters</code>, <code>Returns</code>,
@@ -605,8 +597,8 @@ Sphinx reStructuredText.
 <dt><code class="verbatim">autoapi</code></dt>
 <dd>
 Scans your <code class="verbatim">src/</code> directory and builds API
-reference pages for every module, class, and function. You do not need
-to write <code class="verbatim">.rst</code> files by hand.
+reference pages for every module, class, and function, replacing
+hand-written <code class="verbatim">.rst</code> files.
 </dd>
 <dt><code class="verbatim">viewcode</code></dt>
 <dd>
@@ -633,7 +625,7 @@ automatically links to the NumPy documentation.
 <span id="cb8-9"><a href="#cb8-9" tabindex="-1" aria-label="code-block-8-9"></a>   autoapi/index</span></code></pre>
 </div>
 </div>
-</section><section><h2 class="section-heading" id="building-the-documentation">Building the Documentation<a class="anchor" aria-label="anchor" href="#building-the-documentation"></a></h2>
+</section><section><h2 class="section-heading" id="building-the-documentation">Building the documentation<a class="anchor" aria-label="anchor" href="#building-the-documentation"></a></h2>
 <hr class="half-width"><p>With everything in place, build the HTML output:</p>
 <div class="codewrapper sourceCode" id="cb9">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -656,7 +648,7 @@ listing every function and its docstring.</p>
 </div>
 <span class="callout-header">Challenge</span>
 <div id="challenge-the-missing-docstring" class="callout-inner">
-<h3 class="callout-title">Challenge: The Missing Docstring</h3>
+<h3 class="callout-title">Challenge: The missing docstring</h3>
 <div class="callout-content">
 <ol style="list-style-type: decimal"><li>Open the generated API reference page in your browser.</li>
 <li>Find a function that has <strong>no</strong> docstring (or only a
@@ -694,7 +686,7 @@ package.</p>
 </div>
 </div>
 </div>
-</section><section><h2 class="section-heading" id="deploying-to-the-web">Deploying to the Web<a class="anchor" aria-label="anchor" href="#deploying-to-the-web"></a></h2>
+</section><section><h2 class="section-heading" id="deploying-to-the-web">Deploying to the web<a class="anchor" aria-label="anchor" href="#deploying-to-the-web"></a></h2>
 <hr class="half-width"><p>Building locally is useful during development, but you ultimately
 want the documentation available online. The most common approach in the
 Python ecosystem is <strong>GitHub Pages</strong>, deployed
@@ -702,13 +694,11 @@ automatically via GitHub Actions.</p>
 <p>The next episode covers Continuous Integration in detail. For now,
 the key idea is that GitHub Actions can run commands automatically when
 you push code. The pattern for documentation deployment is:</p>
-<ol style="list-style-type: decimal"><li>
-<strong>Build:</strong> Check out the code, install the <code class="verbatim">docs</code> group, run <code class="verbatim">sphinx-build</code>.</li>
-<li>
-<strong>Upload:</strong> Save the built HTML as a workflow
-artifact.</li>
-<li>
-<strong>Deploy:</strong> On pushes to <code class="verbatim">main</code>, publish the artifact to GitHub Pages.</li>
+<ol style="list-style-type: decimal"><li>Check out the code, install the <code class="verbatim">docs</code>
+group, and run <code class="verbatim">sphinx-build</code>.</li>
+<li>Save the built HTML as a workflow artifact.</li>
+<li>On pushes to <code class="verbatim">main</code>, publish the
+artifact to GitHub Pages.</li>
 </ol><div class="codewrapper sourceCode" id="cb12">
 <h3 class="code-label">YAML<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -762,19 +752,19 @@ artifact.</li>
 <span class="callout-header">Callout</span>
 <div class="callout-inner">
 <div class="callout-content">
-<p>On pull requests the workflow builds the documentation and reports
-success or failure, but does <strong>not</strong> deploy. This ensures
-broken docs never reach the live site, while still catching build errors
+<p>On pull requests, the workflow builds the HTML artifact and reports
+success or failure while skipping the GitHub Pages deployment. That
+guard keeps broken docs off the live site while catching build errors
 before merge.</p>
 </div>
 </div>
 </div>
 <div class="section level3">
-<h3 id="pr-previews">PR Previews<a class="anchor" aria-label="anchor" href="#pr-previews"></a></h3>
+<h3 id="pr-previews">PR previews<a class="anchor" aria-label="anchor" href="#pr-previews"></a></h3>
 <p>Catching a broken build is useful, but what about
-<strong>visual</strong> regressions—a mangled table, a missing image, or
-a heading that renders wrong? You cannot tell from a green checkmark
-alone.</p>
+<strong>visual</strong> regressions: a mangled table, a missing image,
+or a heading that renders wrong? A green checkmark confirms compilation,
+yet misses layout problems.</p>
 <p>A <strong>PR preview</strong> solves this: a second workflow waits
 for the docs build to finish, then posts a comment on the Pull Request
 with a link to a temporary hosted copy of the HTML output. Reviewers can
@@ -816,15 +806,15 @@ preview link as a PR comment</div>
 means it only fires <strong>after</strong> <code class="verbatim">docs.yml</code> completes. The two-workflow pattern is
 a deliberate security measure: the build workflow runs with the PR
 author’s (limited) permissions, while the comment workflow runs with
-write access to post on the PR. This prevents a malicious PR from using
-elevated permissions during the build step.</p>
+write access to post on the PR. That split prevents a malicious PR from
+using elevated permissions during the build step.</p>
 <div id="challenge-intersphinx-in-action" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
 </div>
 <span class="callout-header">Challenge</span>
 <div id="challenge-intersphinx-in-action" class="callout-inner">
-<h3 class="callout-title">Challenge: Intersphinx in Action</h3>
+<h3 class="callout-title">Challenge: Intersphinx in action</h3>
 <div class="callout-content">
 <p>Add the following docstring to a function in <code class="verbatim">chemlib</code>:</p>
 <div class="codewrapper sourceCode" id="cb14">
@@ -855,7 +845,7 @@ hyperlink?</li>
 <strong>Yes.</strong> Sphinx resolves the <code class="verbatim">:class:`numpy.ndarray`</code> role using the
 intersphinx inventory downloaded from <code class="verbatim">numpy.org</code>.</li>
 <li>The link points to <code class="verbatim">https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html</code>.</li>
-</ol><p>This works because we configured <code class="verbatim">intersphinx_mapping</code> with the NumPy docs URL in
+</ol><p>Cross-referencing works because we configured <code class="verbatim">intersphinx_mapping</code> with the NumPy docs URL in
 <code class="verbatim">conf.py</code>. Sphinx fetches a small inventory
 file (<code class="verbatim">objects.inv</code>) from that URL at build
 time and uses it to resolve cross-references.</p>
@@ -875,12 +865,11 @@ time and uses it to resolve cross-references.</p>
 Use the NumPy style (<code class="verbatim">Parameters</code>, <code class="verbatim">Returns</code>, <code class="verbatim">Examples</code>)
 for scientific code.</li>
 <li>
-<code class="verbatim">Sphinx</code> with <code class="verbatim">napoleon</code> and <code class="verbatim">autoapi</code> generates a complete API reference by
-scanning your source code, requiring no manual <code class="verbatim">.rst</code> files per module.</li>
+<code class="verbatim">Sphinx</code> with <code class="verbatim">napoleon</code> and <code class="verbatim">autoapi</code> scans your source code to generate a
+complete API reference, replacing manual <code class="verbatim">.rst</code> files per module.</li>
 <li>
-<code class="verbatim">intersphinx</code> enables cross-project
-links (e.g., to NumPy, Python), making your documentation part of the
-broader ecosystem.</li>
+<code class="verbatim">intersphinx</code> links your documentation
+directly to external projects such as NumPy and Python.</li>
 <li>Documentation builds can be automated with GitHub Actions and
 deployed to GitHub Pages on every push to <code class="verbatim">main</code>.</li>
 <li>
@@ -942,24 +931,24 @@ any links that you are not going to use.
 		</a>
 	</div>
   <script type="application/ld+json">
-{
+    {
   "@context": "https://schema.org",
   "@type": "LearningResource",
   "@id": "https://pydissem.rgoswami.me/documentation.html",
   "inLanguage": "en",
   "dct:conformsTo": "https://bioschemas.org/profiles/LearningResource/1.0-RELEASE",
-  "description": "Write docstrings for the example functions and build a Sphinx manual.",
+  "description": "A Carpentries Lesson teaching foundational data and coding skills to researchers worldwide",
   "keywords": "software, lesson, python, packaging, scripts",
   "name": "If It Isn't Documented, It Doesn't Exist",
   "creativeWorkStatus": "active",
   "url": "https://pydissem.rgoswami.me/documentation.html",
   "identifier": "https://pydissem.rgoswami.me/documentation.html",
   "dateCreated": "2026-02-10",
-  "dateModified": "2026-12-21",
-  "datePublished": "2026-12-29",
-  "image": "https://pydissem.rgoswami.me/assets/preview.png"
+  "dateModified": "2026-12-31",
+  "datePublished": "2026-12-31"
 }
-</script><script>
+
+  </script><script>
 		feather.replace();
 	</script><script defer src="https://antics-api.turtletech.us/antics.js"></script></body></html><!-- END:   inst/pkgdown/templates/layout.html-->
 

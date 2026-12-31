@@ -19,15 +19,7 @@
             load: ['a11y/assistive-mml', '[tex]/noerrors']
         }
     };
-    </script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><!-- Responsive Favicon for The Carpentries --><link rel="apple-touch-icon" sizes="180x180" href="favicons/incubator/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicons/incubator/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicons/incubator/favicon-16x16.png"><link rel="manifest" href="favicons/incubator/site.webmanifest"><link rel="mask-icon" href="favicons/incubator/safari-pinned-tab.svg" color="#5bbad5"><meta name="msapplication-TileColor" content="#da532c"><meta name="theme-color" media="(prefers-color-scheme: light)" content="white"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="black"><!-- lesson preview --><link rel="canonical" href="https://pydissem.rgoswami.me/pyproject_uv.html">
-<meta name="description" content="Describe a package in pyproject.toml and install it with uv.">
-<meta property="og:title" content="Python Dissemination: The Project Standard: pyproject.toml">
-<meta property="og:description" content="Describe a package in pyproject.toml and install it with uv.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://pydissem.rgoswami.me/pyproject_uv.html">
-<meta property="og:image" content="https://pydissem.rgoswami.me/assets/preview.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://pydissem.rgoswami.me/assets/preview.png"><!-- end lesson preview --></head><body>
+    </script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><!-- Responsive Favicon for The Carpentries --><link rel="apple-touch-icon" sizes="180x180" href="favicons/incubator/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicons/incubator/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicons/incubator/favicon-16x16.png"><link rel="manifest" href="favicons/incubator/site.webmanifest"><link rel="mask-icon" href="favicons/incubator/safari-pinned-tab.svg" color="#5bbad5"><meta name="msapplication-TileColor" content="#da532c"><meta name="theme-color" media="(prefers-color-scheme: light)" content="white"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="black"></head><body>
     <header id="top" class="navbar navbar-expand-md top-nav incubator"><svg xmlns="http://www.w3.org/2000/svg" class="d-none"><symbol id="check2" viewbox="0 0 16 16"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"></path></symbol><symbol id="circle-half" viewbox="0 0 16 16"><path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"></path></symbol><symbol id="moon-stars-fill" viewbox="0 0 16 16"><path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"></path><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"></path></symbol><symbol id="sun-fill" viewbox="0 0 16 16"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"></path></symbol></svg><a class="visually-hidden-focusable skip-link" href="#main-content">Skip to main content</a>
   <div class="container-fluid top-nav-container">
     <div class="col-md-8">
@@ -244,15 +236,15 @@
 
     <div id="flush-collapsecurrent" class="accordion-collapse collapse show" data-bs-parent="#accordionFlushcurrent">
       <div class="accordion-body">
-        <ul><li><a href="#id_7ea4dd6f-c2c2-4756-9202-f6f0c2f21bbe">The Installation Problem</a></li>
+        <ul><li><a href="#id_7ea4dd6f-c2c2-4756-9202-f6f0c2f21bbe">The installation problem</a></li>
 <li><a href="#enter-uv">Enter <code class="verbatim">uv</code></a></li>
-<li><a href="#initializing-a-project">Initializing a Project</a></li>
+<li><a href="#initializing-a-project">Initializing a project</a></li>
 <li><a href="#breakdown">Breakdown</a></li>
-<li><a href="#the-src-layout">The <code class="verbatim">src</code> Layout</a></li>
-<li><a href="#managing-dependencies">Managing Dependencies</a></li>
+<li><a href="#the-src-layout">The <code class="verbatim">src</code> layout</a></li>
+<li><a href="#managing-dependencies">Managing dependencies</a></li>
 <li><a href="#running-code-with-implicit-virtual-environments">Running Code with implicit virtual environments</a></li>
-<li><a href="#dependency-resolution-and-conflicts">Dependency Resolution and Conflicts</a></li>
-<li><a href="#abstract-vs.-concrete-dependencies">Abstract vs. Concrete Dependencies</a></li>
+<li><a href="#dependency-resolution-and-conflicts">Dependency resolution and conflicts</a></li>
+<li><a href="#abstract-vs.-pinned-dependencies">Abstract vs. pinned dependencies</a></li>
         </ul></div><!--/div.accordion-body-->
     </div><!--/div.accordion-collapse-->
 
@@ -376,7 +368,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>The Project Standard: pyproject.toml</h1>
-        <p>Last updated on 2026-12-21 |
+        <p>Last updated on 2026-12-31 |
 
         <a href="https://github.com/HaoZeke/python_dissemination_workbench/edit/main/episodes/pyproject_uv.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -409,7 +401,8 @@ management?</li>
 <div class="inner bordered">
 <h3 class="card-title">Objectives</h3>
 <ul><li>Use <code class="verbatim">uv init</code> to generate a standard
-<code class="verbatim">pyproject.toml</code> (PEP 621).</li>
+<code class="verbatim">pyproject.toml</code> (Python Enhancement
+Proposal (PEP) 621).</li>
 <li>Organize code using the <code class="verbatim">src</code> layout to
 prevent import errors.</li>
 <li>Manage dependencies and lockfiles using <code class="verbatim">uv add</code>.</li>
@@ -419,17 +412,18 @@ prevent import errors.</li>
 </div>
 </div>
 </div>
-<section><h2 class="section-heading" id="id_7ea4dd6f-c2c2-4756-9202-f6f0c2f21bbe">The Installation Problem<a class="anchor" aria-label="anchor" href="#id_7ea4dd6f-c2c2-4756-9202-f6f0c2f21bbe"></a></h2>
-<hr class="half-width"><p>In the previous episode, we hit a wall: our <code class="verbatim">chemlib</code> package only worked when the interpreter
-starts from the project folder. To fix this, we need to
-<strong>Install</strong> the package into our Python environment.</p>
-<p>As far as Python is concerned, an “installation” involves placing the
-files somewhere the interpreter will find them. One of the simplest ways
-involves setting the <code class="verbatim">PYTHONPATH</code> terminal
-variable.</p>
-<figure><img src="fig/The_Installation_Problem/2026-02-11_06-21-53_screenshot.png" alt="The packaging gradient from the Hashemi PyBay 2017 and Goswami PyCon 2020 presentations" class="figure mx-auto d-block"><div class="figcaption">The packaging gradient, from the <a href="https://www.youtube.com/watch?v=iLVNWfPWAC8" class="external-link">Hashemi PyBay’17</a>
+<section><h2 class="section-heading" id="id_7ea4dd6f-c2c2-4756-9202-f6f0c2f21bbe">The installation problem<a class="anchor" aria-label="anchor" href="#id_7ea4dd6f-c2c2-4756-9202-f6f0c2f21bbe"></a></h2>
+<hr class="half-width"><p>In the previous episode, our <code class="verbatim">chemlib</code>
+package worked only when Python started from the project folder. To fix
+this, we need to <strong>install</strong> the package into our Python
+environment.</p>
+<p>In Python, an environment installation places files where the
+interpreter can find them. One simple approach sets the <code class="verbatim">PYTHONPATH</code> terminal variable.</p>
+<figure><img src="fig/The_Installation_Problem/2026-02-11_06-21-53_screenshot.png" alt="The Python packaging gradient starting from PYTHONPATH environment settings, from Hashemi PyBay 2017 and Goswami PyCon 2020" class="figure mx-auto d-block"><div class="figcaption">The Python packaging gradient starting from
+PYTHONPATH environment settings, from <a href="https://www.youtube.com/watch?v=iLVNWfPWAC8" class="external-link">Hashemi PyBay’17</a>
 and <a href="https://rgoswami.me/posts/pycon-in-2020-meta" class="external-link">Goswami PyCon
-2020</a> presentation</div>
+2020</a>
+</div>
 </figure><div id="callout1" class="callout">
 <div class="callout-square">
 <i class="callout-icon" data-feather="bell"></i>
@@ -440,9 +434,9 @@ and <a href="https://rgoswami.me/posts/pycon-in-2020-meta" class="external-link"
 <div id="accordionSpoiler1" class="accordion spoiler-accordion accordion-flush">
 <div class="accordion-item">
 <button class="accordion-button spoiler-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSpoiler1" aria-expanded="false" aria-controls="collapseSpoiler1">
-  <h3 class="accordion-header" id="headingSpoiler1">  <div class="note-square"><i aria-hidden="true" class="callout-icon" data-feather="eye"></i></div> The Packaging Timeline </h3>
+  <h3 class="accordion-header" id="headingSpoiler1">  <div class="note-square"><i aria-hidden="true" class="callout-icon" data-feather="eye"></i></div> The packaging timeline </h3>
 </button>
-<div id="collapseSpoiler1" class="accordion-collapse collapse" data-bs-parent="#accordionSpoiler1" aria-labelledby="headingSpoiler1">
+<div id="collapseSpoiler1" class="accordion-collapse collapse" aria-labelledby="headingSpoiler1" data-bs-parent="#accordionSpoiler1">
 <div class="accordion-body">
 <p>An annotated timeline of tooling:</p>
 <dl><dt>2003</dt>
@@ -512,9 +506,8 @@ script metadata. <a href="#fn4" class="footnote-ref" id="fnref4"><sup>4</sup></a
 <dt>2024</dt>
 <dd>
 <a href="https://peps.python.org/pep-0735/" class="external-link">PEP 735</a> introduces
-dependency groups (e.g., separating <code class="verbatim">test</code>
-or <code class="verbatim">lint</code> dependencies) without requiring a
-package build.
+dependency groups so projects separate <code class="verbatim">test</code> or <code class="verbatim">lint</code>
+requirements without a package build.
 </dd>
 <dt>2025</dt>
 <dd>
@@ -530,17 +523,14 @@ package build.
 </div>
 </section><section><h2 class="section-heading" id="enter-uv">Enter <code class="verbatim">uv</code>
 <a class="anchor" aria-label="anchor" href="#enter-uv"></a></h2>
-<hr class="half-width"><p>Sometime in the early 2020s Python projects began adopting a Rust
-core. Starting with <code class="verbatim">ruff</code> and moving up to
-<code class="verbatim">uv</code> and <code class="verbatim">pixi</code>
-in the past few years, these tools are often able cache aggressively,
-and provide saner resolution of versions and other requirements for
-packaging.</p>
-<p>We will use <strong>uv</strong>, a convenient, modern Python package
-manager, which also doubles as <a href="https://packaging.python.org/en/latest/glossary/#term-Build-Frontend" class="external-link">a
-frontend</a>, replacing <code class="verbatim">pip</code> with <code class="verbatim">uv pip</code> and a backend for pure Python
+<hr class="half-width"><p>After 2020, Python packaging tools began adopting a Rust core. Tools
+such as <code class="verbatim">ruff</code>, <code class="verbatim">uv</code>, and <code class="verbatim">pixi</code> cache
+aggressively and resolve versions cleanly.</p>
+<p>In this lesson we use <strong>uv</strong>, one of those Rust-based
+Python package managers, which also doubles as <a href="https://packaging.python.org/en/latest/glossary/#term-Build-Frontend" class="external-link">a
+frontend</a>, replacing <code class="verbatim">pip</code> with <code class="verbatim">uv pip</code> and acting as a backend for pure Python
 distributions.</p>
-</section><section><h2 class="section-heading" id="initializing-a-project">Initializing a Project<a class="anchor" aria-label="anchor" href="#initializing-a-project"></a></h2>
+</section><section><h2 class="section-heading" id="initializing-a-project">Initializing a project<a class="anchor" aria-label="anchor" href="#initializing-a-project"></a></h2>
 <hr class="half-width"><p>Let’s turn our <code class="verbatim">chemlib</code> folder into a
 proper project. We will use <code class="verbatim">uv init</code> to
 generate the configuration.</p>
@@ -586,7 +576,7 @@ build backend</a>. <code class="verbatim">uv</code> defaults to <code class="ver
 </dd>
 </dl><p>The Python Packaging User Guide <a href="https://packaging.python.org/en/latest/guides/writing-pyproject-toml/" class="external-link">provides
 a complete description</a> of the fields in the <code class="verbatim">pyproject.toml</code>.</p>
-</section><section><h2 class="section-heading" id="the-src-layout">The <code class="verbatim">src</code> Layout<a class="anchor" aria-label="anchor" href="#the-src-layout"></a></h2>
+</section><section><h2 class="section-heading" id="the-src-layout">The <code class="verbatim">src</code> layout<a class="anchor" aria-label="anchor" href="#the-src-layout"></a></h2>
 <hr class="half-width"><p><code class="verbatim">uv init --lib</code> automatically sets up the
 <a href="https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/" class="external-link"><strong>src
 layout</strong></a> for us <a href="#fn6" class="footnote-ref" id="fnref6"><sup>6</sup></a>. Your folder structure should now look like
@@ -601,18 +591,14 @@ this:</p>
 structures</div>
 </figure><div class="section level3">
 <h3 id="why-the-src-directory">Why the <code class="verbatim">src</code> directory?<a class="anchor" aria-label="anchor" href="#why-the-src-directory"></a></h3>
-<ol style="list-style-type: decimal"><li>
-<strong>Testing against the installed package:</strong> With a flat
-layout (package in root), running <code class="verbatim">pytest</code>
-often imports the <strong>local folder</strong> instead of the
-<strong>installed package</strong>. This hides installation bugs (like
-missing data files).</li>
-<li>
-<strong>Cleaner root:</strong> Your root directory defines the
-<strong>project</strong> (config, docs, scripts), while <code class="verbatim">src</code> holds the <strong>product</strong> (the
-source code).</li>
+<ol style="list-style-type: decimal"><li>With a flat layout (package in root), running <code class="verbatim">pytest</code> often imports the <strong>local
+folder</strong> instead of the <strong>installed package</strong>,
+masking installation bugs such as missing data files.</li>
+<li>Keeping configuration, docs, and scripts at the project root
+separates project metadata from the package source code stored under
+<code class="verbatim">src</code>.</li>
 </ol></div>
-</section><section><h2 class="section-heading" id="managing-dependencies">Managing Dependencies<a class="anchor" aria-label="anchor" href="#managing-dependencies"></a></h2>
+</section><section><h2 class="section-heading" id="managing-dependencies">Managing dependencies<a class="anchor" aria-label="anchor" href="#managing-dependencies"></a></h2>
 <hr class="half-width"><p>In the first episode, we saw how <code class="verbatim">numpy</code>
 caused crashes when not part of the environment. Let’s add <code class="verbatim">numpy</code> to our project properly.</p>
 <div class="codewrapper sourceCode" id="cb4">
@@ -648,7 +634,8 @@ automatically.</p>
 <span id="cb5-2"><a href="#cb5-2" tabindex="-1" aria-label="code-block-5-2"></a><span class="ex">uv</span> run python <span class="at">-c</span> <span class="st">"import chemlib; print(chemlib.__file__)"</span></span></code></pre>
 </div>
 <pre class="example"><code>.../project_folder/.venv/lib/python3.12/site-packages/chemlib/__init__.py</code></pre>
-<p>Notice the path! Python is loading <code class="verbatim">chemlib</code> from <code class="verbatim">.venv/lib/.../site-packages</code>. This means <code class="verbatim">uv</code> has performed an <strong>Editable
+<p>Notice the path! Python is loading <code class="verbatim">chemlib</code> from <code class="verbatim">.venv/lib/.../site-packages</code>. That path confirms
+<code class="verbatim">uv</code> has performed an <strong>Editable
 Install</strong>.</p>
 <ul><li>We can edit <code class="verbatim">src/chemlib/geometry.py</code>.</li>
 <li>The changes appear immediately in the installed package.</li>
@@ -659,7 +646,7 @@ Install</strong>.</p>
 </div>
 <span class="callout-header">Challenge</span>
 <div id="challenge-update-the-geometry-module" class="callout-inner">
-<h3 class="callout-title">Challenge: Update the Geometry Module</h3>
+<h3 class="callout-title">Challenge: update the geometry module</h3>
 <div class="callout-content">
 <p>Now that <code class="verbatim">numpy</code> is installed, modify
 <code class="verbatim">src/chemlib/geometry.py</code> to use it.
@@ -675,7 +662,7 @@ of positions and return the mean position using <code class="verbatim">np.mean</
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <div class="codewrapper sourceCode" id="cb7">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -704,13 +691,12 @@ of positions and return the mean position using <code class="verbatim">np.mean</
 </div>
 </div>
 </div>
-</section><section><h2 class="section-heading" id="dependency-resolution-and-conflicts">Dependency Resolution and Conflicts<a class="anchor" aria-label="anchor" href="#dependency-resolution-and-conflicts"></a></h2>
-<hr class="half-width"><p>A robust package manager must handle <strong>Constraint Satisfaction
+</section><section><h2 class="section-heading" id="dependency-resolution-and-conflicts">Dependency resolution and conflicts<a class="anchor" aria-label="anchor" href="#dependency-resolution-and-conflicts"></a></h2>
+<hr class="half-width"><p>A modern package manager must handle <strong>Constraint Satisfaction
 Problems</strong>. You might require Library A, which relies on Library
 C (v1.0), while simultaneously requiring Library B, which relies on
 Library C (v2.0).</p>
-<p>If these version requirements do not overlap, a conflict arises.
-<code class="verbatim">uv</code> detects these impossible states before
+<p>Disjoint version requirements trigger a conflict. <code class="verbatim">uv</code> detects these impossible states before
 modifying the environment.</p>
 <p>Let us artificially construct a conflict using <code class="verbatim">pydantic</code>, a data validation library often used
 alongside scientific tools.</p>
@@ -720,7 +706,7 @@ alongside scientific tools.</p>
 </div>
 <span class="callout-header">Challenge</span>
 <div id="challenge-inducing-a-conflict" class="callout-inner">
-<h3 class="callout-title">Challenge: Inducing a Conflict</h3>
+<h3 class="callout-title">Challenge: Inducing a conflict</h3>
 <div class="callout-content">
 <p>We will attempt to install incompatible versions of <code class="verbatim">pydantic</code> and <code class="verbatim">pydantic-settings</code> <a href="#fn7" class="footnote-ref" id="fnref7"><sup>7</sup></a>.</p>
 <ol style="list-style-type: decimal"><li>Request an older version of <code class="verbatim">pydantic</code>
@@ -753,7 +739,7 @@ help: If you want to add the package regardless of the failed resolution, provid
 <figure><img src="fig/dependency-conflict.png" alt="Graph showing two dependencies requiring incompatible versions of pydantic" class="figure mx-auto d-block"><div class="figcaption">Graph showing two dependencies requiring
 incompatible versions of pydantic</div>
 </figure><p>This failure protects the development environment. <code class="verbatim">uv</code> refuses to install a broken state.</p>
-</section><section><h2 class="section-heading" id="abstract-vs--concrete-dependencies">Abstract vs. Concrete Dependencies<a class="anchor" aria-label="anchor" href="#abstract-vs--concrete-dependencies"></a></h2>
+</section><section><h2 class="section-heading" id="abstract-vs--pinned-dependencies">Abstract vs. pinned dependencies<a class="anchor" aria-label="anchor" href="#abstract-vs--pinned-dependencies"></a></h2>
 <hr class="half-width"><p>We now resolve the conflict by allowing the solver to select the
 latest compatible versions (removing the manual version pins).</p>
 <div class="codewrapper sourceCode" id="cb12">
@@ -761,20 +747,19 @@ latest compatible versions (removing the manual version pins).</p>
 </h3>
 <pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" tabindex="-1" aria-label="code-block-12-1"></a><span class="ex">uv</span> add pydantic pydantic-settings</span></code></pre>
 </div>
-<p>This brings us to a critical distinction in Python packaging:</p>
+<p>Python packaging separates two kinds of dependency
+specifications:</p>
 <ol style="list-style-type: decimal"><li>
-<strong>Abstract Dependencies (<code class="verbatim">pyproject.toml</code>):</strong> These define the
-<strong>minimum requirements</strong> for the project. For a library
-like <code class="verbatim">chemlib</code>, we prefer loose constraints
-(e.g., <code class="verbatim">metatrain&gt;=0.1.0</code>) to maximize
-compatibility with other packages.</li>
+<strong>Abstract dependencies:</strong> <code class="verbatim">pyproject.toml</code> declares the <strong>minimum
+requirements</strong> for the project. Libraries such as <code class="verbatim">chemlib</code> keep loose constraints (e.g., <code class="verbatim">metatrain&gt;=0.1.0</code>) to stay compatible with
+other packages.</li>
 <li>
-<strong>Concrete Dependencies (<code class="verbatim">uv.lock</code>):</strong> This file records the
-<strong>exact resolution</strong> (e.g., <code class="verbatim">metatrain==0.1.5</code>, <code class="verbatim">torch==2.1.0</code>) used in development. It ensures
-reproducibility.</li>
-</ol><p>The lockfile guarantees that all developers operate on an identical
-atomic substrate, eliminating the “works on my machine” class of
-defects.</p>
+<strong>Pinned dependencies:</strong> <code class="verbatim">uv.lock</code> records the <strong>exact
+resolution</strong> (e.g., <code class="verbatim">metatrain==0.1.5</code>, <code class="verbatim">torch==2.1.0</code>) used in development for
+reproducible builds.</li>
+</ol><p>Sharing that <code class="verbatim">uv.lock</code> lockfile keeps
+every developer on identical pinned versions, eliminating the “works on
+my machine” class of defects.</p>
 <div id="keypoints1" class="callout keypoints">
 <div class="callout-square">
 <i class="callout-icon" data-feather="key"></i>
@@ -783,8 +768,9 @@ defects.</p>
 <div class="callout-inner">
 <div class="callout-content">
 <ul><li>
-<strong>pyproject.toml</strong> is the standard recipe for Python
-projects (PEP 621).</li>
+<strong>pyproject.toml</strong> is the standard manifest for Python
+projects (PEP 621), paired with <strong>uv.lock</strong> for pinned
+versions.</li>
 <li>
 <strong>uv add</strong> manages dependencies and ensures
 reproducibility via <strong>uv.lock</strong>.</li>
@@ -872,24 +858,24 @@ guide disagrees</a><a href="#fnref6" class="footnote-back">↩︎</a></p></li>
 		</a>
 	</div>
   <script type="application/ld+json">
-{
+    {
   "@context": "https://schema.org",
   "@type": "LearningResource",
   "@id": "https://pydissem.rgoswami.me/pyproject_uv.html",
   "inLanguage": "en",
   "dct:conformsTo": "https://bioschemas.org/profiles/LearningResource/1.0-RELEASE",
-  "description": "Describe a package in pyproject.toml and install it with uv.",
+  "description": "A Carpentries Lesson teaching foundational data and coding skills to researchers worldwide",
   "keywords": "software, lesson, python, packaging, scripts",
   "name": "The Project Standard: pyproject.toml",
   "creativeWorkStatus": "active",
   "url": "https://pydissem.rgoswami.me/pyproject_uv.html",
   "identifier": "https://pydissem.rgoswami.me/pyproject_uv.html",
   "dateCreated": "2026-02-10",
-  "dateModified": "2026-12-21",
-  "datePublished": "2026-12-29",
-  "image": "https://pydissem.rgoswami.me/assets/preview.png"
+  "dateModified": "2026-12-31",
+  "datePublished": "2026-12-31"
 }
-</script><script>
+
+  </script><script>
 		feather.replace();
 	</script><script defer src="https://antics-api.turtletech.us/antics.js"></script></body></html><!-- END:   inst/pkgdown/templates/layout.html-->
 

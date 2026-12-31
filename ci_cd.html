@@ -19,15 +19,7 @@
             load: ['a11y/assistive-mml', '[tex]/noerrors']
         }
     };
-    </script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><!-- Responsive Favicon for The Carpentries --><link rel="apple-touch-icon" sizes="180x180" href="favicons/incubator/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicons/incubator/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicons/incubator/favicon-16x16.png"><link rel="manifest" href="favicons/incubator/site.webmanifest"><link rel="mask-icon" href="favicons/incubator/safari-pinned-tab.svg" color="#5bbad5"><meta name="msapplication-TileColor" content="#da532c"><meta name="theme-color" media="(prefers-color-scheme: light)" content="white"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="black"><!-- lesson preview --><link rel="canonical" href="https://pydissem.rgoswami.me/ci_cd.html">
-<meta name="description" content="Run the test suite on a matrix of Python versions in a continuous integration workflow.">
-<meta property="og:title" content="Python Dissemination: The Gatekeeper: Continuous Integration">
-<meta property="og:description" content="Run the test suite on a matrix of Python versions in a continuous integration workflow.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://pydissem.rgoswami.me/ci_cd.html">
-<meta property="og:image" content="https://pydissem.rgoswami.me/assets/preview.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://pydissem.rgoswami.me/assets/preview.png"><!-- end lesson preview --></head><body>
+    </script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><!-- Responsive Favicon for The Carpentries --><link rel="apple-touch-icon" sizes="180x180" href="favicons/incubator/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicons/incubator/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicons/incubator/favicon-16x16.png"><link rel="manifest" href="favicons/incubator/site.webmanifest"><link rel="mask-icon" href="favicons/incubator/safari-pinned-tab.svg" color="#5bbad5"><meta name="msapplication-TileColor" content="#da532c"><meta name="theme-color" media="(prefers-color-scheme: light)" content="white"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="black"></head><body>
     <header id="top" class="navbar navbar-expand-md top-nav incubator"><svg xmlns="http://www.w3.org/2000/svg" class="d-none"><symbol id="check2" viewbox="0 0 16 16"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"></path></symbol><symbol id="circle-half" viewbox="0 0 16 16"><path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"></path></symbol><symbol id="moon-stars-fill" viewbox="0 0 16 16"><path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"></path><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"></path></symbol><symbol id="sun-fill" viewbox="0 0 16 16"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"></path></symbol></svg><a class="visually-hidden-focusable skip-link" href="#main-content">Skip to main content</a>
   <div class="container-fluid top-nav-container">
     <div class="col-md-8">
@@ -280,10 +272,10 @@
 
     <div id="flush-collapsecurrent" class="accordion-collapse collapse show" data-bs-parent="#accordionFlushcurrent">
       <div class="accordion-body">
-        <ul><li><a href="#the-limits-of-local-hooks">The Limits of Local Hooks</a></li>
-<li><a href="#anatomy-of-a-workflow-file">Anatomy of a Workflow File</a></li>
-<li><a href="#the-test-matrix">The Test Matrix</a></li>
-<li><a href="#connecting-ci-to-releases">Connecting CI to Releases</a></li>
+        <ul><li><a href="#the-limits-of-local-hooks">The limits of local hooks</a></li>
+<li><a href="#anatomy-of-a-workflow-file">Anatomy of a workflow file</a></li>
+<li><a href="#the-test-matrix">The test matrix</a></li>
+<li><a href="#connecting-ci-to-releases">Connecting CI to releases</a></li>
         </ul></div><!--/div.accordion-body-->
     </div><!--/div.accordion-collapse-->
 
@@ -371,7 +363,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>The Gatekeeper: Continuous Integration</h1>
-        <p>Last updated on 2026-12-21 |
+        <p>Last updated on 2026-12-31 |
 
         <a href="https://github.com/HaoZeke/python_dissemination_workbench/edit/main/episodes/ci_cd.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -414,22 +406,21 @@ episode.</li>
 </div>
 </div>
 </div>
-<section><h2 class="section-heading" id="the-limits-of-local-hooks">The Limits of Local Hooks<a class="anchor" aria-label="anchor" href="#the-limits-of-local-hooks"></a></h2>
+<section><h2 class="section-heading" id="the-limits-of-local-hooks">The limits of local hooks<a class="anchor" aria-label="anchor" href="#the-limits-of-local-hooks"></a></h2>
 <hr class="half-width"><p>In the Quality Assurance episode, we installed <code class="verbatim">prek</code> to run <code class="verbatim">ruff</code>
-before every commit. That is a good first line of defence, but it has
-gaps:</p>
-<ul><li>A collaborator can bypass hooks with <code class="verbatim">git commit --no-verify</code>.</li>
+before every commit. That is a good first line of defense, but local
+hooks have gaps:</p>
+<ul><li>A collaborator can bypass local hooks with <code class="verbatim">git commit --no-verify</code>.</li>
 <li>Hooks only run on <strong>your</strong> machine, with
 <strong>your</strong> operating system and Python version.</li>
 <li>If it works on your MacBook but breaks on a colleague’s Linux
 cluster, you will not find out until they complain.</li>
-</ul><p><strong>Continuous Integration (CI)</strong> closes these gaps by
-running your test suite on a neutral server every time code is pushed.
-It is the “gatekeeper” that protects the <code class="verbatim">main</code> branch.</p>
-<figure><img src="fig/ci-gatekeeper-flow.png" alt="Flowchart showing a developer pushing code, GitHub Actions running checkout, install, lint, and test steps, then either allowing merge or blocking" class="figure mx-auto d-block"><div class="figcaption">Flowchart showing a developer pushing code,
-GitHub Actions running checkout, install, lint, and test steps, then
-either allowing merge or blocking</div>
-</figure></section><section><h2 class="section-heading" id="anatomy-of-a-workflow-file">Anatomy of a Workflow File<a class="anchor" aria-label="anchor" href="#anatomy-of-a-workflow-file"></a></h2>
+</ul><p><strong>Continuous Integration (CI)</strong> closes these local hook
+gaps by running your test suite on a neutral server every time code is
+pushed. It acts as the “gatekeeper” that protects the <code class="verbatim">main</code> branch.</p>
+<figure><img src="fig/ci-gatekeeper-flow.png" alt="CI flowchart from push through checkout, install, lint, and test to merge verdict" class="figure mx-auto d-block"><div class="figcaption">CI flowchart from push through checkout,
+install, lint, and test to merge verdict</div>
+</figure></section><section><h2 class="section-heading" id="anatomy-of-a-workflow-file">Anatomy of a workflow file<a class="anchor" aria-label="anchor" href="#anatomy-of-a-workflow-file"></a></h2>
 <hr class="half-width"><p>GitHub Actions reads YAML files from <code class="verbatim">.github/workflows/</code>. Each file describes
 <strong>when</strong> to run (<code class="verbatim">on</code>),
 <strong>what machine</strong> to use (<code class="verbatim">runs-on</code>), and <strong>what commands</strong> to
@@ -488,10 +479,9 @@ the Quality Assurance episode: lint, then test.</p>
 <span class="callout-header">Callout</span>
 <div class="callout-inner">
 <div class="callout-content">
-<p>The <code class="verbatim">astral-sh/setup-uv</code> action installs
-<code class="verbatim">uv</code> and (with <code class="verbatim">enable-cache: true</code>) caches the downloaded
-packages between runs. This makes subsequent CI runs significantly
-faster than a fresh install each time.</p>
+<p>For each lint and test run, the <code class="verbatim">astral-sh/setup-uv</code> action installs <code class="verbatim">uv</code> and (with <code class="verbatim">enable-cache: true</code>) caches downloaded packages
+between runs. Caching makes subsequent CI runs faster than a fresh
+install each time.</p>
 </div>
 </div>
 </div>
@@ -501,7 +491,7 @@ faster than a fresh install each time.</p>
 </div>
 <span class="callout-header">Challenge</span>
 <div id="challenge-reading-the-workflow" class="callout-inner">
-<h3 class="callout-title">Challenge: Reading the Workflow</h3>
+<h3 class="callout-title">Challenge: Reading the workflow</h3>
 <div class="callout-content">
 <p>Before we push anything, make sure you understand the structure.
 Answer the following:</p>
@@ -517,7 +507,7 @@ instead of <code class="verbatim">ruff format</code>?</li>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <ol style="list-style-type: decimal"><li>The <code class="verbatim">pull_request</code> trigger (under <code class="verbatim">on:</code>) fires whenever a PR is opened or updated
 against any branch.</li>
@@ -527,33 +517,32 @@ hosted by GitHub).</li>
 <li>
 <code class="verbatim">--check</code> exits with an error if files
 <strong>would</strong> be reformatted, without actually modifying them.
-In CI we want to <strong>detect</strong> problems, not silently fix
-them. The developer should run <code class="verbatim">ruff format</code>
-locally and commit the result.</li>
+In CI we <strong>detect</strong> problems rather than fixing them
+automatically. The developer should run <code class="verbatim">ruff format</code> locally and commit the result.</li>
 </ol></div>
 </div>
 </div>
 </div>
-</section><section><h2 class="section-heading" id="the-test-matrix">The Test Matrix<a class="anchor" aria-label="anchor" href="#the-test-matrix"></a></h2>
+</section><section><h2 class="section-heading" id="the-test-matrix">The test matrix<a class="anchor" aria-label="anchor" href="#the-test-matrix"></a></h2>
 <hr class="half-width"><p>The workflow above runs on one OS with one Python version. That is
 better than nothing, but one of the biggest risks in scientific Python
 is <strong>compatibility</strong>.</p>
-<ul><li>A script written on Windows with hardcoded backslash separators
-(<code class="verbatim">\</code>) will fail on Linux and macOS, while
-string operations assuming <code class="verbatim">/</code> break when
-given Windows <code class="verbatim">os.path</code> strings.</li>
+<ul><li>Platform compatibility breaks when a script written on Windows
+hardcodes backslash separators (<code class="verbatim">\</code>), or
+when string operations split on <code class="verbatim">/</code> against
+Windows <code class="verbatim">os.path</code> strings.</li>
 <li>Code might work on Python 3.12 but fail on 3.11 because it uses a
 feature added in 3.12 (like <code class="verbatim">type</code> statement
 syntax).</li>
 <li>A filename like <code class="verbatim">aux.py</code> is perfectly
 legal on Linux but reserved on Windows.</li>
-</ul><p>A <strong>Matrix Strategy</strong> tells GitHub to run the same job
-across every combination of parameters. We define the axes (Python
-versions, operating systems) and GitHub spins up one runner per
-combination.</p>
-<p>Replace the <code class="verbatim">on:</code> and <code class="verbatim">jobs:</code> blocks in your <code class="verbatim">ci.yml</code> with the version below. Notice that
-<code>on.push</code> now also listens for <code class="verbatim">tags: ["v*"]</code> so version tags trigger CI, and the
-<code class="verbatim">steps</code> remain identical.</p>
+</ul><p>To catch these Linux, macOS, and Windows differences automatically, a
+<strong>matrix strategy</strong> runs the same job across every
+combination of parameters. We list the dimensions (Python versions and
+operating systems) and GitHub spins up one runner per combination.</p>
+<p>Replace the <code class="verbatim">on:</code> and <code class="verbatim">jobs:</code> blocks in your <code class="verbatim">ci.yml</code> with the matrix version below. Notice
+that <code>on.push</code> now also listens for <code class="verbatim">tags: ["v*"]</code> so version tags trigger CI, while
+the <code class="verbatim">steps</code> stay the same.</p>
 <div class="codewrapper sourceCode" id="cb3">
 <h3 class="code-label">YAML<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -597,9 +586,9 @@ combination.</p>
 <span id="cb3-38"><a href="#cb3-38" tabindex="-1" aria-label="code-block-3-38"></a><span class="at">      </span><span class="kw">- </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Test</span></span>
 <span id="cb3-39"><a href="#cb3-39" tabindex="-1" aria-label="code-block-3-39"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> uv run pytest --cov=src</span></span></code></pre>
 </div>
-<p>Two Python versions times three operating systems gives <strong>six
-parallel jobs</strong>. If any single job fails, the Pull Request is
-blocked.</p>
+<p>In this <code class="verbatim">ci.yml</code> matrix, two Python
+versions times three operating systems give <strong>six parallel
+jobs</strong>. If any single job fails, the pull request is blocked.</p>
 <figure><img src="fig/ci-matrix.png" alt="Diagram showing a git push triggering six parallel CI jobs across two Python versions and three operating systems, all feeding into a merge decision" class="figure mx-auto d-block"><div class="figcaption">Diagram showing a git push triggering six
 parallel CI jobs across two Python versions and three operating systems,
 all feeding into a merge decision</div>
@@ -609,7 +598,7 @@ all feeding into a merge decision</div>
 </div>
 <span class="callout-header">Challenge</span>
 <div id="challenge-the-cross-platform-path-bug" class="callout-inner">
-<h3 class="callout-title">Challenge: The Cross-Platform Path Bug</h3>
+<h3 class="callout-title">Challenge: the cross-platform path bug</h3>
 <div class="callout-content">
 <p>Consider the following line written by a collaborator on Windows in
 <code class="verbatim">chemlib</code>:</p>
@@ -631,7 +620,7 @@ on all three operating systems.</li>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
 <div class="accordion-body">
 <ol style="list-style-type: decimal"><li><p>Windows treats <code class="verbatim">\</code> as a directory
 separator, whereas POSIX systems (Linux and macOS) treat <code class="verbatim">\</code> as an ordinary character in a filename and
@@ -645,20 +634,19 @@ look for a single file literally named <code class="verbatim">src\chemlib\data\f
 <span id="cb5-2"><a href="#cb5-2" tabindex="-1" aria-label="code-block-5-2"></a>data_path <span class="op">=</span> Path(<span class="st">"src"</span>) <span class="op">/</span> <span class="st">"chemlib"</span> <span class="op">/</span> <span class="st">"data"</span> <span class="op">/</span> <span class="st">"file.txt"</span></span></code></pre>
 </div>
 </li>
-<li><p>The very first episode (Writing Reproducible Python), where we
+<li><p>The first episode (Writing Reproducible Python), where we
 introduced <code class="verbatim">pathlib</code> for cross-platform file
 handling.</p></li>
 </ol></div>
 </div>
 </div>
 </div>
-</section><section><h2 class="section-heading" id="connecting-ci-to-releases">Connecting CI to Releases<a class="anchor" aria-label="anchor" href="#connecting-ci-to-releases"></a></h2>
+</section><section><h2 class="section-heading" id="connecting-ci-to-releases">Connecting CI to releases<a class="anchor" aria-label="anchor" href="#connecting-ci-to-releases"></a></h2>
 <hr class="half-width"><p>In the Release Engineering episode, we manually uploaded artifacts to
 TestPyPI with <code class="verbatim">uvx twine</code>. We also previewed
 an automated release job. Now that we understand how workflows are
 structured, let’s see the complete picture.</p>
-<p>Add a second job to the same <code class="verbatim">ci.yml</code>
-file (which already triggers on <code class="verbatim">tags: ["v*"]</code>). This job only runs when you push
+<p>To complete that release picture, add a second job to the same <code class="verbatim">ci.yml</code> file (which already triggers on <code class="verbatim">tags: ["v*"]</code>). This job only runs when you push
 a version tag (e.g., <code class="verbatim">v0.1.0</code>) and only
 <strong>after</strong> the test matrix passes.</p>
 <div class="codewrapper sourceCode" id="cb6">
@@ -692,14 +680,14 @@ never published.
 </dd>
 <dt><code class="verbatim">id-token: write</code></dt>
 <dd>
-Enables <strong>OIDC Trusted Publishing</strong>. GitHub proves its
-identity to PyPI directly, so you never need to store an API token as a
-secret.
+Enables <strong>OpenID Connect (OIDC) Trusted Publishing</strong>.
+GitHub authenticates its identity to PyPI directly, so you never need to
+store an API token as a secret.
 </dd>
 <dt>The tag filter</dt>
 <dd>
-Only tags starting with <code class="verbatim">v</code> (like <code class="verbatim">v0.1.0</code>) trigger the release. Normal pushes to
-<code class="verbatim">main</code> run tests but do not publish.
+Only tags starting with <code class="verbatim">v</code> (like <code class="verbatim">v0.1.0</code>) trigger a PyPI release. Normal pushes to
+<code class="verbatim">main</code> run tests and stop before publishing.
 </dd>
 </dl><div id="challenge-the-release-workflow" class="callout challenge">
 <div class="callout-square">
@@ -707,9 +695,9 @@ Only tags starting with <code class="verbatim">v</code> (like <code class="verba
 </div>
 <span class="callout-header">Challenge</span>
 <div id="challenge-the-release-workflow" class="callout-inner">
-<h3 class="callout-title">Challenge: The Release Workflow</h3>
+<h3 class="callout-title">Challenge: The release workflow</h3>
 <div class="callout-content">
-<p>Walk through the following scenario:</p>
+<p>Trace the following scenario:</p>
 <ol style="list-style-type: decimal"><li>You merge a pull request to <code class="verbatim">main</code>. Does
 the <code class="verbatim">release</code> job run?</li>
 <li>You tag the merge commit with <code class="verbatim">git tag v0.2.0</code> and <code class="verbatim">git push --tags</code>. What happens now?</li>
@@ -723,14 +711,14 @@ job fails. Does the release still happen?</li>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
   <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
 </button>
-<div id="collapseSolution3" class="accordion-collapse collapse" aria-labelledby="headingSolution3" data-bs-parent="#accordionSolution3">
+<div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
 <div class="accordion-body">
 <ol style="list-style-type: decimal"><li>
 <strong>No.</strong> The <code class="verbatim">if:</code> condition
-requires the ref to start with <code class="verbatim">refs/tags/v</code>. A push to <code class="verbatim">main</code> does not match.</li>
+requires the ref to start with <code class="verbatim">refs/tags/v</code>. A push to <code class="verbatim">main</code> fails that check.</li>
 <li>The tag push matches <code class="verbatim">tags: ["v*"]</code> and
-triggers CI. All six matrix jobs run. If they pass, the <code class="verbatim">release</code> job runs: it builds the wheel and sdist,
-then publishes to TestPyPI via OIDC.</li>
+triggers CI. All six matrix jobs run. If they pass, the <code class="verbatim">release</code> job packages the wheel and sdist, then
+publishes to TestPyPI via OIDC.</li>
 <li>
 <strong>No.</strong> The <code class="verbatim">needs: check</code>
 dependency means the <code class="verbatim">release</code> job is
@@ -757,7 +745,7 @@ high-performance <code class="verbatim">uv</code> environment in GitHub
 Actions.</li>
 <li>A <strong>Matrix Strategy</strong> tests across multiple operating
 systems and Python versions in parallel.</li>
-<li>CI can gate releases: the <code class="verbatim">release</code> job
+<li>CI guards releases: the <code class="verbatim">release</code> job
 uses <code class="verbatim">needs:</code> to ensure tests pass before
 publishing.</li>
 </ul></div>
@@ -814,24 +802,24 @@ any links that you are not going to use.
 		</a>
 	</div>
   <script type="application/ld+json">
-{
+    {
   "@context": "https://schema.org",
   "@type": "LearningResource",
   "@id": "https://pydissem.rgoswami.me/ci_cd.html",
   "inLanguage": "en",
   "dct:conformsTo": "https://bioschemas.org/profiles/LearningResource/1.0-RELEASE",
-  "description": "Run the test suite on a matrix of Python versions in a continuous integration workflow.",
+  "description": "A Carpentries Lesson teaching foundational data and coding skills to researchers worldwide",
   "keywords": "software, lesson, python, packaging, scripts",
   "name": "The Gatekeeper: Continuous Integration",
   "creativeWorkStatus": "active",
   "url": "https://pydissem.rgoswami.me/ci_cd.html",
   "identifier": "https://pydissem.rgoswami.me/ci_cd.html",
   "dateCreated": "2026-02-10",
-  "dateModified": "2026-12-21",
-  "datePublished": "2026-12-29",
-  "image": "https://pydissem.rgoswami.me/assets/preview.png"
+  "dateModified": "2026-12-31",
+  "datePublished": "2026-12-31"
 }
-</script><script>
+
+  </script><script>
 		feather.replace();
 	</script><script defer src="https://antics-api.turtletech.us/antics.js"></script></body></html><!-- END:   inst/pkgdown/templates/layout.html-->
 
