@@ -1,0 +1,18 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Contact: mailto:rgoswami@ieee.org
+Contact: https://github.com/HaoZeke/python_dissemination_workbench/security/advisories/new
+Expires: 2027-12-31T23:59:59.000Z
+Encryption: openpgp4fpr:74b1f67d8e43a94a755407689ccce36402cb49a6
+Preferred-Languages: en
+Canonical: https://pydissem.rgoswami.me/.well-known/security.txt
+Policy: https://github.com/HaoZeke/python_dissemination_workbench
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQTLWnIjE7Jxfx+YNxaG0nKo6W94UwUCazdERwAKCRCG0nKo6W94
+U2hKAP0X1FlxSPmqcWJtB72QsTK0AHJmr4/cIt1d1IpDrwip0QD/Y+vlYywMQXQg
+m54prcLF37JS8tvMfZkSGnnFlhPx/AU=
+=IYgk
+-----END PGP SIGNATURE-----
