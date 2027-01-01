@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "python-dissemination",
+      "type": "skill-md",
+      "description": "Reference guide for the Python Dissemination Workbench lesson covering scripts, modules, pyproject.toml with uv, Meson Fortran extensions, testing, Sphinx docs, CI, and releases.",
+      "url": "https://pydissem.rgoswami.me/.well-known/agent-skills/python-dissemination/SKILL.md",
+      "digest": "sha256:2d5d4985b6102877a3b8a1dd5b6ea5f18c146b8ebce2b6d29f2bc1c7cfa18f34"
+    }
+  ]
+}

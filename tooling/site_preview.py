@@ -54,7 +54,9 @@ def render(path, relative):
         return f"{match[1]}\n{data}\n{match[3]}"
 
     page = RESOURCE.sub(update, page)
-    head = f"""<link rel="canonical" href="{url}">
+    head = f"""<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="{url}">
+<link rel="service-doc" href="{ROOT}llms.txt" type="text/markdown">
 <meta name="description" content="{escape(text)}">
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(text)}">
@@ -62,7 +64,8 @@ def render(path, relative):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{IMAGE}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{IMAGE}">"""
+<meta name="twitter:image" content="{IMAGE}">
+<script defer src="{ROOT}assets/webmcp.js"></script>"""
     if retired:
         head = '<meta name="robots" content="noindex,follow">' + head
     path.write_text(page.replace("</head>", START + head + END + "</head>", 1), encoding="utf-8")
@@ -76,8 +79,16 @@ def main(root):
     if any(path.is_symlink() for path in root.rglob("*")):
         raise ValueError("Unexpected symbolic link in site output")
 
-    image = Path(__file__).resolve().parents[1] / "episodes" / "fig" / "preview.png"
+    tooling_dir = Path(__file__).resolve().parent
+    image = tooling_dir.parent / "episodes" / "fig" / "preview.png"
     shutil.copyfile(image, root / "assets" / "preview.png")
+    webmcp = tooling_dir / "webmcp.js"
+    if webmcp.is_file():
+        shutil.copyfile(webmcp, root / "assets" / "webmcp.js")
+    well_known = tooling_dir / "well-known"
+    if well_known.is_dir():
+        shutil.copytree(well_known, root / ".well-known", dirs_exist_ok=True)
+    (root / ".nojekyll").touch()
     pages = sorted([*root.glob("*.html"), *root.glob("instructor/*.html")])
     urls = [render(path, path.relative_to(root).as_posix()) for path in pages]
     links = sorted(url for url in urls if url is not None)
@@ -91,7 +102,8 @@ def main(root):
         + records + "</urlset>\n", encoding="utf-8",
     )
     (root / "robots.txt").write_text(
-        f"User-agent: *\nAllow: /\n\nSitemap: {ROOT}sitemap.xml\n", encoding="utf-8",
+        f"User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\n\nSitemap: {ROOT}sitemap.xml\n",
+        encoding="utf-8",
     )
     (root / "llms.txt").write_text(
         f"# Python Dissemination\n\n> {DESCRIPTION}\n\n"

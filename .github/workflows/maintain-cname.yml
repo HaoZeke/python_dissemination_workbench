@@ -1,5 +1,6 @@
 name: "Maintain CNAME"
 on:
+  workflow_dispatch:
   workflow_run:
     workflows: ["01 Maintain: Build and Deploy Site"]
     types:
@@ -8,9 +9,10 @@ jobs:
   restore-cname:
     runs-on: ubuntu-latest
     if: >-
-      github.event.workflow_run.conclusion == 'success' &&
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_branch == 'main' &&
-      github.event.workflow_run.head_repository.full_name == github.repository
+      github.event.workflow_run.head_repository.full_name == github.repository)
     permissions:
       contents: write
     steps:
@@ -36,7 +38,7 @@ jobs:
           echo "pydissem.rgoswami.me" > CNAME
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add CNAME assets/preview.png robots.txt llms.txt sitemap.xml
+          git add CNAME .nojekyll .well-known assets/preview.png assets/webmcp.js robots.txt llms.txt sitemap.xml
           git add -u -- '*.html'
           if git diff --cached --quiet ; then exit 0 ; fi
           git commit -m "docs: publish lesson links and the custom domain"
